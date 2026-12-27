@@ -254,56 +254,154 @@
   }
 
   /* Roleta */
+  // Som curto feito no navegador. O visitante desliga no botão do pop-up.
+  const SOM = "oferta-som";
+  let audio = null, mudo = false;
+  try { mudo = localStorage.getItem(SOM) === "0"; } catch { /* sem armazenamento */ }
+  function nota(freq, dura = 0.03, volume = 0.05, espera = 0) {
+    if (mudo) return;
+    try {
+      audio ||= new AudioContext();
+      const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + espera;
+      o.type = "triangle"; o.frequency.value = freq;
+      g.gain.setValueAtTime(volume, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dura);
+      o.connect(g).connect(audio.destination); o.start(t); o.stop(t + dura);
+    } catch { /* navegador sem áudio */ }
+  }
+  function botaoDeSom() {
+    const b = el("button", { className: "som", type: "button" });
+    const pintar = () => {
+      b.setAttribute("aria-label", mudo ? "Ligar o som" : "Desligar o som");
+      b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="${mudo ? "m17 10 4 4m0-4-4 4" : "M17 9a4 4 0 0 1 0 6"}"/></svg>`;
+    };
+    b.onclick = () => { mudo = !mudo; try { localStorage.setItem(SOM, mudo ? "0" : "1"); } catch { /* vale só agora */ } pintar(); nota(660); };
+    pintar();
+    return b;
+  }
+
   // As fatias são proporcionais aos pesos, para o desenho não contradizer o sorteio.
   // Para fatias iguais, repita os prêmios com o mesmo peso.
-  function desenharRoleta(alvo, premios) {
+  // aoPuxar: chamado quando a pessoa arrasta o disco ou toca no centro.
+  function desenharRoleta(alvo, premios, aoPuxar) {
     const lista = Oferta.calcularChances(premios), n = lista.length;
-    const disco = svg("svg", { viewBox: "-100 -100 200 200", class: "disco", "aria-hidden": "true" });
     const ponto = (pct, raio) => {
       const a = (pct / 100) * 2 * Math.PI - Math.PI / 2;
       return [Math.cos(a) * raio, Math.sin(a) * raio].map((v) => v.toFixed(2)).join(" ");
     };
+    const bola = (pct, raio, r, classe) => { const [cx, cy] = ponto(pct, raio).split(" "); return svg("circle", { cx, cy, r, class: classe }); };
+    const cena = svg("svg", { viewBox: "-124 -134 248 258", class: "maquina", "aria-hidden": "true" });
+    const disco = svg("g", { class: "disco" }), pinos = [];
     let soma = 0;
     lista.forEach((p, i) => {
-      // Duas cores alternadas. A terceira evita vizinhas iguais em total ímpar.
-      const classe = `fatia f${n % 2 && i === n - 1 && n > 1 ? 2 : i % 2 ? 3 : 1}`;
-      if (n === 1) disco.append(svg("circle", { r: 98, class: classe }));
-      else disco.append(svg("path", {
-        class: classe,
+      // Cores alternadas. A casa em que todo giro cai fica dourada: o destaque é verdadeiro.
+      const cor = p.vence ? 0 : n % 2 && i === n - 1 && n > 1 ? 2 : i % 2 ? 3 : 1;
+      const fatia = svg("g", { class: `casa c${cor}` });
+      fatia.append(n === 1 ? svg("circle", { r: 98, class: "fatia" }) : svg("path", {
+        class: "fatia",
         d: `M0 0L${ponto(soma, 98)}A98 98 0 ${p.chance > 50 ? 1 : 0} 1 ${ponto(soma + p.chance, 98)}Z`,
       }));
       // Fatia larga leva o texto deitado perto da borda. Fatia estreita, no sentido do raio.
-      const meio = (soma + p.chance / 2) * 3.6, largo = p.chance >= 12;
-      const linhas = largo && p.nome.length > 8 ? p.nome.split(" ") : [p.nome];
-      const corpo = Math.min(14, 90 / Math.max(...linhas.map((l) => l.length)));
+      const meio = (soma + p.chance / 2) * 3.6, largo = p.chance >= 12, valor = /^R\$\s(\d[\d.]*)$/.exec(p.nome);
       const texto = svg("text", largo
         ? { class: "rotulo", "text-anchor": "middle", transform: `rotate(${meio})` }
-        : { class: "rotulo", x: 88, y: 4, "text-anchor": "end", transform: `rotate(${meio - 90})` });
-      texto.style.fontSize = `${corpo}px`;
-      if (largo) texto.append(...linhas.map((l, k) => svg("tspan", { x: 0, y: -74 + k * corpo * 1.1 }, l)));
-      else texto.textContent = p.nome;
-      disco.append(texto);
+        : { class: "rotulo", x: 86, y: 4, "text-anchor": "end", transform: `rotate(${meio - 90})` });
+      if (largo && valor) {
+        const cifra = svg("tspan", { x: 0, y: -71 }, "R$"), numero = svg("tspan", { x: 0, y: -47 }, valor[1]);
+        cifra.style.fontSize = "10px"; numero.style.fontSize = `${Math.min(26, 74 / valor[1].length)}px`;
+        texto.append(cifra, numero);
+      } else {
+        const linhas = largo && p.nome.length > 8 ? p.nome.split(" ") : [p.nome];
+        const corpo = Math.min(14, 90 / Math.max(...linhas.map((l) => l.length)));
+        texto.style.fontSize = `${corpo}px`;
+        if (largo) texto.append(...linhas.map((l, k) => svg("tspan", { x: 0, y: -74 + k * corpo * 1.1 }, l)));
+        else texto.textContent = p.nome;
+      }
+      fatia.append(texto);
+      disco.append(fatia);
+      pinos.push(soma * 3.6);
       soma += p.chance;
     });
-    disco.append(svg("circle", { r: 98, class: "aro" }), svg("circle", { r: 10, class: "eixo" }));
-    alvo.replaceChildren(disco);
-    let angulo = 0;
+    disco.append(...(n > 1 ? pinos.map((g) => bola(g / 3.6, 94, 2.4, "pino")) : []));
+    const luzes = svg("g", { class: "luzes" });
+    for (let i = 0; i < 24; i++) luzes.append(bola((i + 0.5) / 0.24, 109, 3.4, `lampada l${i % 2}`));
+    const ponteiro = svg("g", { class: "ponteiro" });
+    ponteiro.append(svg("path", { d: "M0 27-12.5 4A14 14 0 1 1 12.5 4Z" }), svg("circle", { cy: -2, r: 4.5 }));
+    const suporte = svg("g", { transform: "translate(0 -114)" });
+    suporte.append(ponteiro);
+    cena.append(svg("circle", { r: 119, class: "aro" }), svg("circle", { r: 98, class: "fundo" }), disco, svg("circle", { r: 98, class: "friso" }), luzes, suporte);
+    const miolo = el("span", { className: "miolo-roda", textContent: aoPuxar ? "Girar" : "" });
+    miolo.setAttribute("aria-hidden", "true"); // o botão do pop-up faz o mesmo pelo teclado
+    alvo.classList.remove("girando", "parou");
+    alvo.replaceChildren(cena, miolo);
+
+    let angulo = 0, ocupado = false;
+    const pintar = (g) => { angulo = g; disco.setAttribute("transform", `rotate(${g.toFixed(3)})`); };
+    // Pinos que passaram pelo ponteiro até o ângulo g.
+    const batidas = (g) => (n > 1 ? pinos.reduce((t, p) => t + Math.floor((g + p) / 360), 0) : 0);
+    const curva = (u) => { // arranca, atinge a velocidade máxima e freia aos poucos
+      const a = 0.12, k = 3.4, total = a / 2 + (1 - a) / k;
+      return (u < a ? (u * u) / (2 * a) : a / 2 + ((1 - a) / k) * (1 - ((1 - u) / (1 - a)) ** k)) / total;
+    };
+
+    if (aoPuxar) {
+      let antes = null, andou = 0;
+      const mira = (e) => { const r = cena.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height * 0.52, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
+      alvo.classList.add("puxavel");
+      alvo.onpointerdown = (e) => { if (ocupado || e.button) return; antes = mira(e); andou = 0; alvo.setPointerCapture(e.pointerId); };
+      alvo.onpointermove = (e) => {
+        if (antes === null) return;
+        const agora = mira(e), d = ((agora - antes + 540) % 360) - 180;
+        antes = agora; andou += Math.abs(d); pintar(angulo + d);
+      };
+      alvo.onpointercancel = () => { antes = null; };
+      alvo.onpointerup = (e) => {
+        if (antes === null) return;
+        antes = null;
+        const r = miolo.getBoundingClientRect(), noMiolo = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) < r.width / 2;
+        if (andou > 12 || noMiolo) aoPuxar();
+      };
+    }
+    const alvoDe = (i) => {
+      const antes = lista.slice(0, i).reduce((s, p) => s + p.chance, 0);
+      // Para perto do meio da fatia, sem fingir que quase caiu na vizinha.
+      return (antes + lista[i].chance * (0.3 + Math.random() * 0.4)) * 3.6;
+    };
     return {
       lista,
       destacar(i) {
-        disco.classList.add("parou");
-        disco.querySelectorAll(".fatia")[i].classList.add("ganha");
-        disco.querySelectorAll(".rotulo")[i].classList.add("ganha");
+        alvo.classList.remove("girando");
+        alvo.classList.add("parou");
+        disco.children[i].classList.add("ganha");
+        if (aoPuxar) miolo.textContent = "";
+        [523, 659, 784, 1047].forEach((f, k) => nota(f, 0.22, 0.06, k * 0.09));
       },
+      // Mostra um resultado já sorteado, sem girar.
+      fixar(i) { ocupado = true; pintar(-alvoDe(i)); alvo.classList.add("parou"); disco.children[i].classList.add("ganha"); miolo.textContent = ""; },
       girarAte(i) {
-        disco.classList.remove("parou");
+        alvo.classList.remove("parou");
         disco.querySelectorAll(".ganha").forEach((e) => e.classList.remove("ganha"));
-        const antes = lista.slice(0, i).reduce((s, p) => s + p.chance, 0);
-        // Para em um ponto qualquer da fatia sorteada, longe das bordas.
-        const ponteiro = (antes + lista[i].chance * (0.15 + Math.random() * 0.7)) * 3.6;
-        angulo = Math.ceil(angulo / 360) * 360 + 6 * 360 - ponteiro;
-        disco.style.transform = `rotate(${angulo}deg)`;
-        return new Promise((ok) => setTimeout(ok, calmo ? 0 : 5200));
+        ocupado = true;
+        const de = angulo, ate = Math.ceil(angulo / 360) * 360 + 7 * 360 - alvoDe(i), DURA = calmo ? 0 : 5600;
+        if (!calmo) alvo.classList.add("girando");
+        const inicio = performance.now();
+        let batidasAntes = batidas(de), tique = 0, desvio = 0, quadroAntes = inicio, fim = false;
+        const quadro = (agora) => {
+          if (fim) return;
+          const u = Math.min(1, Math.max(0, (agora - inicio) / DURA)), dt = Math.max(0, (agora - quadroAntes) / 1000);
+          quadroAntes = agora;
+          pintar(de + (ate - de) * curva(u));
+          const b = batidas(angulo);
+          desvio *= Math.exp(-13 * dt);
+          if (b !== batidasAntes) {
+            batidasAntes = b; desvio = -26;
+            if (agora - tique > 45) { tique = agora; nota(1150 - 350 * u); }
+          }
+          ponteiro.setAttribute("transform", `rotate(${desvio.toFixed(2)})`);
+          requestAnimationFrame(quadro);
+        };
+        if (!calmo) requestAnimationFrame(quadro);
+        // O fim não depende da animação: vale também com a aba em segundo plano.
+        return new Promise((ok) => setTimeout(() => { fim = true; pintar(ate); ponteiro.removeAttribute("transform"); ocupado = false; ok(); }, DURA));
       },
     };
   }
@@ -391,7 +489,10 @@
     const acao = el("button", { className: "botao", textContent: chamada });
     const fechar = el("button", { className: "fechar", textContent: "×", onclick: () => d.close() });
     fechar.setAttribute("aria-label", "Fechar");
-    const d = el("dialog", { className: "saida" }, fechar, titulo);
+    const d = el("dialog", { className: "saida" }, fechar);
+    // Na roleta, o disco fica em um painel próprio e continua à vista depois da vitória.
+    const lado = roleta ? el("div", { className: "lado-jogo" }) : d;
+    lado.append(titulo);
     d.setAttribute("aria-labelledby", "saida-titulo");
 
     let palco, bilhete;
@@ -404,17 +505,20 @@
     } else {
       if (roleta) {
         const area = el("div", { className: "roda" });
-        palco = desenharRoleta(area, premios);
+        palco = desenharRoleta(area, premios, () => { if (!acao.disabled) acao.click(); });
+        d.classList.add("jogo");
+        d.append(el("div", { className: "painel-roda" }, area, botaoDeSom()), lado);
         const texto = el("p", { textContent: CONVITE });
         // Sem este aviso, as casas menores prometeriam um sorteio que não existe.
         if (!sorteia) texto.append(el("br"), el("b", { textContent: "Todo giro cai na maior oferta da roleta." }));
-        d.append(texto, area);
+        lado.append(texto);
+        if (calculado) lado.append(montarRelogio(el("div", { className: "tijolos" }), Oferta.tempoRestante(c.fim, c.agora || Date.now())));
       } else {
         bilhete = el("div", { className: "bilhete" }, el("strong"), el("span"));
         d.append(el("p", { textContent: sorteia ? "Seu cupom é sorteado ao abrir." : "O mesmo cupom para todos os visitantes desta campanha." }), bilhete);
       }
-      d.append(resultado, acao);
-      if (sorteia) d.append(el("details", { className: "regras" }, el("summary", { textContent: "Regras e chances" }),
+      lado.append(resultado, acao);
+      if (sorteia) lado.append(el("details", { className: "regras" }, el("summary", { textContent: "Regras e chances" }),
         el("p", { textContent: "Um cupom por pessoa. " + textoChances(premios) })));
     }
     document.body.append(d);
@@ -433,7 +537,7 @@
       };
       d.setAttribute("aria-labelledby", "vitoria-titulo");
       d.classList.add("ganhou");
-      d.replaceChildren(fechar, el("h2", { id: "vitoria-titulo", tabIndex: -1, textContent: `Você ganhou ${g.nome}${g.precoFinal ? " de desconto" : ""}` }),
+      lado.replaceChildren(...(roleta ? [] : [fechar]), el("h2", { id: "vitoria-titulo", tabIndex: -1, textContent: `Você ganhou ${g.nome}${g.precoFinal ? " de desconto" : ""}` }),
         ...(g.precoFinal ? blocoPreco(g.precoFinal, { valor: s.precoAtual ?? s.precoCheio }) : []),
         ...(g.brinde ? [el("p", { className: "presente" }, el("b", { textContent: "+ Brinde: " }), g.brinde)] : []),
         ...(calculado ? [montarRelogio(el("div", { className: "tijolos" }), Oferta.tempoRestante(c.fim, c.agora || Date.now()))] : []),
@@ -462,7 +566,7 @@
         acao.textContent = chamada;
         return;
       }
-      await new Promise((ok) => setTimeout(ok, calmo ? 0 : roleta ? 1000 : 1400));
+      await new Promise((ok) => setTimeout(ok, calmo ? 0 : 1400));
       const g = { nome: cupom.nome, codigo: cupom.codigo, precoFinal: cupom.precoFinal, brinde: s.brinde, ...(calculado && { ate: c.fim }) };
       guardar(g);
       mostrarCupom(g);
@@ -474,7 +578,11 @@
       if (d.open || acabou()) return;
       if (roleta && !s.titulo && !guardado()) titulo.textContent = typeof nome === "string" ? nome : "Antes de ir: gire a roleta";
       d.showModal();
-      if (guardado() && !porEmail) vitoria(guardado());
+      if (guardado() && !porEmail) {
+        const i = premios.findIndex((p) => p.codigo === guardado().codigo && p.nome === guardado().nome);
+        if (roleta && i >= 0 && !d.classList.contains("ganhou")) palco.fixar(i);
+        vitoria(guardado());
+      }
     };
     todos("[data-abrir-cupom]").forEach((b) => {
       b.onclick = abrir;

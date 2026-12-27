@@ -136,6 +136,7 @@ O pop-up abre quando o mouse sai da tela, uma vez por sessão. Pergunte ao usuá
 No celular, abre quando a pessoa lê metade da página e volta uma tela para cima. Um botão `data-abrir-cupom` é opcional.
 
 - Descontos em reais são sempre inteiros. Use os mesmos centavos nos preços 2 e 3: R$ 57,90 e R$ 19,90.
+- A maior casa fica dourada quando todo giro cai nela. O disco gira pelo botão, pelo centro ou arrastando, e o visitante pode desligar o som.
 - Todo prêmio abre o pop-up de vitória, com o preço final e o botão de compra.
 - Todo convite de cupom diz "Resgate uma oferta especial!", sem o valor. O valor aparece nas casas da roleta, no pop-up de vitória e em "Regras e chances". O email mostra o preço final.
 - Cada desconto precisa de um cupom igual no checkout. O painel lista os códigos.

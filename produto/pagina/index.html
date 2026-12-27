@@ -6,257 +6,225 @@
 <meta name="robots" content="noindex">
 <title>Ofertas Agressivas: skill para vender conteúdo digital</title>
 <meta name="description" content="Skill para Claude Code que dá prazo, motivo e vontade de comprar ao seu curso, e-book ou mentoria.">
-<meta name="theme-color" content="#ffcb8a">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M7 12 12 4h8l5 8v13a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4z' fill='%23ff5643'/><circle cx='16' cy='10' r='2.4' fill='%23fff3e1'/><ellipse cx='12.5' cy='18' rx='1.7' ry='2.4' fill='%231d0f33'/><ellipse cx='19.5' cy='18' rx='1.7' ry='2.4' fill='%231d0f33'/></svg>">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M7 12 12 4h8l5 8v13a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4z' fill='%23ff5643'/><circle cx='16' cy='10' r='2.4' fill='%23fff'/><ellipse cx='12.5' cy='18' rx='1.7' ry='2.4' fill='%23100c18'/><ellipse cx='19.5' cy='18' rx='1.7' ry='2.4' fill='%23100c18'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="base.css">
 <style>
-  /* A etiqueta de preço e a turma dela. O céu da capa acompanha o prazo. */
-  :root { --tinta: #1d0f33; --noite: #1d1136; --noite2: #2d1d50; --coral: #ff6a55; --sol: #ffcb3d; --creme: #fff3e1; --lilas: #c3b1ff; --suave: #62547a; --fundo: #fff3e1; --cartao: #fffaf2; --linha: #ecdcc4; --cor: #db2f1b; --sobre-cor: #fff; --f0: #ffcb3d; --f1: #db2f1b; --f2: #0d7d57; --f3: #3a2470; --destaque: #ffcb3d; --foco: #5b34d6; }
-  html { scroll-padding-top: 104px; }
-  body { font-family: Poppins, system-ui, sans-serif; }
-  h1, h2 { font-weight: 700; letter-spacing: -.045em; line-height: 1.04; } h1 { font-size: 84px; } h2 { font-size: 60px; } h3 { font-weight: 600; letter-spacing: -.02em; }
-  .largo { width: min(1280px, 100% - 64px); margin-inline: auto; }
-  .noite { background: var(--noite); color: var(--creme); --suave: #c9bbe6; --foco: var(--sol); }
-  .botao { min-height: 60px; padding: 12px 28px; border-radius: 18px; font-size: 18px; font-weight: 600; letter-spacing: -.02em; box-shadow: 0 5px 0 #96190b; transition: transform .25s var(--curva), box-shadow .25s var(--curva), filter .25s var(--curva); } .botao:hover { transform: translateY(-2px); box-shadow: 0 7px 0 #96190b; } .botao:active { transform: translateY(4px); box-shadow: 0 1px 0 #96190b; }
-  .botao.escuro { background: var(--noite); color: var(--creme); box-shadow: 0 5px 0 #08030f; } .botao.escuro:hover { filter: none; background: #33205a; box-shadow: 0 7px 0 #08030f; } .botao.escuro:active { box-shadow: 0 1px 0 #08030f; }
+  /* Página branca, blocos pretos, uma cor só: o coral da etiqueta. */
+  :root { --tinta: #100c18; --suave: #625d6d; --fundo: #fff; --cartao: #fff; --linha: #ebe9ef; --preto: #000; --cor: #db2f1b; --vivo: #ff5643; --sobre-cor: #fff; --claro: #a9a4b5; --f0: #ffcb3d; --f1: #db2f1b; --f2: #57506a; --f3: #100c18; --destaque: #ffcb3d; --foco: #db2f1b; --mono: "Geist Mono", ui-monospace, monospace; --sombra: 0 40px 80px -36px rgb(16 12 24 / .6); }
+  html { scroll-padding-top: 184px; }
+  body { font-family: Geist, system-ui, sans-serif; }
+  h1, h2, h3 { font-weight: 500; }
+  h1 { font-size: 72px; line-height: 1; letter-spacing: -.05em; }
+  h2 { font-size: 48px; line-height: 1; letter-spacing: -.045em; }
+  h3 { font-size: 20px; line-height: 28px; letter-spacing: -.02em; }
+  .largo { width: min(1080px, 100% - 48px); margin-inline: auto; }
+  .secao { padding-block: 96px; text-align: center; }
+  .olho { margin-bottom: 12px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--suave); }
+  .nota { font-size: 14px; line-height: 20px; color: var(--suave); }
 
-  .topo { position: fixed; z-index: 15; top: 16px; left: 50%; width: min(1280px, 100% - 64px); transform: translateX(-50%); display: flex; align-items: center; gap: 24px; padding: 8px 8px 8px 16px; border-radius: 22px; background: rgb(255 250 242 / .86); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); color: var(--tinta); font-size: 15px; line-height: 20px; font-weight: 500; white-space: nowrap; }
-  .topo a { text-decoration: none; } .marca { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 700; letter-spacing: -.04em; } .marca svg { width: 32px; height: 32px; }
-  .topo nav { display: flex; gap: 24px; margin-inline: auto; } .topo nav a { padding-block: 12px; } .topo nav a:hover { color: var(--cor); }
-  .topo .campanha { display: flex; align-items: center; gap: 12px; } .topo [data-timer] { display: flex; gap: 3px; } .topo .placa b { display: grid; place-content: center; min-width: 32px; height: 32px; border-radius: 8px; background: var(--noite); color: var(--sol); font-weight: 600; } .topo .placa small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .campanha[hidden] + .botao { margin-left: auto; } .topo .botao { min-height: 44px; padding: 8px 20px; border-radius: 14px; font-size: 15px; box-shadow: none; } .topo .botao:active { transform: scale(.97); }
+  .botao { gap: 12px; min-height: 52px; padding: 6px 24px 6px 6px; background: var(--tinta); color: #fff; font-weight: 600; letter-spacing: -.02em; box-shadow: 0 16px 32px -16px rgb(16 12 24 / .6); } .botao:hover { filter: none; background: #2b2338; }
+  .botao i { display: grid; place-content: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--tinta); transition: transform .5s var(--curva); } .botao:hover i { transform: translateX(3px); }
+  .botao svg { width: 16px; height: 16px; } .botao.claro { background: #fff; color: var(--tinta); box-shadow: none; } .botao.claro:hover { background: #ece9f1; } .botao.claro i { background: var(--tinta); color: #fff; }
+  .botao:not(:has(i)) { padding: 8px 24px; }
+  .contorno { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 20px; border: 1px solid var(--linha); border-radius: 999px; background: #fff; font-size: 14px; line-height: 20px; font-weight: 500; transition: background-color .3s var(--curva); } .contorno:hover { background: #f6f5f8; } .contorno svg { width: 14px; height: 14px; transition: transform .5s var(--curva); } [aria-expanded="true"] > svg:last-child { transform: rotate(180deg); }
+
+  /* Avisos e menu */
+  .topo { position: sticky; z-index: 16; top: 0; }
+  .aviso { display: flex; justify-content: center; align-items: center; gap: 12px; min-height: 42px; padding: 6px 16px; background: var(--preto); color: #fff; font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: -.01em; text-decoration: none; } .aviso + .aviso { border-top: 1px solid #2a2730; }
+  .aviso b { padding: 1px 10px; border-radius: 999px; background: #fff; color: #000; font: 500 12px/16px var(--mono); letter-spacing: .06em; text-transform: uppercase; } .aviso:hover span:not(:empty) { text-decoration-color: currentColor; }
+  .aviso [data-timer] { display: flex; gap: 8px; font-family: var(--mono); font-size: 14px; color: #ff9d8f; } .placa b { font-variant-numeric: tabular-nums; } .aviso .placa { display: flex; } .aviso .placa b { padding: 0; background: none; color: inherit; font-size: 14px; line-height: 20px; letter-spacing: 0; } .aviso .placa small { width: 1ch; overflow: hidden; font-size: 14px; line-height: 20px; }
+  .menu { position: relative; background: rgb(255 255 255 / .8); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 14px 34px -26px rgb(16 12 24 / .5); }
+  .menu .largo { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 72px; font-size: 16px; font-weight: 500; letter-spacing: -.01em; white-space: nowrap; } .menu a { text-decoration: none; }
+  .marca { display: flex; align-items: center; gap: 8px; justify-self: start; min-height: 44px; font-size: 20px; font-weight: 700; letter-spacing: -.05em; } .marca svg { width: 36px; height: 36px; }
+  .menu nav { display: flex; gap: 8px; } .menu nav a, .menu .texto { padding: 10px 12px; border-radius: 12px; } .menu nav a:hover, .menu .texto:hover { background: #f1eff4; }
+  .menu .fim { display: flex; align-items: center; gap: 8px; justify-self: end; } .menu .botao { min-height: 44px; padding: 8px 20px; font-size: 16px; gap: 8px; }
 
   /* Capa */
-  .capa { display: flex; flex-direction: column; min-height: max(100svh, 740px); max-height: 1080px; background: #ffcb8a; }
-  .cenario { position: relative; flex: 1; min-height: 480px; color: var(--tinta); transition: color .6s var(--curva); } .virou .cenario { color: var(--creme); }
-  .cenario canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .7s var(--curva); } .tem3d canvas { opacity: 1; } .reserva { position: absolute; right: 4%; bottom: 40px; width: min(52%, 640px); transition: opacity .4s; } .tem3d .reserva { opacity: 0; }
-  .chamada { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; height: 100%; padding-block: 96px 64px; pointer-events: none; } .chamada > * { max-width: 520px; } .chamada h1 { max-width: 620px; } .chamada a { pointer-events: auto; }
-  .chamada p { margin-top: 20px; max-width: 420px; font-size: 20px; line-height: 30px; font-weight: 500; } .chamada .botao { margin-top: 28px; } .virou .chamada .botao { background: var(--sol); color: var(--tinta); box-shadow: 0 5px 0 #a87500; }
-  .painel { position: relative; margin-top: -1px; padding-block: 16px 28px; } .painel::before { content: ""; position: absolute; inset: auto 0 calc(100% - 2px); height: 44px; background: inherit; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
-  .linha1 { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 24px; } .anuncio { min-height: 32px; overflow-wrap: anywhere; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.03em; }
-  .teste { display: flex; gap: 8px; flex: none; } .campo { min-height: 48px; padding: 8px 18px; border: 0; border-radius: 16px; background: var(--noite2); color: inherit; font-weight: 500; transition: background-color .3s var(--curva); } input.campo { width: 230px; } .campo::placeholder { color: #c9bbe6; opacity: 1; } input.campo:hover { background: #3a2864; }
-  .soma { display: flex; padding: 0; } .soma button { width: 48px; border: 0; background: none; font-size: 20px; border-radius: 16px; } .soma button:hover { background: #453074; } .soma input { width: 60px; padding: 0; border: 0; background: none; text-align: center; font-weight: 600; appearance: textfield; -moz-appearance: textfield; } .soma input::-webkit-inner-spin-button { display: none; }
-  .trilho { position: relative; height: 84px; margin-top: 16px; } .trilho input { position: absolute; z-index: 2; inset: 0 0 auto; width: 100%; height: 56px; margin: 0; opacity: 0; cursor: grab; touch-action: pan-y; } .trilho input:active { cursor: grabbing; }
-  .marcas span { position: absolute; top: 20px; height: 12px; border-radius: 6px; background: #453074; overflow: visible; } .marcas i { display: block; height: 100%; border-radius: 6px; background: var(--sol); transform-origin: left; transform: scaleX(var(--p, 0)); } .marcas .depois i { background: var(--coral); } .marcas small { position: absolute; top: 32px; left: 2px; font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; color: #c9bbe6; } .marcas .depois small { color: var(--creme); }
-  .punho { position: absolute; top: 4px; left: 0; display: flex; align-items: center; gap: 8px; height: 44px; padding-inline: 16px; border-radius: 16px; background: var(--creme); color: var(--tinta); font-weight: 600; letter-spacing: -.02em; white-space: nowrap; box-shadow: 0 4px 0 #c9a983; will-change: transform; } .punho svg { width: 16px; height: 16px; } .trilho input:focus-visible ~ .punho { outline: 3px solid var(--sol); outline-offset: 3px; }
-  [data-missoes] .nivel { background: #453074; } [data-missoes] .nivel i { background: var(--sol); }
-  .painel [data-missoes] { grid-template-columns: auto minmax(80px, 1fr) auto; align-items: center; gap: 20px; margin-top: 8px; font-size: 15px; font-weight: 500; } .painel [data-missoes] .botao { min-height: 44px; padding: 8px 20px; border-radius: 14px; font-size: 15px; box-shadow: none; background: var(--sol); color: var(--tinta); }
+  .capa { padding-top: 24px; text-align: center; }
+  .boneco { position: relative; width: 300px; height: 300px; margin-inline: auto; cursor: pointer; } .boneco > * { position: absolute; inset: 0; width: 100%; height: 100%; } .boneco img { object-fit: contain; transition: opacity .3s; } .boneco canvas { opacity: 0; transition: opacity .3s; } .tem3d canvas { opacity: 1; } .tem3d img { opacity: 0; }
+  .capa h1 { margin-top: 4px; } .capa .sub { margin-top: 20px; font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -.02em; }
+  .capa .sub span:not(:last-child)::after { content: "·"; margin-inline: 8px; color: var(--claro); } .capa .sub span { white-space: nowrap; }
+  .pedir { width: min(600px, 100%); margin: 28px auto 0; padding: 8px; border-radius: 24px; background: var(--preto); color: #fff; box-shadow: var(--sombra); text-align: left; }
+  .pedir .linha { display: flex; align-items: center; gap: 4px; } .abas { display: flex; gap: 2px; }
+  .pedir .abas { flex: 1; padding: 4px; border-radius: 16px; background: #1f1c25; } .pedir .abas button { flex: 1; min-height: 40px; padding: 8px 12px; border: 0; border-radius: 12px; background: none; color: #cfcbd8; font-size: 14px; line-height: 20px; font-weight: 500; transition: background-color .3s var(--curva), color .3s var(--curva); } .pedir .abas button:hover { color: #fff; } .pedir .abas [aria-pressed="true"] { background: #fff; color: #000; } .pedir .abas [aria-pressed="true"]:hover { color: #000; }
+  .icone { display: grid; place-content: center; flex: none; width: 44px; height: 44px; border: 0; border-radius: 12px; background: none; color: #fff; transition: background-color .3s var(--curva); } .icone:hover { background: #2a2632; } .icone svg { width: 18px; height: 18px; transition: transform .5s var(--curva); }
+  .gaveta { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .5s var(--curva), visibility .5s; } .aberta .gaveta { grid-template-rows: 1fr; visibility: visible; } .gaveta > div { overflow: hidden; } .gaveta p { margin-top: 8px; padding: 16px; border-radius: 16px; background: #1f1c25; font: 400 14px/24px var(--mono); overflow-wrap: anywhere; } .gaveta b { font-weight: 500; color: #ff9d8f; }
+  .capa > .largo > .botao { margin-top: 28px; }
 
-  /* Passagens entre seções: a de baixo sobe com a própria cor */
-  .colina { position: relative; } .colina::before { content: ""; position: absolute; z-index: 1; inset: auto 0 calc(100% - 2px); height: 88px; background: inherit; pointer-events: none; -webkit-mask: var(--forma) 0 0 / 100% 100% no-repeat; mask: var(--forma) 0 0 / 100% 100% no-repeat; }
-  .morros { --forma: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 88' preserveAspectRatio='none'%3E%3Cpath d='M0 88V52C200 6 420 0 640 34s380 48 520 22 210-28 280-14v46z'/%3E%3C/svg%3E"); }
-  .nuvens { --forma: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 88' preserveAspectRatio='none'%3E%3Cpath d='M0 88V48c50-34 120-34 160 2 40-56 170-64 220-6 50-34 130-30 160 8 50-62 190-66 240-4 40-36 120-36 160 2 50-52 170-54 220 0 40-34 110-32 140 4 40-28 100-28 140-6v40z'/%3E%3C/svg%3E"); }
-  h2 { font-size: 72px; }
+  /* Cartão preto de preço */
+  .venda { padding-top: 72px; }
+  .bloco { position: relative; isolation: isolate; overflow: hidden; border-radius: 44px; background: var(--preto); color: #fff; box-shadow: var(--sombra); --suave: #b9b4c4; --linha: #2a2730; } .bloco > canvas { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; }
+  .ficha { padding: 40px 128px; text-align: left; } .ficha .colunas { display: grid; grid-template-columns: 264px 1fr 224px; align-items: center; }
+  .colunas > div + div { border-left: 1px solid var(--linha); } .colunas > :nth-child(2) { align-self: stretch; padding-inline: 28px; } .colunas > :nth-child(3) { align-self: stretch; display: grid; align-content: center; padding-left: 28px; }
+  .relampago { margin-bottom: 28px; padding: 10px 12px 10px 20px; border-radius: 20px; } .relampago p { font-size: 16px; font-weight: 600; letter-spacing: -.02em; } .relampago .placa b { background: #000; font-family: var(--mono); font-weight: 500; border-radius: 8px; }
+  .ficha .ancora { justify-content: flex-start; } .ficha .ancora s { font-size: 20px; line-height: 28px; } .ancora em { background: var(--vivo); color: #000; }
+  .ficha .grande { justify-content: flex-start; font-size: 80px; font-weight: 500; letter-spacing: -.07em; } .ficha .grande small { font-size: 24px; }
+  .selo { margin-top: 12px; font: 500 12px/16px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--suave); }
+  .ficha [data-itens] { font-size: 14px; line-height: 20px; } .ficha [data-itens] li { padding-block: 7px; border: 0; } .ficha [data-itens] li::before { border-color: var(--vivo); margin-top: 2px; } .ficha [data-itens] .so-prazo { margin-block: 8px 4px; padding: 6px 12px; background: #2a2632; } .ficha [data-itens] b { font-weight: 600; } .ficha [data-itens] .brinde { padding-block: 8px; }
+  .ficha .botao { width: 100%; } .ficha small { display: block; margin-top: 12px; font-size: 14px; line-height: 20px; color: var(--suave); } .grande small { margin-top: .35em !important; color: inherit !important; line-height: 1 !important; }
+  .ficha [data-cupom] { margin-bottom: 12px; } .nota-checkout { font-size: 14px; } [data-perda] { margin-top: 24px; text-align: center; font-size: 18px; line-height: 28px; font-weight: 500; letter-spacing: -.02em; }
 
-  /* Iscas: abas coladas no palco */
-  .provar { padding-block: 112px 192px; } .provar .sub { margin-top: 12px; font-size: 20px; line-height: 28px; color: var(--suave); }
-  .lista { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-top: 48px; padding-inline: 32px; } .lista button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; min-height: 132px; padding: 12px 8px; border: 0; border-radius: 24px 24px 0 0; background: none; color: var(--suave); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: -.02em; transition: background-color .3s var(--curva), color .3s var(--curva); }
-  .lista img { width: 72px; height: 72px; object-fit: contain; opacity: .85; transition: transform .5s var(--curva), opacity .3s var(--curva); } .lista span { display: grid; place-content: center; min-height: 40px; text-wrap: balance; } .lista button:hover { color: var(--creme); } .lista button:hover img { opacity: 1; transform: translateY(-4px) rotate(-4deg); } .lista [aria-pressed="true"], .lista [aria-pressed="true"]:hover { background: var(--c); color: var(--tinta); font-weight: 600; } .lista [aria-pressed="true"] img { opacity: 1; transform: translateY(-20px) scale(1.25); }
-  .palco { --c: #ffb59f; position: relative; display: grid; grid-template-columns: 1fr 480px; align-items: center; gap: 32px; min-height: 620px; padding: 48px 64px 48px 32px; border-radius: 40px; background: var(--c); color: var(--tinta); --suave: #62547a; --foco: #5b34d6; overflow: hidden; transition: background-color .5s var(--curva); }
-  .palco > svg { position: absolute; inset: 0; width: 100%; height: 100%; } .palco .astro { fill: color-mix(in oklab, var(--c), #fff 42%); } .palco .longe { fill: color-mix(in oklab, var(--c), #a3327a 16%); } .palco .perto { fill: color-mix(in oklab, var(--c), #a3327a 32%); } .palco path, .palco circle { transition: fill .5s var(--curva); }
-  .palco > :not(svg) { position: relative; } .palco > img { justify-self: center; align-self: end; width: 100%; height: 520px; object-fit: contain; object-position: center bottom; } .palco > img.entra { animation: chega .7s var(--curva); } @keyframes chega { from { opacity: 0; transform: translateY(64px) rotate(-8deg) scale(.8); } }
-  .tela { padding: 32px; border-radius: 28px; background: var(--cartao); } .tela.entra { animation: subir .5s var(--curva); }
-  .tela h3 { overflow-wrap: anywhere; } .tela .valor { margin-top: 4px; font-size: 72px; line-height: 1.1; font-weight: 700; letter-spacing: -.06em; } .tela .fino { color: var(--suave); } .tela > * + .fino { margin-top: 8px; } #condicao { width: fit-content; margin-top: 12px; padding: 8px 16px; border-radius: 16px; background: var(--tinta); color: var(--creme); font-size: 14px; line-height: 20px; font-weight: 500; }
-  .tela .faixa { display: flex; justify-content: space-between; align-items: center; margin: -32px -32px 24px; padding: 14px 32px; border-radius: 28px 28px 0 0; background: var(--sol); font-weight: 600; font-variant-numeric: tabular-nums; }
-  .opcoes { display: flex; gap: 4px; margin-top: 20px; padding: 4px; border-radius: 16px; background: #f6e7d0; } .opcoes button { flex: 1; min-height: 44px; padding: 4px 8px; border: 0; border-radius: 12px; background: none; font-size: 15px; line-height: 20px; font-weight: 500; transition: background-color .3s var(--curva); } .opcoes button:hover { background: #eed9ba; } .opcoes [aria-pressed="true"], .opcoes [aria-pressed="true"]:hover { background: var(--tinta); color: var(--creme); }
-  .medidor { height: 16px; margin-block: 16px 8px; border-radius: 8px; background: #f0dfc6; overflow: hidden; } .medidor i { display: block; height: 100%; border-radius: 8px; background: var(--cor); transform-origin: left; transition: transform .6s var(--curva); }
-  .tela .acao { width: 100%; min-height: 48px; margin-top: 20px; padding: 8px 16px; border: 0; border-radius: 16px; background: var(--tinta); color: var(--creme); font-weight: 600; transition: background-color .3s var(--curva); } .tela .acao:hover { background: #453074; } .tela .acao:active { transform: scale(.98); }
-  .marcavel { display: flex; align-items: center; gap: 12px; margin-block: 20px 12px; padding: 16px; border-radius: 16px; background: #f6e7d0; font-weight: 500; cursor: pointer; } .marcavel input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--cor); } .marcavel span { flex: 1; }
-  .pacote { margin-top: 16px; } .pacote li { padding: 12px 16px; margin-top: 8px; border-radius: 14px; background: #f6e7d0; font-weight: 500; transition: opacity .4s var(--curva); } .pacote .extra { background: #ddd2ff; } .pacote .fora { opacity: .45; text-decoration: line-through; }
-  .vale { --m: 12px; display: grid; place-content: center; width: 100%; min-height: 156px; margin-top: 20px; padding: 16px 32px; border: 0; border-radius: 18px; background: var(--sol); color: var(--tinta); font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -.04em; text-align: center; } .vale s { font-size: 18px; font-weight: 500; opacity: .8; } .vale b { font-size: 48px; line-height: 1.1; }
+  /* Comparação em barras */
+  .seletor { display: inline-flex; gap: 4px; margin-top: 28px; padding: 4px; border-radius: 999px; background: #f3f1f6; } .seletor button { min-height: 44px; padding: 8px 20px; border: 0; border-radius: 999px; background: none; font-size: 14px; line-height: 20px; font-weight: 500; transition: background-color .3s var(--curva), color .3s var(--curva); } .seletor button:hover { background: #e6e3eb; } .seletor [aria-pressed="true"], .seletor [aria-pressed="true"]:hover { background: var(--preto); color: #fff; }
+  .seletor + .nota { min-height: 20px; margin-top: 16px; }
+  .barras { display: grid; gap: 20px; width: min(520px, 100%); margin: 32px auto 0; text-align: left; } .barras .nome { display: flex; align-items: center; gap: 12px; font-size: 18px; line-height: 28px; font-weight: 500; letter-spacing: -.02em; color: var(--suave); } .barras .nome img { width: 32px; height: 32px; object-fit: contain; } .barras .nome b { margin-left: auto; font-weight: 600; color: var(--tinta); font-variant-numeric: tabular-nums; }
+  .barras .nivel { height: 10px; margin-top: 8px; border-radius: 5px; background: #f0eef3; } .barras .nivel i { border-radius: 5px; background: var(--tinta); transform: scaleX(var(--p)); transition: transform .8s var(--curva); } .barras.zero .nivel i { transform: scaleX(0); } .meu .nome { color: var(--tinta) !important; } .meu .nivel i { background: var(--vivo) !important; }
+  .conta { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 24px; font-weight: 500; } .soma { display: flex; border: 1px solid var(--linha); border-radius: 999px; } .soma button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; font-size: 20px; } .soma button:hover { background: #f1eff4; } .soma input { width: 64px; border: 0; background: none; text-align: center; font-weight: 600; appearance: textfield; -moz-appearance: textfield; } .soma input::-webkit-inner-spin-button { display: none; }
+  .passos { width: min(520px, 100%); margin: 56px auto 0; } .passos .nivel { background: #f0eef3; } .passos .nivel i { background: var(--vivo); } .passos ol { justify-content: center; color: var(--suave); } .passos li { opacity: 1; } .passos .feito { color: var(--tinta); } .passos .botao { justify-self: center; } .passos p { font-weight: 500; }
 
-  .fala { padding-block: 176px 224px; background: var(--fundo); } .fala .frase { max-width: 1240px; font-size: 80px; line-height: 1.08; font-weight: 700; letter-spacing: -.05em; } .frase img { height: 1.25em; margin: -.25em 0 -.2em .1em; vertical-align: middle; transform: scale(.3) rotate(-24deg); transition: transform .8s var(--curva); } .frase .visto img { transform: none; }
+  /* O que ela monta: seção presa enquanto os quatro cartões passam */
+  .casos { position: relative; } .preso { padding-block: 64px 48px; text-align: center; }
+  .trilhos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 40px; padding: 16px; border-radius: 32px; background: #fff; box-shadow: 0 0 0 1px rgb(16 12 24 / .05), 0 32px 72px -32px rgb(16 12 24 / .3); text-align: left; }
+  .caso { display: flex; flex-direction: column; min-width: 0; padding: 16px; border-radius: 20px; box-shadow: inset 0 0 0 1px var(--linha); background: #fff; cursor: pointer; transition: transform .5s var(--curva), box-shadow .5s var(--curva); } .caso.ativo { transform: translateY(-10px); box-shadow: inset 0 0 0 2px var(--vivo), 0 24px 40px -24px rgb(219 47 27 / .5); }
+  .caso h3 { display: flex; align-items: center; gap: 12px; } .caso h3 i { display: grid; place-content: center; width: 40px; height: 40px; border-radius: 12px; background: var(--preto); color: #fff; } .caso h3 svg { width: 20px; height: 20px; } .caso > p { margin-top: 8px; min-height: 40px; font-size: 14px; line-height: 20px; color: var(--suave); }
+  .mini { position: relative; flex: 1; display: grid; align-content: center; gap: 8px; min-height: 216px; margin-block: 16px; padding: 12px; border-radius: 12px; background: #f6f5f8; font-size: 14px; line-height: 20px; overflow: hidden; } .rotulo-caso { align-self: center; padding: 6px 14px; border-radius: 999px; background: var(--preto); color: #fff; font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; }
+  .pontos { display: flex; justify-content: center; gap: 4px; margin-top: 24px; } .pontos button { width: 24px; height: 24px; padding: 8px; border: 0; background: none; } .pontos button::before { content: ""; display: block; width: 8px; height: 8px; border-radius: 4px; background: #cdc9d5; transition: transform .3s var(--curva), background-color .3s var(--curva); } .pontos [aria-pressed="true"]::before { background: var(--preto); transform: scaleX(2); }
+  .folha { padding: 10px 12px; border-radius: 10px; background: #fff; box-shadow: 0 1px 2px rgb(16 12 24 / .08); } .folha b { font-weight: 600; } .troca { position: relative; height: 40px; font-size: 30px; line-height: 40px; font-weight: 600; letter-spacing: -.05em; } .troca span { position: absolute; inset: 0; } .troca span:first-child { opacity: 0; } .mini .nivel i { background: var(--vivo); }
+  .ativo .correr { animation: correr 5s linear infinite; } @keyframes correr { 0% { transform: scaleX(0); } 70%, 100% { transform: scaleX(1); } } .ativo .antes { animation: antes 5s infinite; } @keyframes antes { 0%, 69% { opacity: 1; } 71%, 100% { opacity: 0; } } .ativo .depois { animation: depois 5s infinite; } @keyframes depois { 0%, 69% { opacity: 0; } 71%, 100% { opacity: 1; } }
+  .mini .giro { width: 132px; margin-inline: auto; } .giro g { transform-origin: 0 0; transform: rotate(-30deg); } .ativo .giro g { animation: girar 5s cubic-bezier(.12, .72, .08, 1) infinite; } @keyframes girar { from { transform: rotate(-30deg); } 80%, to { transform: rotate(1050deg); } } .mini .vale { padding: 8px; border-radius: 8px; background: var(--f0); font-weight: 600; text-align: center; font-size: 12px; line-height: 16px; } 
+  .pacote { display: grid; gap: 8px; } .pacote li { display: flex; justify-content: space-between; gap: 8px; } .pacote em { font-style: normal; color: var(--cor); font-weight: 500; } .ativo .pacote li { animation: chega 5s var(--curva) infinite; } .ativo .pacote li:nth-child(2) { animation-delay: .3s; } .ativo .pacote li:nth-child(3) { animation-delay: .6s; } @keyframes chega { 0% { opacity: 0; transform: translateY(12px); } 14%, 100% { opacity: 1; transform: none; } }
+  .abinhas { display: grid; gap: 4px; } .abinhas span { padding: 8px 12px; border-radius: 10px 10px 4px 4px; background: #e6e3eb; color: var(--suave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .abinhas span:first-child { background: #fff; color: var(--tinta); font-weight: 600; } .ativo .abinhas span:first-child, .ativo .canto { animation: chama 1.250s var(--curva) infinite alternate; } @keyframes chama { to { transform: translateY(-4px); } } .canto { justify-self: end; margin-top: 24px; padding: 10px 14px; border-radius: 10px; background: var(--cor); color: #fff; font-size: 12px; line-height: 16px; font-weight: 600; }
+  @media (min-width: 1000px) and (min-height: 820px) { .casos { height: 300vh; } .preso { position: sticky; top: 156px; } }
 
-  /* Ganchos: etiquetas penduradas na linha */
-  .ganchos { background: var(--sol); padding-block: 72px 208px; --suave: #62547a; } .ganchos h2 { max-width: 700px; }
-  .corda { position: relative; margin-top: 72px; } .corda + .corda { margin-top: 64px; } .corda > svg { position: absolute; top: 0; left: 0; width: 100%; height: 64px; overflow: visible; } .corda > img { position: absolute; z-index: 1; right: max(48px, (100% - 1180px) / 2); bottom: calc(100% - 78px); width: 300px; transform-origin: 50% 90%; animation: equilibra 3.2s cubic-bezier(.45, 0, .55, 1) infinite alternate; } @keyframes equilibra { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
-  .anzois { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; } .anzois li { position: relative; display: flex; flex-direction: column; margin-top: 96px; padding: 48px 16px 24px; border-radius: 32px; background: var(--cartao); transform-origin: 50% -56px; transition: transform .8s cubic-bezier(.3, 1.8, .5, 1); } .anzois li:nth-child(2) { margin-top: 116px; } .anzois li:hover { transform: rotate(-1.6deg); } .anzois li:nth-child(2):hover { transform: rotate(1.6deg); }
-  .anzois li::before { content: ""; position: absolute; top: 12px; left: calc(50% - 12px); width: 24px; height: 24px; border-radius: 50%; background: var(--sol); box-shadow: inset 0 0 0 5px var(--coral); } .anzois li::after { content: ""; position: absolute; left: calc(50% - 25px); bottom: calc(100% - 34px); width: 32px; height: 96px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 96' fill='none' stroke='%231d0f33' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M25 2v76a11 11 0 0 1-22 0v-7l7 6'/%3E%3C/svg%3E") center / contain no-repeat; }
-  .anzois h3, .anzois p { padding-inline: 8px; } .anzois p { color: var(--suave); }
-  .demo { position: relative; display: grid; place-content: center; height: 208px; margin-bottom: 20px; padding: 16px; border-radius: 20px; background: var(--d, #f6e7d0); font-weight: 600; font-size: 18px; line-height: 24px; letter-spacing: -.03em; text-align: center; overflow: hidden; } .demo * { transition: transform .7s var(--curva), opacity .4s var(--curva), background-color .4s var(--curva); }
-  .demo.custo { --d: #ffd9cf; grid-template-columns: 96px 96px; place-content: end center; align-items: end; gap: 12px; padding-bottom: 0; } .custo b { display: grid; align-content: start; padding-top: 12px; height: 104px; border-radius: 16px 16px 0 0; background: #fff; transform-origin: bottom; } .custo b small { font-size: 14px; line-height: 20px; font-weight: 500; } .custo b + b { height: 168px; background: var(--cor); color: #fff; } [data-p="0"] .custo b + b { transform: translateY(64px); } .custo em { position: absolute; top: 16px; left: 16px; font-style: normal; font-size: 14px; line-height: 20px; padding: 4px 12px; border-radius: 10px; background: var(--tinta); color: var(--sol); } [data-p="0"] .custo em { opacity: 0; transform: translateY(12px); }
-  .demo.reta { --d: var(--noite); color: var(--creme); gap: 12px; } .contas { display: flex; justify-content: center; gap: 6px; } .contas b { display: grid; place-content: center; width: 64px; height: 72px; border-radius: 16px; background: var(--noite2); color: var(--sol); font-size: 36px; font-variant-numeric: tabular-nums; } [data-p="2"] .contas b { background: var(--cor); color: #fff; }
-  .demo.passos { --d: #ddd2ff; gap: 16px; } .passos div { display: flex; align-items: center; } .passos i { display: grid; place-content: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; } .passos i + i { margin-left: 24px; } .passos i::before { content: ""; width: 10px; height: 18px; margin-top: -4px; border: solid #fff; border-width: 0 4px 4px 0; transform: rotate(42deg); } .passos i:nth-child(1), [data-p="1"] .passos i:nth-child(2), [data-p="2"] .passos i { background: #0d7d57; }
-  .demo.navega { --d: #a9dcff; grid-template-columns: minmax(0, 1fr); place-content: end stretch; padding: 0 0 0 24px; } .navega div { display: flex; gap: 4px; } .navega span { flex: 1; min-width: 0; overflow: hidden; padding: 12px 16px; border-radius: 14px 14px 0 0; background: #d5eeff; font-size: 14px; line-height: 20px; font-weight: 500; text-align: left; white-space: nowrap; text-overflow: ellipsis; } .navega span:first-child { flex: 2.4; } .navega span:last-child { background: #fff; } .navega::after { content: ""; height: 112px; background: linear-gradient(#ffd9d1 0 0) 24px 28px / 52% 20px no-repeat, linear-gradient(#efe6f7 0 0) 24px 64px / 76% 10px no-repeat, linear-gradient(#efe6f7 0 0) 24px 84px / 64% 10px no-repeat, #fff; border-radius: 0 0 0 0; } [data-p="1"] .navega span:first-child, [data-p="2"] .navega span:first-child { background: var(--sol); transform: translateY(-6px); }
-  .demo.guarda { --d: #c5f0dc; } .guarda b { display: grid; padding: 16px 40px; background: #0d7d57; color: #fff; font-size: 40px; line-height: 44px; letter-spacing: -.05em; --m: 10px; } .guarda b small { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0; } .guarda p { margin-top: 12px; padding: 0; font-size: 14px; line-height: 20px; font-weight: 500; color: inherit; } [data-p="0"] .guarda b { transform: rotate(-5deg); } [data-p="1"] .guarda b { transform: rotate(3deg); }
-  .demo.canto { --d: #ffd9a3; place-content: end; padding: 0; } .canto::before { content: ""; position: absolute; inset: 24px 24px 0; border-radius: 16px 16px 0 0; background: radial-gradient(circle at 20px 20px, #ecdcc4 5px, #0000 5.5px), linear-gradient(#ecdcc4 0 0) 24px 48px / 46% 20px no-repeat, linear-gradient(#f3e8d6 0 0) 24px 84px / 70% 10px no-repeat, #fffaf2; } .canto b { position: relative; margin: 0 12px 16px; padding: 12px 24px; background: var(--cor); color: #fff; font-size: 16px; --m: 7px; } [data-p="0"] .canto b { opacity: 0; transform: translateX(80px); }
-  .vale, .guarda b, .canto b, .ficha [data-itens] :is(.bonus, .brinde) { -webkit-mask: radial-gradient(circle var(--m) at 0 50%, #0000 97%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle var(--m) at 100% 50%, #0000 97%, #000) 100% 0 / 51% 100% no-repeat; mask: radial-gradient(circle var(--m) at 0 50%, #0000 97%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle var(--m) at 100% 50%, #0000 97%, #000) 100% 0 / 51% 100% no-repeat; }
+  .fala .frase { margin-inline: auto; font-weight: 500; letter-spacing: -.045em; line-height: 1.1; text-align: center; }
 
-  /* Páginas: vitrine no céu */
-  .paginas { padding-block: 72px 208px; background: #a9dcff; --suave: #2f4a68; text-align: center; } .paginas h2 { max-width: 900px; margin-inline: auto; } .paginas > svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; fill: #c6e8ff; pointer-events: none; } .paginas > :not(svg) { position: relative; }
-  .esteira { --l: min(820px, 80vw); display: flex; gap: 32px; margin-top: 56px; padding-inline: calc(50% - var(--l) / 2); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; } .esteira::-webkit-scrollbar { display: none; } .esteira li { flex: none; width: var(--l); scroll-snap-align: center; cursor: pointer; }
-  .esteira figure { margin: 0; padding: 0 8px 8px; border-radius: 28px; background: var(--tinta); overflow: hidden; } .esteira figure::before { content: ""; display: block; height: 40px; background: radial-gradient(circle at 20px 50%, var(--coral) 5px, #0000 5.5px), radial-gradient(circle at 38px 50%, var(--sol) 5px, #0000 5.5px), radial-gradient(circle at 56px 50%, #2fc792 5px, #0000 5.5px); } .esteira img { display: block; width: 100%; aspect-ratio: 16 / 9.4; object-fit: cover; object-position: left top; border-radius: 20px; } .esteira h3 { margin-top: 20px; font-size: 24px; line-height: 32px; } .esteira p { color: var(--suave); }
-  @supports (animation-timeline: view()) { .esteira li { animation: vitrine linear both; animation-timeline: view(inline); } @keyframes vitrine { from { transform: translateX(-12%) rotate(5deg) scale(.7); opacity: .5; } 50% { transform: none; opacity: 1; } to { transform: translateX(12%) rotate(-5deg) scale(.7); opacity: .5; } } }
-  .setas { display: flex; justify-content: center; gap: 8px; margin-top: 24px; } .setas button { display: grid; place-content: center; width: 60px; height: 60px; border: 0; border-radius: 20px; background: var(--tinta); color: var(--creme); transition: background-color .3s var(--curva), transform .25s var(--curva); } .setas button:hover { background: #453074; } .setas button:active { transform: scale(.94); }
+  /* Catálogo */
+  .barras li { list-style: none; } .categoria { display: block; width: 100%; padding: 0; border: 0; border-radius: 8px; background: none; text-align: left; } .categoria:hover .nome { color: var(--tinta); } .categoria:hover .nivel i, .categoria[aria-expanded="true"] .nivel i { background: var(--vivo); } .nomes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .nomes li { padding: 6px 12px; border-radius: 999px; background: #f3f1f6; font-size: 14px; line-height: 20px; } #catalogo .contorno { margin-top: 32px; }
 
-  /* Conversa: a fala vira página no telefone */
-  .conversa { padding-block: 88px 224px; background: var(--lilas); --suave: #43345f; } .conversa .grade { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: center; } .conversa ol { display: grid; margin-top: 40px; counter-reset: p; } .conversa ol li { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 0 20px; padding-bottom: 28px; counter-increment: p; } .conversa ol li:not(:last-child)::after { content: ""; position: absolute; top: 60px; bottom: 4px; left: 26px; width: 4px; border-radius: 2px; background: #9d86ee; } .conversa ol li::before { content: counter(p); grid-row: span 2; display: grid; place-content: center; width: 56px; height: 56px; border-radius: 20px; background: var(--tinta); color: var(--sol); font-size: 24px; font-weight: 700; } .conversa ol p { max-width: 340px; color: var(--suave); }
-  .resultado-vivo { position: relative; padding-right: 212px; } .chat { padding: 28px 128px 28px 28px; min-height: 560px; border-radius: 36px; background: var(--cartao); font-size: 18px; line-height: 28px; } .chat div + div { margin-top: 12px; } .chat dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .chat dd { width: fit-content; max-width: 100%; padding: 14px 20px; border-radius: 22px 22px 22px 6px; background: #f6e7d0; overflow-wrap: anywhere; } .chat .voce dd { margin-left: auto; border-radius: 22px 22px 6px 22px; background: var(--tinta); color: var(--creme); }
-  .fone { position: absolute; right: 0; top: 50%; width: 312px; padding: 10px; border-radius: 48px; background: var(--tinta); box-shadow: 0 24px 64px rgb(29 15 51 / .3); translate: 0 -50%; } .fone > div { position: relative; display: flex; flex-direction: column; height: 600px; border-radius: 38px; background: #ff6a55; overflow: hidden; } .fone .aviso { padding: 14px 16px; background: var(--sol); font-size: 14px; line-height: 20px; font-weight: 600; text-align: center; } .fone h3 { padding: 28px 20px 0; font-size: 36px; line-height: 38px; font-weight: 700; letter-spacing: -.05em; overflow-wrap: anywhere; } .fone img { position: absolute; left: 50%; bottom: 168px; width: 216px; translate: -50% 0; }
-  .fone section { position: relative; margin: auto 10px 10px; padding: 20px; border-radius: 28px; background: var(--cartao); } .fone section b { display: block; font-size: 48px; line-height: 52px; letter-spacing: -.06em; } .fone section p { font-size: 14px; line-height: 20px; color: #62547a; } .fone section span { display: block; margin-top: 12px; padding: 12px; border-radius: 16px; background: var(--cor); color: #fff; font-weight: 600; text-align: center; }
-  .espera .chat div { opacity: 0; transform: translateY(20px); } .espera .fone { opacity: 0; transform: translateY(96px) rotate(8deg); } .chat div, .fone { transition: opacity .5s var(--curva), transform .8s var(--curva); } .chat div:nth-child(2) { transition-delay: .5s; } .chat div:nth-child(3) { transition-delay: 1.1s; } .chat div:nth-child(4) { transition-delay: 1.6s; } .fone { transition-delay: 2.1s; }
+  /* Modelos */
+  .janela { margin-top: 32px; padding: 12px; border-radius: 32px; background: var(--preto); box-shadow: var(--sombra); } .janela div { overflow: hidden; border-radius: 20px; } .janela img { display: block; width: 102.5%; max-width: none; aspect-ratio: 16 / 9; object-fit: cover; object-position: left top; } .janela.troca-img img { animation: surgir .6s var(--curva); } @keyframes surgir { from { opacity: 0; transform: translateY(12px); } }
 
-  /* Compra */
-  .venda { padding-block: 104px 208px; background: var(--coral); --suave: #521a14; --foco: var(--tinta); } .venda > .chao { position: absolute; z-index: 1; inset: auto 0 0; width: 100%; height: 320px; fill: #f04f3c; } .venda .grade { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 480px; gap: 72px; align-items: start; } .venda h2 { font-size: 96px; } .torcida { position: absolute; z-index: 2; left: max(16px, (100% - 1320px) / 2); bottom: 56px; width: 660px; }
-  .venda .lado { margin-top: 24px; max-width: 480px; font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: -.03em; } .venda [data-missoes] { max-width: 520px; margin-top: 12px; padding: 24px; border-radius: 24px; background: #ffb3a4; } .venda [data-missoes] .nivel { height: 12px; border-radius: 6px; background: #f1897a; } .venda [data-missoes] .nivel i { background: var(--tinta); } .venda [data-missoes] .botao { background: var(--sol); color: var(--tinta); box-shadow: 0 5px 0 #b07c00; }
-  .troca { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; max-width: 520px; margin-top: 40px; } .troca p { padding: 20px 24px; border-radius: 24px; background: var(--sol); font-weight: 500; } .troca b { display: block; font-size: 40px; line-height: 48px; font-weight: 700; letter-spacing: -.06em; white-space: nowrap; } .troca p + p { background: var(--noite); color: var(--creme); }
-  .compra { position: relative; padding-top: 216px; } .compra > img { position: absolute; top: -34px; left: 50%; width: 400px; transform: translateX(-50%); } .raios { position: absolute; top: -260px; left: 50%; width: 900px; height: 900px; margin-left: -450px; fill: #ff8673; animation: gira 90s linear infinite; } @keyframes gira { to { transform: rotate(1turn); } } .venda { overflow-x: clip; } .brilho { position: absolute; z-index: 1; inset: -88px 0 0; overflow: hidden; pointer-events: none; -webkit-mask: var(--forma) 0 0 / 100% 88px no-repeat, linear-gradient(#000 0 0) 0 87px / 100% 100% no-repeat; mask: var(--forma) 0 0 / 100% 88px no-repeat, linear-gradient(#000 0 0) 0 87px / 100% 100% no-repeat; } .brilho .raios { top: -68px; left: calc(50% + min(660px, 50% - 24px) - 240px); } .compra .raios { display: none; } .venda .grade > :first-child { position: relative; z-index: 1; }
-  .ficha { position: relative; padding: 32px; border-radius: 32px; background: var(--cartao); --suave: #62547a; } .ficha .topico { display: flex; justify-content: space-between; align-items: start; gap: 16px; } .ficha .topico span { padding: 4px 12px; border-radius: 10px; background: #bdf0d8; font-size: 14px; line-height: 20px; font-weight: 600; }
-  .ficha .relampago { margin-top: 20px; padding: 12px 12px 12px 18px; border-radius: 18px; background: var(--noite); color: var(--creme); } .ficha .relampago p { font-size: 16px; font-weight: 600; } .ficha .relampago p svg { color: var(--sol); } .ficha .relampago .placa b { background: #453074; color: var(--sol); border-radius: 8px; font-weight: 600; }
-  .ficha .preco { margin-block: 20px 0; } .ficha :is(.ancora, .grande) { justify-content: flex-start; } .grande { font-size: 96px; letter-spacing: -.07em; } .ancora em { border-radius: 10px; } .ficha [data-perda] { margin-block: 0 12px; color: var(--cor); }
-  .ficha [data-itens] li::before { border-color: #0d7d57; } .ficha [data-itens] .so-prazo { margin-top: 20px; padding: 8px 16px; border-radius: 12px; background: var(--sol); color: var(--tinta); } .ficha [data-itens] :is(.bonus, .brinde) { --m: 8px; margin-top: 8px; padding: 12px 24px; border: 0; border-radius: 12px; background: #e3daff; color: var(--tinta); }
-  .ficha [data-cupom] { margin-top: 16px; background: #bdf0d8; color: var(--tinta); border-radius: 14px; } .ficha .botao { width: 100%; min-height: 68px; margin-top: 20px; font-size: 20px; } .ficha > small { display: block; margin-top: 20px; font-size: 14px; line-height: 20px; color: var(--suave); text-align: center; }
+  /* Conversa */
+  .terminal { width: min(760px, 100%); margin: 40px auto 0; padding: 12px; border-radius: 32px; background: var(--preto); color: #fff; box-shadow: var(--sombra); text-align: left; } .terminal dl { display: grid; gap: 20px; padding: 24px; border-radius: 20px; background: #1f1c25; font: 400 14px/24px var(--mono); } .terminal dt { color: #b9b4c4; } .terminal .voce dt { color: #ff9d8f; } .terminal dd b { font-weight: 500; color: #ff9d8f; }
+  .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; } .tres p { margin-top: 4px; color: var(--suave); }
 
-  .duvidas { padding-block: 104px 240px; background: var(--fundo); } .duvidas .grade { display: grid; grid-template-columns: 440px 1fr; gap: 80px; align-items: start; } .duvidas .janela { position: relative; width: 400px; height: 400px; margin-top: 40px; border-radius: 50%; background: #a9dcff; overflow: hidden; } .janela svg { position: absolute; inset: 0; } .janela img { position: absolute; left: 6px; bottom: 28px; width: 388px; }
-  .faq { display: grid; gap: 8px; } .faq details { border: 0; border-radius: 24px; background: var(--cartao); transition: background-color .4s var(--curva); } .faq details:hover { background: #ffe9c9; } .faq details[open] { background: var(--sol); --suave: #3d2c10; } .faq summary { align-items: center; padding: 20px 20px 20px 28px; font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -.03em; } .faq summary::after { flex: none; display: grid; place-content: center; width: 40px; height: 40px; border-radius: 14px; background: var(--tinta); color: var(--creme); font-weight: 500; } .faq details p { padding: 0 28px 28px; }
+  /* Dúvidas em balões */
+  .faq { display: grid; justify-items: center; gap: 12px; margin-top: 40px; } .faq details { border: 0; max-width: 100%; text-align: left; } .faq summary { width: fit-content; max-width: 100%; margin-inline: auto; align-items: center; gap: 16px; min-height: 48px; padding: 10px 20px; border-radius: 20px 20px 20px 6px; background: var(--preto); color: #fff; font-size: 16px; line-height: 24px; box-shadow: 0 16px 32px -20px rgb(16 12 24 / .7); transition: background-color .3s var(--curva); } .faq summary:hover { background: #2b2338; } .faq summary::after { color: #fff; font-size: 20px; } .faq details p { width: min(560px, 100%); margin: 8px auto 12px; padding: 16px 20px; border-radius: 20px 20px 6px 20px; background: #f3f1f6; color: var(--tinta); }
 
-  footer { padding-block: 112px 0; text-align: center; overflow-x: clip; } footer h2 { max-width: 1000px; margin-inline: auto; font-size: 112px; } footer .botao { margin-top: 40px; } footer .ceu { position: absolute; inset: 0; width: 100%; height: 100%; } footer .largo { position: relative; } footer .cama { position: relative; margin-top: 48px; } footer .cama svg { position: absolute; inset: auto 0 0; width: 100%; height: 300px; } footer .cama img { position: relative; display: block; width: min(1240px, 100% - 16px); margin-inline: auto; padding-bottom: 96px; } footer .legal { position: relative; padding: 0 32px 120px; background: #3a2470; font-size: 14px; line-height: 20px; color: var(--suave); }
+  /* Fim */
+  .final { padding-top: 0; } .final .bloco { display: grid; justify-items: center; padding: 56px 24px 64px; } .final img { width: 220px; } .final h2 { font-size: 48px; } .final .lado { margin-top: 12px; color: var(--suave); } .final .botao { margin-top: 28px; }
+  footer { padding-bottom: 112px; } .pe { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 24px 48px; padding: 32px 40px; border-radius: 32px; box-shadow: 0 0 0 1px rgb(16 12 24 / .06), 0 32px 72px -40px rgb(16 12 24 / .35); } .pe img { width: 136px; } .pe h2 { font-size: 24px; line-height: 32px; letter-spacing: -.03em; } .pe p { color: var(--suave); } .pe .botao { margin-top: 16px; } .pe ul a { display: block; padding-block: 6px; text-decoration: none; font-weight: 500; } .pe ul a:hover { color: var(--cor); }
+  .legal { margin-top: 24px; font-size: 14px; line-height: 20px; color: var(--suave); text-align: center; overflow-wrap: anywhere; }
 
-  .barra { inset: auto auto 16px 50%; width: max-content; max-width: calc(100% - 32px); padding: 10px 10px 10px 24px; border-radius: 24px; background: var(--cartao); box-shadow: 0 8px 32px rgb(29 15 51 / .24); transform: translate(-50%, 160%); } .barra.visivel { transform: translate(-50%, 0); } .barra .botao { min-width: 0; min-height: 52px; padding-inline: 24px; border-radius: 16px; font-size: 16px; white-space: nowrap; box-shadow: none; } .barra .botao:active { transform: scale(.98); } .barra p b { letter-spacing: -.05em; }
-  .lembrete { background: var(--sol); color: var(--tinta); }
+  /* Barra, bilhete e pop-up */
+  .barra { inset: auto auto 16px 50%; width: max-content; max-width: calc(100% - 32px); padding: 8px 8px 8px 24px; border-radius: 999px; background: var(--preto); color: #fff; --suave: #b9b4c4; box-shadow: var(--sombra); transform: translate(-50%, 160%); } .barra.visivel { transform: translate(-50%, 0); } .barra .botao { min-width: 0; white-space: nowrap; } .barra p b { font-weight: 600; letter-spacing: -.04em; }
+  .saida { border-radius: 36px; padding: 36px 28px 28px; box-shadow: var(--sombra); } .saida h2 { letter-spacing: -.04em; font-weight: 600; } .saida .grande { color: var(--tinta); font-weight: 600; letter-spacing: -.06em; } .saida .botao { background: var(--cor); justify-content: center; } .saida .botao:hover { background: #b92411; } .saida .rotulo { font-family: Geist, sans-serif; } .tijolos .placa b { font-family: var(--mono); font-weight: 500; } .saida::backdrop { background: rgb(0 0 0 / .72); }
+  .saida .miolo-roda { font-weight: 600; } @media (min-width: 761px) { .saida.jogo h2 { font-size: 36px; line-height: 40px; } }
 
-  .saida { padding: 40px 32px 32px; border-radius: 32px; } .saida::backdrop { background: rgb(29 15 51 / .78); } .saida h2 { font-size: 32px; line-height: 38px; }
-  .saida:not(.carta, .ganhou) { --cartao: #ffdf8a; --suave: #4a3510; }
-  .roda { margin-top: 40px; } .roda::before { top: -16px; width: 32px; height: 32px; background: var(--tinta); } .fatia { stroke-width: 2.5; } .aro { stroke: var(--tinta); stroke-width: 4; } .eixo { fill: var(--tinta); stroke: none; } .rotulo { letter-spacing: -.05em; } .parou .fatia.ganha { fill: #0d7d57; }
-  .ganhou { --suave: #4a3510; background: var(--sol); padding-top: 24px; } .ganhou h2 { padding: 148px 16px 0; background: url(img/cupom.webp) center top / 172px no-repeat; font-size: 30px; line-height: 36px; } .ganhou .grande { color: var(--tinta); font-size: 88px; margin-block: 0 12px; } .ganhou .ancora { margin-top: 8px; } .ganhou .presente { margin-top: 0; background: var(--cartao); color: var(--tinta); border-radius: 16px; } .ganhou .tijolos { margin-top: 12px; } .ganhou .tijolos .placa b { color: var(--sol); border-radius: 12px; font-weight: 600; } .ganhou .nota { margin-top: 20px; }
-
-  @media (max-width: 1240px) { .topo nav { display: none; } .topo .campanha { margin-left: auto; } h1, .venda h2 { font-size: 64px; } h2 { font-size: 54px; } footer h2 { font-size: 80px; } .fala .frase { font-size: 60px; } .linha1 { align-items: flex-end; } .chamada p { max-width: 360px; font-size: 18px; line-height: 28px; }
-    .lista { padding-inline: 16px; } .palco { grid-template-columns: 1fr 420px; padding-inline: 16px 40px; } .corda > img { width: 240px; bottom: calc(100% - 66px); } .anzois { gap: 16px; } .conversa .grade { grid-template-columns: minmax(0, 1fr); } .conversa ol { grid-template-columns: repeat(3, 1fr); gap: 24px; } .conversa ol li { grid-template-columns: 1fr; padding: 0; align-content: start; } .conversa ol li:not(:last-child)::after { top: 26px; bottom: auto; left: 68px; right: -12px; width: auto; height: 4px; } .conversa ol h3 { margin-top: 12px; }
-    .venda .grade { grid-template-columns: 1fr 440px; gap: 40px; } .torcida { width: 480px; } .troca { gap: 8px; } .troca p { padding: 16px 20px; } .troca b { font-size: 32px; line-height: 40px; } .duvidas .grade { grid-template-columns: 320px 1fr; gap: 40px; } .duvidas .janela { width: 320px; height: 320px; } .janela svg { width: 320px; } .janela img { width: 310px; bottom: 22px; } }
-  @media (max-width: 860px) { .brilho .raios { visibility: hidden; } .compra .raios { display: block; } .palco, .venda .grade, .duvidas .grade { grid-template-columns: minmax(0, 1fr); } .linha1 { flex-direction: column; align-items: stretch; gap: 12px; } .painel [data-missoes] { grid-template-columns: 1fr; gap: 10px; } .lista { display: flex; margin-inline: -16px; overflow-x: auto; padding: 20px 16px 0; margin-top: 24px; scrollbar-width: none; } .lista::-webkit-scrollbar { display: none; } .lista button { flex: none; width: 124px; } .palco { padding: 24px; } .palco > img { height: 300px; } .palco > svg { height: 360px; } .palco .perto { transform: translateY(-30px); } 
-    .corda { margin-top: 160px; } .corda + .corda { margin-top: 0; } .corda + .corda > svg { display: none; } .corda > img { right: 16px; bottom: calc(100% - 58px); width: 200px; } .anzois { grid-template-columns: minmax(0, 1fr); gap: 0; } .anzois li, .anzois li:nth-child(2) { width: 100%; max-width: 440px; margin: 88px auto 0; } .torcida { display: none; } .venda { padding-bottom: 176px; } }
+  @media (max-width: 999px) {
+    .ficha { padding: 32px 40px 120px; } .ficha .colunas { grid-template-columns: 1fr 1fr; gap: 28px 0; } .colunas > :nth-child(3) { grid-column: 1 / -1; padding: 0; border: 0 !important; }
+    .trilhos { grid-template-columns: 1fr 1fr; } .pe { grid-template-columns: auto 1fr; } .pe ul { grid-column: 2; } .pe ul + ul { margin-top: -24px; }
+  }
+  @media (max-width: 999px), (max-height: 719px) { .topo { display: contents; } .menu { position: sticky; z-index: 16; top: 0; } html { scroll-padding-top: 96px; } }
   @media (max-width: 760px) {
-    .largo { width: calc(100% - 32px); } h1 { font-size: 48px; line-height: 1.04; } h2, .venda h2 { font-size: 44px; line-height: 1.04; } footer h2 { font-size: 48px; line-height: 1; } .fala .frase { font-size: 38px; line-height: 1.12; } .colina::before { height: 40px; }
-    .topo { top: 8px; width: calc(100% - 16px); gap: 8px; padding-left: 12px; } .topo .campanha { margin-inline: auto; } .topo .campanha > span:first-child { display: none; } .marca span { display: none; } .topo .placa b { min-width: 30px; }
-    .capa { max-height: none; } .cenario { min-height: 700px; } .chamada { justify-content: flex-start; height: auto; padding-block: 88px 0; } .chamada p { margin-top: 12px; font-size: 16px; line-height: 24px; } .chamada .botao { margin-top: 16px; min-height: 52px; } .reserva { right: 0; width: 100%; }
-    .painel { padding-block: 8px 24px; } .painel::before { height: 24px; } .anuncio { font-size: 20px; line-height: 28px; min-height: 56px; } .teste label { flex: 1; min-width: 0; } input.campo { width: 100%; } .soma button { width: 40px; } .soma input { width: 48px; } .marcas span:not(:first-child, .depois) small { display: none; }
-    .provar { padding-block: 72px 112px; } .palco { margin-inline: -8px; padding: 16px; gap: 8px; border-radius: 28px; } .palco > img { height: 260px; } .tela { padding: 20px; border-radius: 20px; } .tela .valor { font-size: 56px; } .tela .faixa { margin: -20px -20px 16px; padding-inline: 20px; border-radius: 20px 20px 0 0; }
-    .fala { padding-block: 80px 128px; } .ganchos, .paginas { padding-block: 56px 120px; } .conversa, .venda { padding-block: 64px 128px; } .duvidas { padding-block: 64px 136px; } .esteira { --l: 84vw; gap: 12px; margin-top: 32px; } .esteira figure { border-radius: 20px; padding: 0 5px 5px; } .esteira figure::before { height: 28px; } .esteira img { border-radius: 15px; } .setas { margin-top: 20px; }
-    .conversa ol { grid-template-columns: minmax(0, 1fr); } .conversa ol li { grid-template-columns: 56px 1fr; gap: 0 16px; } .conversa ol h3 { margin: 0; } .conversa ol li:not(:last-child)::after { display: none; } .resultado-vivo { padding: 0; margin-inline: -8px; } .chat { min-height: 0; padding: 16px 16px 96px; font-size: 16px; line-height: 24px; border-radius: 28px; } .fone { position: relative; top: 0; width: 288px; margin: -72px auto 0; translate: none; } .fone > div { height: 560px; }
-    .venda .lado { font-size: 20px; line-height: 28px; } .troca { margin-top: 24px; } .troca p { padding: 16px; font-size: 14px; line-height: 20px; border-radius: 20px; } .troca b { font-size: 30px; line-height: 40px; } .compra { padding-top: 168px; } .compra > img { width: 300px; top: -20px; } .raios { top: -180px; width: 640px; height: 640px; margin-left: -320px; } .ficha { margin-inline: -8px; padding: 20px; border-radius: 28px; } .ficha .topico { flex-direction: row; } .grande { font-size: 76px; }
-    .duvidas .grade { gap: 32px; } .duvidas .janela { width: 260px; height: 260px; margin: 24px auto 0; } .janela svg { width: 260px; } .janela img { width: 252px; left: 4px; bottom: 18px; } .faq summary { padding: 16px 16px 16px 20px; font-size: 18px; line-height: 24px; } .faq details p { padding: 0 20px 20px; }
-    footer { padding-top: 72px; } footer .cama svg { height: 150px; } footer .cama img { width: 100%; padding-bottom: 48px; } .barra { width: calc(100% - 16px); max-width: none; bottom: 8px; padding-left: 20px; } .saida { padding: 32px 20px 20px; } .ganhou { padding-top: 16px; } .ganhou h2 { padding-top: 120px; background-size: 140px; font-size: 26px; line-height: 32px; }
+    h1 { font-size: min(44px, 11.6vw); } h2, .final h2, .fala .frase { font-size: 36px; line-height: 40px; } .largo { width: calc(100% - 32px); } .secao { padding-block: 64px; }
+    .aviso { flex-wrap: wrap; gap: 4px 12px; } .marca span { display: none; } .menu .largo { grid-template-columns: auto 1fr auto; min-height: 64px; } .menu nav { justify-self: end; gap: 0; } .menu nav a { padding-inline: 8px; } .menu .texto { display: none; } .menu .botao { padding-inline: 16px; margin-left: 4px; }
+    .boneco { width: 240px; height: 240px; } .capa { padding-top: 12px; } .capa .sub { font-size: 18px; } .capa .sub span:nth-child(2)::after { content: none; } .pedir { border-radius: 20px; } .pedir .abas { gap: 0; } .pedir .abas button { flex: auto; padding-inline: 6px; white-space: nowrap; } .icone { width: 36px; }
+    .venda { padding-top: 56px; } .bloco { border-radius: 32px; } .ficha { padding: 24px 24px 112px; } .ficha .colunas { grid-template-columns: 1fr; gap: 24px; } .ficha .colunas > div + div { padding: 0; border: 0; } .ficha .grande { font-size: 72px; } .relampago { padding: 12px; justify-content: center; }
+    .preso { padding-block: 64px; } .trilhos { grid-template-columns: 1fr; padding: 12px; } .caso.ativo { transform: none; } .mini { min-height: 176px; } .pontos { display: none; } .seletor { display: flex; } .seletor button { flex: 1; padding-inline: 8px; }
+    .janela { padding: 8px; border-radius: 24px; } .janela div { border-radius: 16px; } .janela img { aspect-ratio: 4 / 3; } .terminal { padding: 8px; border-radius: 24px; } .terminal dl { padding: 16px; border-radius: 16px; } .tres { grid-template-columns: 1fr; gap: 24px; }
+    .final .bloco { padding-bottom: 128px; } .pe { grid-template-columns: 1fr; padding: 24px; justify-items: center; text-align: center; gap: 16px; } .pe ul { grid-column: auto; } .pe ul + ul { margin-top: -16px; } .barra { width: calc(100% - 16px); max-width: none; bottom: 8px; } .barra .botao { padding-right: 20px; } .saida { padding: 32px 20px 20px; } .ganhou h2 { padding-top: 116px; background: url(img/cupom.webp) top center / 132px no-repeat; font-size: 24px; line-height: 32px; }
   }
 </style>
 </head>
 <body>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
 <header class="topo">
-  <a class="marca" href="#inicio" aria-label="Ofertas Agressivas, início"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 12 11.5 3h9L26 12v13.5a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#ff5643"/><circle cx="16" cy="9" r="2.4" fill="#fff3e1"/><ellipse cx="12.2" cy="18" rx="1.8" ry="2.600" fill="#1d0f33"/><ellipse cx="19.8" cy="18" rx="1.8" ry="2.600" fill="#1d0f33"/><path d="M13.5 22.5a3 3 0 0 0 5 0" fill="none" stroke="#1d0f33" stroke-width="1.5" stroke-linecap="round"/></svg><span>ofertas agressivas</span></a>
-  <nav aria-label="Principal"><a href="#ofertas">Ofertas</a><a href="#ganchos">Ganchos</a><a href="#usar">Como usar</a><a href="#duvidas">Dúvidas</a></nav>
-  <p class="campanha" data-ativa><span data-fase-texto="Termina em">Termina em</span> <span data-timer="relogio"></span></p>
-  <a class="botao" href="#preco">Comprar</a>
+  <a class="aviso" href="#preco" data-ativa><b>Até <span data-prazo></span></b><span><span id="faixa-preco">R$ 57,90</span> com 2 bônus</span><span data-timer="relogio"></span></a>
+  <a class="aviso" href="#comparar" data-ativa><b>Depois</b><span>R$ 100, sem os bônus</span></a>
+  <div class="menu"><div class="largo">
+    <a class="marca" href="#inicio" aria-label="Ofertas Agressivas, início"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 12 11.5 3h9L26 12v13.5a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#ff5643"/><circle cx="16" cy="9" r="2.4" fill="#fff"/><ellipse cx="12.2" cy="18" rx="1.8" ry="2.6" fill="#100c18"/><ellipse cx="19.8" cy="18" rx="1.8" ry="2.6" fill="#100c18"/><path d="M13.5 22.5a3 3 0 0 0 5 0" fill="none" stroke="#100c18" stroke-width="1.5" stroke-linecap="round"/></svg><span>ofertas agressivas</span></a>
+    <nav aria-label="Principal"><a href="#preco">Preço</a><a href="#catalogo">Ofertas</a><a href="#duvidas">Dúvidas</a></nav>
+    <div class="fim"><a class="texto" href="#usar">Como usar</a><a class="botao" href="#preco">Comprar</a></div>
+  </div></div>
 </header>
 
 <main id="conteudo">
-<section class="capa" id="inicio">
-  <div class="cenario" id="cenario">
-    <canvas id="cena" aria-hidden="true"></canvas><img class="reserva" src="img/kit.webp" alt="">
-    <div class="largo chamada">
-      <h1>Quem deixa para depois paga mais.</h1>
-      <p>A skill para Claude Code que dá prazo, motivo e vontade de comprar ao seu conteúdo digital.</p>
-      <a class="botao escuro" href="#preco">Quero vender assim</a>
-    </div>
+<section class="capa" id="inicio"><div class="largo">
+  <div class="boneco" id="mascote"><img src="img/mascote.webp" alt=""><canvas aria-hidden="true"></canvas></div>
+  <h1>Quem deixa para <br>depois paga mais</h1>
+  <p class="sub"><span>skill para Claude Code</span> <span>22 ofertas</span> <span>6 ganchos</span> <span>4 páginas de venda</span></p>
+  <div class="pedir" id="pedir" data-missao="pedido">
+    <div class="linha"><div class="abas" id="pedidos" role="group" aria-label="Pedido pronto para"></div>
+      <button class="icone" id="copiar" aria-label="Copiar o pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9zM15 5V4H4v11h1"/></svg></button>
+      <button class="icone" id="abrir" aria-expanded="false" aria-controls="gaveta" aria-label="Ver o pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+    <div class="gaveta" id="gaveta"><div><p id="pedido"></p></div></div>
+    <span class="so-leitor" id="copiado" role="status"></span>
   </div>
-  <div class="painel noite"><div class="largo">
-    <div class="linha1">
-      <p class="anuncio" id="anuncio"></p>
-      <div class="teste">
-        <label><input class="campo" type="text" id="produto" maxlength="28" placeholder="Seu produto" aria-label="O que você vende" autocomplete="off"></label>
-        <div class="campo soma"><button data-soma="-10" aria-label="Diminuir o preço">−</button><input type="number" id="valor" min="7" max="1997" value="97" aria-label="Preço em reais"><button data-soma="10" aria-label="Aumentar o preço">+</button></div>
-      </div>
-    </div>
-    <div class="trilho" id="trilho">
-      <input type="range" id="tempo" min="0" max="1000" value="0" aria-label="Dia da oferta" data-missao="tempo">
-      <div class="marcas" id="marcas" aria-hidden="true"></div>
-      <div class="punho" id="punho" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3 1 8l4 5M11 3l4 5-4 5"/></svg><span></span></div>
-    </div>
-    <div data-ativa><div data-missoes></div></div>
-  </div></div>
-</section>
-
-<section class="provar noite" id="ofertas"><div class="largo">
-  <h2 data-surge>Escolha a isca.</h2><p class="sub">Veja a oferta como o seu cliente vê.</p>
-  <div class="lista" id="lista" role="group" aria-label="Tipos de oferta" data-missao="isca"></div>
-  <div class="palco" id="palco">
-    <svg viewBox="0 0 1280 620" preserveAspectRatio="xMinYMax slice" aria-hidden="true"><circle class="astro" cx="372" cy="270" r="236"/><path class="longe" d="M0 470c180-70 330-60 520-10s420 40 760-60v220H0z"/><path class="perto" d="M0 560c240-60 480-50 700-20s380 20 580-30v110H0z"/></svg>
-    <img id="boneco" src="img/etiqueta.webp" alt=""><div><div class="tela" id="tela" aria-live="polite"></div><p id="condicao"></p></div></div>
+  <a class="botao" href="#preco"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></i>Quero vender assim</a>
 </div></section>
 
-<section class="fala colina morros"><div class="largo"><p class="frase" data-frase>Seu curso não está caro. Falta um motivo para comprar hoje. A skill cria esse motivo, escreve o texto, monta a página e marca o dia em que o preço sobe.</p></div></section>
-
-<section class="ganchos colina nuvens" id="ganchos">
-  <div class="largo"><h2 data-surge>Seis anzóis já na linha.</h2></div>
-  <div id="varal" data-p="2">
-  <div class="corda"><svg viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q720 120 1440 0" fill="none" stroke="#1d0f33" stroke-width="5" vector-effect="non-scaling-stroke"/></svg><img src="img/corda.webp" alt="" loading="lazy">
-  <ul class="anzois largo">
-    <li><div class="demo custo" aria-hidden="true"><b><small>Hoje</small><span id="g-hoje"></span></b><b><small>Depois</small><span id="g-depois"></span></b><em id="g-mais"></em></div><h3>Custo de esperar</h3><p>Mostra em reais o que a pessoa perde se sair sem comprar.</p></li>
-    <li><div class="demo reta" aria-hidden="true"><span id="g-fase">Última hora</span><div class="contas"><b>00</b><b>42</b><b id="g-seg">17</b></div></div><h3>Reta final</h3><p>O texto aperta nos últimos dias, horas e minutos.</p></li>
-    <li><div class="demo passos" aria-hidden="true"><div><i></i><i></i><i></i></div><span id="g-passo">Resgate uma oferta especial!</span></div><h3>Passos com recompensa</h3><p>Quem começa quer terminar. Cada passo já mostra o produto.</p></li>
-  </ul></div>
-  <div class="corda"><svg viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q720 120 1440 0" fill="none" stroke="#1d0f33" stroke-width="5" vector-effect="non-scaling-stroke"/></svg>
-  <ul class="anzois largo">
-    <li><div class="demo navega" aria-hidden="true"><div><span id="g-aba"></span><span>Outro site</span></div></div><h3>Aba que chama</h3><p>A pessoa troca de aba e o título lembra a oferta.</p></li>
-    <li><div class="demo guarda" aria-hidden="true"><b><small>Seu preço</small><span id="g-guarda"></span></b><p id="g-quando">Ainda vale</p></div><h3>Preço guardado</h3><p>Quem ganhou o cupom volta amanhã e ele ainda está lá, até o prazo.</p></li>
-    <li><div class="demo canto" aria-hidden="true"><b>Resgate uma oferta especial!</b></div><h3>Bilhete no canto</h3><p>Fechou o pop-up sem resgatar? O convite espera por perto.</p></li>
-  </ul></div></div>
-</section>
-
-<section class="paginas colina morros" id="paginas">
-  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M60 250a44 44 0 0 1 44-44 62 62 0 0 1 116-14 50 50 0 0 1 86 26 34 34 0 0 1-6 66H92a34 34 0 0 1-32-34zM1130 170a36 36 0 0 1 38-36 54 54 0 0 1 100-12 42 42 0 0 1 74 22 30 30 0 0 1-6 58h-176a30 30 0 0 1-30-32zM1180 740a36 36 0 0 1 38-36 54 54 0 0 1 100-12 42 42 0 0 1 74 22 30 30 0 0 1-6 58h-176a30 30 0 0 1-30-32zM120 780a30 30 0 0 1 32-30 46 46 0 0 1 86-10 36 36 0 0 1 62 18 25 25 0 0 1-4 50H146a25 25 0 0 1-26-28z"/></svg>
-  <div class="largo"><h2 data-surge>Quatro páginas para começar.</h2></div>
-  <ul class="esteira" id="esteira" tabindex="0" aria-label="Modelos de página">
-    <li><figure><img src="img/mural.jpg" alt="Modelo azul com recortes de papel e contador do lote" loading="lazy"></figure><h3>Evento, turma e lote</h3><p>Contador e bilhetes por lote</p></li>
-    <li><figure><img src="img/vitrine.jpg" alt="Modelo noturno com fachada de loja" loading="lazy"></figure><h3>Assinatura e serviço</h3><p>Catálogo que vira pedido</p></li>
-    <li><figure><img src="img/digital.jpg" alt="Modelo verde com montador de oferta" loading="lazy"></figure><h3>Curso, e-book e mentoria</h3><p>Montador de oferta e bônus</p></li>
-    <li><figure><img src="img/jardim.jpg" alt="Modelo com colinas de tecido e máquina de costura" loading="lazy"></figure><h3>Produto com kits</h3><p>Personagens em 3D e kits</p></li>
-  </ul>
-  <div class="setas"><button data-anda="-1" aria-label="Página anterior"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button data-anda="1" aria-label="Próxima página"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-</section>
-
-<section class="conversa colina nuvens" id="usar"><div class="largo grade">
-  <div><h2 data-surge>Você responde. Ela monta.</h2>
-    <ol>
-      <li><h3>Copie a pasta</h3><p>A skill vai para a pasta de skills do Claude Code.</p></li>
-      <li><h3>Conte o que vende</h3><p>Produto, preço, prazo e a maior dúvida de quem compra.</p></li>
-      <li><h3>Confira e publique</h3><p>Você recebe a página e uma lista do que revisar antes de anunciar.</p></li>
-    </ol></div>
-  <div class="resultado-vivo" id="vivo">
-    <dl class="chat" aria-label="Exemplo de conversa">
-      <div class="voce"><dt>Você</dt><dd id="d1"></dd></div>
-      <div><dt>Claude com a skill</dt><dd>O que limita a venda de verdade: vagas, correções ou só a data?</dd></div>
-      <div class="voce"><dt>Você</dt><dd>Só a data.</dd></div>
-      <div><dt>Claude com a skill</dt><dd id="d2"></dd></div>
-    </dl>
-    <div class="fone" aria-hidden="true"><div><p class="aviso" id="f-prazo"></p><h3 id="f-nome"></h3><img src="img/presente.webp" alt="" loading="lazy"><section><b id="f-preco"></b><p id="f-depois"></p><span>Quero começar hoje</span></section></div></div>
-  </div>
-</div></section>
-
-<section class="venda colina morros" id="preco"><div class="brilho" aria-hidden="true"><svg class="raios" viewBox="-50 -50 100 100"><path id="raios"/></svg></div>
-  <svg class="chao" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C260 20 520 40 760 110s460 60 680-30v240H0z"/></svg><img class="torcida" src="img/torcida.webp" alt="" loading="lazy">
-  <div class="largo grade">
-  <div><h2><span data-ativa>Depois de <span data-prazo></span> fica mais caro.</span><span data-encerrada hidden>Leve a skill completa.</span></h2>
-    <p class="lado">Catálogo, ganchos, páginas e código prontos para o seu próximo lançamento.</p>
-    <div data-ativa><div class="troca"><p>Até <span data-prazo></span><b id="t-hoje"></b>com 2 bônus</p><p>Depois<b id="t-depois"></b>sem bônus</p></div><div data-missoes></div></div></div>
-  <div class="compra"><svg class="raios" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#raios"/></svg><img src="img/espia.webp" alt="">
-  <div class="ficha" data-missao-ver="preco">
-    <div class="topico"><h3>Ofertas Agressivas para Claude Code</h3><span>Novidade</span></div>
+<section class="venda" id="preco"><div class="largo">
+  <h2 class="so-leitor">Preço</h2>
+  <div class="bloco ficha" data-missao-ver="preco"><canvas data-pontos aria-hidden="true"></canvas>
     <div class="relampago" data-relampago hidden></div>
-    <div class="preco" data-preco></div>
-    <p data-perda hidden></p>
-    <ul data-itens></ul>
-    <div data-ativa><p data-cupom hidden></p></div>
-    <button class="botao" data-comprar="skill">Comprar agora</button>
-    <small>Pagamento único. Arquivo .zip para baixar. 7 dias para pedir o dinheiro de volta.</small>
-  </div></div>
+    <div class="colunas">
+      <div><div data-preco></div><p class="selo">Pagamento único</p></div>
+      <div><ul data-itens></ul></div>
+      <div><div data-ativa><p data-cupom hidden></p></div><button class="botao claro" data-comprar="skill"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></i>Comprar agora</button><small>Arquivo .zip para baixar. 7 dias para pedir o dinheiro de volta.</small></div>
+    </div>
+  </div>
+  <p data-perda hidden></p>
 </div></section>
 
-<section class="duvidas colina morros" id="duvidas"><div class="largo grade">
-  <div><h2 data-surge>Antes de comprar</h2><div class="janela"><svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="300" cy="96" r="44" fill="#fff3b0"/><path d="M0 270c90-50 170-40 240-10s110 20 160-10v150H0z" fill="#7ed0a0"/><path d="M0 330c110-30 250-30 400 0v70H0z" fill="#57b583"/></svg><img src="img/relogio.webp" alt="" loading="lazy"></div></div>
+<section class="secao" id="comparar"><div class="largo">
+  <p class="olho">Comparação</p><h2 data-surge><span data-ativa>Quanto custa esperar</span><span data-encerrada hidden>Faça a sua conta</span></h2>
+  <div class="seletor" id="medidas" role="group" aria-label="O que comparar" data-missao="conta"></div>
+  <p class="nota" id="medida-nota" aria-live="polite"></p>
+  <div class="conta" id="conta" hidden data-missao="conta"><label for="valor">Seu produto custa R$</label><div class="soma"><button data-soma="-10" aria-label="Diminuir o preço">−</button><input type="number" id="valor" min="7" max="1997" value="97"><button data-soma="10" aria-label="Aumentar o preço">+</button></div></div>
+  <div class="barras zero" id="medida"></div>
+  <div data-ativa><div class="passos" data-missoes></div></div>
+</div></section>
+
+<section class="casos" id="monta"><div class="preso"><div class="largo">
+  <p class="olho">O que ela monta</p><h2>Quatro anzóis na mesma página</h2>
+  <div class="trilhos" id="trilhos">
+    <article class="caso ativo"><h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></i>Prazo</h3><p>O preço sobe mesmo na data marcada.</p>
+      <div class="mini" aria-hidden="true"><div class="folha"><b>Curso de violão</b><div class="troca"><span class="antes">R$ 97</span><span class="depois">R$ 147</span></div><span class="nivel"><i class="correr"></i></span></div><div class="folha troca" style="height:40px;font-size:14px;line-height:20px;letter-spacing:0;font-weight:500"><span class="antes" style="padding:10px 12px">Termina hoje, 23h59</span><span class="depois" style="padding:10px 12px">Prazo encerrado</span></div></div><span class="rotulo-caso">Contador igual para todos</span></article>
+    <article class="caso"><h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h9"/></svg></i>Saída</h3><p>O mouse foi embora? A roleta aparece.</p>
+      <div class="mini" aria-hidden="true"><svg class="giro" viewBox="-52 -56 104 108"><g id="fatias"></g><circle r="7" fill="#fff" stroke="#100c18" stroke-width="2"/><path d="M-7-56H7L0-42z" fill="#100c18"/></svg><span class="vale">Resgate uma oferta especial!</span></div><span class="rotulo-caso">Roleta, cupom ou email</span></article>
+    <article class="caso"><h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-6 0-5-5-2-4 1 .5 2 2 2 4zm0 0c6 0 5-5 2-4-1 .5-2 2-2 4z"/></svg></i>Bônus</h3><p>A apostila vira brinde de quem decide logo.</p>
+      <div class="mini" aria-hidden="true"><ul class="pacote"><li class="folha"><b>Videoaulas</b></li><li class="folha"><b>Apostila</b><em>bônus</em></li><li class="folha"><b>Modelos</b><em>bônus</em></li></ul></div><span class="rotulo-caso">Junto, separado ou no prazo</span></article>
+    <article class="caso"><h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v9a4 4 0 0 1-8 0v-3l3 3"/><circle cx="12" cy="5" r="2"/></svg></i>Ganchos</h3><p>A oferta chama de volta quem se distraiu.</p>
+      <div class="mini" aria-hidden="true"><div class="abinhas"><span>Faltam 2 dias para levar</span><span>Outro site</span></div><span class="canto">Seu preço ainda vale</span></div><span class="rotulo-caso">Aba, bilhete e cupom salvo</span></article>
+  </div>
+  <div class="pontos" id="pontos" role="group" aria-label="Escolher anzol"></div>
+</div></div></section>
+
+<section class="secao fala"><div class="largo"><p class="frase" data-frase>Seu curso não está caro. Falta um motivo para comprar hoje. A skill cria esse motivo, escreve o texto, monta a página e marca o dia em que o preço sobe.</p></div></section>
+
+<section class="secao" id="catalogo"><div class="largo">
+  <p class="olho">Catálogo</p><h2 data-surge>22 ofertas na pasta</h2>
+  <p class="nota" style="margin-top:16px">Quantidade por tipo. Toque em um tipo para ver os nomes.</p>
+  <ul class="barras" id="tipos"></ul>
+  <button class="contorno" id="todas" aria-expanded="false"><span>Ver as 22 ofertas</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button>
+</div></section>
+
+<section class="secao" id="paginas"><div class="largo">
+  <p class="olho">Páginas de venda</p><h2 data-surge>Quatro modelos para começar</h2>
+  <div class="seletor" id="modelos" role="group" aria-label="Modelo de página"></div>
+  <p class="nota" id="modelo-nota" aria-live="polite"></p>
+  <div class="janela" id="janela"><div><img id="modelo" src="img/digital.jpg" alt="Modelo verde com montador de oferta" loading="lazy"></div></div>
+</div></section>
+
+<section class="secao" id="usar"><div class="largo">
+  <p class="olho">Como usar</p><h2 data-surge>Você responde, ela monta</h2>
+  <div class="terminal"><dl aria-label="Exemplo de conversa">
+    <div class="voce"><dt>Você</dt><dd><b>/ofertas-agressivas</b> Curso de violão, R$ 97 até domingo.</dd></div>
+    <div><dt>Claude com a skill</dt><dd>O que limita a venda de verdade: vagas, correções ou só a data?</dd></div>
+    <div class="voce"><dt>Você</dt><dd>Só a data. Tenho uma apostila em PDF.</dd></div>
+    <div><dt>Claude com a skill</dt><dd>Lançamento a R$ 97 até domingo, depois R$ 147. A apostila entra como bônus só no prazo. Montei a página e a lista do que revisar.</dd></div>
+  </dl></div>
+  <ol class="tres"><li><h3>Copie a pasta</h3><p>Ela vai para a pasta de skills do Claude Code.</p></li><li><h3>Conte o que vende</h3><p>Produto, preço, prazo e a maior dúvida de quem compra.</p></li><li><h3>Confira e publique</h3><p>Você recebe a página e uma lista do que revisar.</p></li></ol>
+</div></section>
+
+<section class="secao" id="duvidas"><div class="largo">
+  <p class="olho">Dúvidas</p><h2 data-surge>Antes de comprar</h2>
   <div class="faq">
-    <details open><summary>O que vem no arquivo?</summary><p>A pasta da skill: instruções, catálogo de ofertas, guia de ganchos, código do contador, da roleta e do cupom, e as quatro páginas.</p></details>
+    <details><summary>O que vem no arquivo?</summary><p>A pasta da skill: instruções, catálogo de ofertas, guia de ganchos, código do contador, da roleta e do cupom, e as quatro páginas.</p></details>
     <details><summary>Preciso saber programar?</summary><p>Não para usar pela conversa. Para publicar, você precisa de hospedagem e do link de pagamento. O cupom por email pede um servidor com Node e conta na Resend.</p></details>
     <details><summary>O Claude Code está incluído?</summary><p>Não. A assinatura do Claude é separada.</p></details>
     <details><summary>Ela garante vendas?</summary><p>Não. Ela organiza a oferta e a página. O resultado depende do produto, do público e do tráfego.</p></details>
@@ -264,13 +232,22 @@
     <details><summary>Posso desistir?</summary><p>Sim. Você tem 7 dias após a compra para pedir o dinheiro de volta.</p></details>
   </div>
 </div></section>
+
+<section class="secao final"><div class="largo"><div class="bloco"><canvas data-pontos aria-hidden="true"></canvas>
+  <img src="img/dorme.webp" alt="Etiqueta dormindo, marcando 100 reais" loading="lazy">
+  <h2><span data-ativa>Vai deixar para depois?</span><span data-encerrada hidden>Sua próxima oferta começa aqui</span></h2>
+  <p class="lado" data-ativa>Em <span data-prazo></span>, às 23h59, ela acorda valendo R$ 100.</p>
+  <a class="botao claro" href="#preco"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></i>Quero a skill</a>
+</div></div></section>
 </main>
-<aside class="barra" data-barra=".capa, .venda, footer" aria-label="Comprar" inert><p data-barra-preco></p><button class="botao" data-comprar="skill">Comprar agora</button></aside>
-<footer class="noite colina nuvens">
-  <svg class="ceu" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g fill="#fff2d0" id="estrelas"></g><path transform="translate(-60 0)" d="M1236 150a62 62 0 1 0 52 96 74 74 0 0 1-52-96z" fill="#ffe9b0"/></svg>
-  <div class="largo"><h2>Vai deixar para depois?</h2><a class="botao" href="#preco">Quero a skill</a></div>
-  <div class="cama"><svg viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110C240 10 460 20 720 90s480 40 720-50v260H0z" fill="#2d1d50"/><path d="M0 200c300-80 560-70 780-40s460 30 660-20v160H0z" fill="#3a2470"/></svg><img src="img/sono.webp" alt="Turma das ofertas dormindo, com a etiqueta marcando 100 reais" loading="lazy"></div>
-  <p class="legal">{{razao_social}} · CNPJ {{cnpj}} · {{endereco}} · {{contato}} · Privacidade: {{url}} · Termos: {{url}}</p></footer>
+<aside class="barra" data-barra=".capa, .venda, .final, footer" aria-label="Comprar" inert><p data-barra-preco></p><button class="botao claro" data-comprar="skill">Comprar agora</button></aside>
+<footer><div class="largo"><div class="pe">
+  <img src="img/presente.webp" alt="" loading="lazy">
+  <div><h2>Ofertas Agressivas</h2><p>Prazo, motivo e vontade de comprar.</p><a class="botao" href="#preco">Comprar a skill</a></div>
+  <ul><li><a href="#monta">O que ela monta</a></li><li><a href="#catalogo">Catálogo</a></li><li><a href="#paginas">Páginas</a></li></ul>
+  <ul><li><a href="#preco">Preço</a></li><li><a href="#usar">Como usar</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
+</div>
+<p class="legal">{{razao_social}} · CNPJ {{cnpj}} · {{endereco}} · {{contato}} · Privacidade: {{url}} · Termos: {{url}}</p></div></footer>
 
 <script src="oferta.js"></script>
 <script src="oferta-ui.js"></script>
@@ -296,7 +273,7 @@
     pedidosUrl: "",                      // endpoint com os pedidos pagos. Vazio: nenhum aviso aparece
     saida: { mecanica: SAIDA, ...PRECO, codigos: { 38: "LANCAMENTO" }, brinde: "20 textos de oferta prontos para copiar" },
     // Ganchos: passos que liberam a oferta, cupom guardado até o fim, bilhete no canto e título da aba.
-    ganchos: { missoes: [{ id: "tempo", nome: "Arraste os dias" }, { id: "isca", nome: "Teste uma isca" }, { id: "preco", nome: "Veja o preço" }] },
+    ganchos: { missoes: [{ id: "pedido", nome: "Escolha um pedido" }, { id: "preco", nome: "Veja o preço" }, { id: "conta", nome: "Compare" }] },
     // url: endereço de servidor/cupom-email.js, terminado em /cupom
     captacao: { url: "", ...PRECO, cupomAte: FIM, privacidadeUrl: "" },
     // relampago: no fim do prazo, a página passa a cobrar precoDepois. null tira a faixa.
@@ -317,141 +294,151 @@
   });
 
   const $ = (id) => document.getElementById(id), todos = (s, r = document) => [...r.querySelectorAll(s)];
-  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const r = OfertaUI.curto, dia = (n) => new Date(Date.now() + n * 864e5).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches, r = OfertaUI.curto;
   const escolher = (lista, i) => lista.forEach((b, j) => b.setAttribute("aria-pressed", i === j));
+  const ativa = () => Date.now() < Date.parse(FIM);
+  // Preço que o cartão mostra agora: muda com o cupom e no fim do prazo.
+  const precoDaFicha = () => document.querySelector(".ficha .grande").lastChild.textContent.trim();
+  const emNumero = (t) => Number(t.replace(".", "").replace(",", "."));
 
-  // O produto e o preço digitados aparecem na capa, nas ofertas e na conversa.
-  const DIAS = 7, PRAZO = .8; // a oferta de exemplo dura 7 dias e ocupa 80% da linha
-  const exemplo = { nome: "", valor: 97, depois: 147 };
-  function ler() {
-    exemplo.nome = $("produto").value.trim() || "Curso de violão";
-    exemplo.valor = Math.min(1997, Math.max(7, Math.round(+$("valor").value) || 97));
-    exemplo.depois = Math.ceil(exemplo.valor * .15) * 10 - 3;
-  }
-
-  // Capa: cena.js lê window.capa e muda céu, personagens e etiqueta.
-  const mil = (v) => v.toLocaleString("pt-BR");
-  $("marcas").innerHTML = Array.from({ length: DIAS + 1 }, (_, i) => `<span class="${i === DIAS ? "depois" : ""}" style="left:${(i / DIAS) * PRAZO * 100}%;width:calc(${i === DIAS ? (1 - PRAZO) * 100 : (PRAZO / DIAS) * 100}% - 4px)"><i></i><small>${i === DIAS ? "Depois" : i ? dia(i) : "Hoje"}</small></span>`).join("");
-  function pintarCapa() {
-    const t = $("tempo").value / 1000, gasto = Math.min(1, t / PRAZO), virou = t >= PRAZO, falta = DIAS * (1 - gasto);
-    const { nome, valor, depois } = exemplo, fim = dia(DIAS), horas = Math.max(1, Math.round(falta * 24)), dias = Math.ceil(falta);
-    $("inicio").classList.toggle("virou", virou);
-    window.capa = { gasto, virou, preco: mil(virou ? depois : valor), legenda: virou ? "novo preço" : falta <= 1 ? "só hoje" : `até ${fim}` };
-    dispatchEvent(new Event("capa"));
-    const texto = virou ? "Prazo encerrado" : falta > 1 ? `Faltam ${dias} dias` : horas > 1 ? `Faltam ${horas} horas` : "Falta 1 hora";
-    $("punho").lastElementChild.textContent = texto; $("tempo").setAttribute("aria-valuetext", texto);
-    $("anuncio").textContent = virou ? `Perdeu. ${nome} agora custa ${r(depois)}, sem o bônus.` : falta <= 1 ? `Último dia. ${nome} por ${r(valor)} até 23h59.` : falta <= 3.5 ? `${nome} por ${r(valor)}. O bônus sai em ${fim}.` : `${nome} por ${r(valor)}. Só até ${fim}.`;
-    todos("#marcas span").forEach((e, i) => e.style.setProperty("--p", i === DIAS ? Math.max(0, (t - PRAZO) / (1 - PRAZO)) : Math.min(1, Math.max(0, gasto * DIAS - i))));
-    const largura = $("trilho").clientWidth, punho = $("punho").offsetWidth;
-    $("punho").style.transform = `translateX(${Math.min(largura - punho, Math.max(0, t * largura - punho / 2))}px)`;
-  }
-
-  // Ofertas: cada uma funciona com o produto digitado.
-  const opcoes = (nomes, ativo) => `<div class="opcoes" role="group">${nomes.map((n, i) => `<button aria-pressed="${i === ativo}">${n}</button>`).join("")}</div>`;
-  const limpo = (t) => t.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-  const estado = {};
-  const ate22 = () => { const f = new Date(); f.setHours(22, 0, 0, 0); let s = Math.floor((f - Date.now()) / 1000); if (s < 0) s += 86400; return [s / 3600, (s / 60) % 60, s % 60].map((n) => String(Math.floor(n)).padStart(2, "0")).join(":"); };
-  const ofertas = [
-    { nome: "Lançamento", regra: "o preço sobe mesmo na data.", ver: (e, p, v) => `<h3>${p}</h3><p class="valor">${r(e.i ? exemplo.depois : v)}</p><p class="fino">${e.i ? "O lançamento terminou." : `Preço de lançamento até ${dia(DIAS)}. Depois, ${r(exemplo.depois)}.`}</p>${opcoes(["Hoje", `Depois de ${dia(DIAS)}`], e.i)}` },
-    { nome: "Relâmpago", regra: "o prazo é igual para todos e não reinicia.", ver: (e, p, v) => `<div class="faixa"><span>Oferta relâmpago</span><span id="ate22">${ate22()}</span></div><h3>${p}</h3><p class="valor">${r(v)}</p><p class="fino">Termina às 22h. Depois, ${r(exemplo.depois)}.</p>` },
-    { nome: "Lote com vagas", regra: "o número vem do seu sistema de vendas. Aqui é uma simulação.", ver: (e, p, v) => { const n = e.n ?? 26, cheio = n >= 30; return `<h3>${p}</h3><p class="valor">${r(cheio ? exemplo.depois : v)}</p><div class="medidor"><i style="transform:scaleX(${cheio ? 0 : n / 30})"></i></div><p class="fino">${cheio ? "Lote 1 esgotado. Lote 2: 0 de 30 vagas." : `Lote 1: ${n} de 30 vagas. Lote 2: ${r(exemplo.depois)}.`}</p><button class="acao" data-venda>${cheio ? "Recomeçar" : "Simular uma venda"}</button>`; } },
-    { nome: "Kit", regra: "cada versão também é vendida sozinha.", ver: (e, p, v) => { const x = [["Só as aulas", v, 1], ["Aulas e apostila", Math.round(v * 1.4), 2], ["Aulas, apostila e encontro ao vivo", Math.round(v * 1.8), 3]][e.i]; return `<h3>${p}</h3><p class="valor">${r(x[1])}</p><p class="fino">${x[0]}.${x[2] > 1 ? ` Cada item sai por ${r(Math.round(x[1] / x[2] * 100) / 100)}.` : ""}</p>${opcoes(["1 item", "2 itens", "3 itens"], e.i)}`; } },
-    { nome: "Extra no pagamento", regra: "a caixa vem sempre desmarcada.", ver: (e, p, v) => { const x = Math.max(7, Math.round(v * .2)); return `<h3>${p}</h3><label class="marcavel"><input type="checkbox" ${e.m ? "checked" : ""}><span>Adicionar exercícios em PDF</span><b>${r(x)}</b></label><p class="fino">Total</p><p class="valor">${r(e.m ? v + x : v)}</p>`; } },
-    { nome: "Cupom na saída", regra: "o desconto vale sobre o preço que a página cobra.", ver: (e, p, v) => { const d = Math.max(1, Math.floor(v * .3)); return `<h3>${p}</h3><button class="vale" data-vale>${e.m ? `<s>${r(v)}</s><b>${r(v - d)}</b>` : "Resgate uma oferta especial!"}</button><p class="fino">${e.m ? "O cupom já vai aplicado no pagamento." : "Toque para abrir."}</p>`; } },
-    { nome: "Garantia", regra: "devolva sem pedir justificativa.", ver: (e, p, v) => { const d = [7, 15, 30][e.i]; return `<h3>${p}</h3><p class="valor">${d} dias</p><p class="fino">Pague ${r(v)} hoje. Se não gostar, peça tudo de volta até ${dia(d)}.</p>${opcoes(["7", "15", "30"], e.i)}`; } },
-    { nome: "Bônus no prazo", regra: "depois da data, o bônus não volta para a oferta.", ver: (e, p, v) => `<h3>${p}</h3><p class="valor">${r(e.i ? exemplo.depois : v)}</p><ul class="pacote"><li>Videoaulas</li><li class="extra ${e.i ? "fora" : ""}">Bônus: apostila</li><li class="extra ${e.i ? "fora" : ""}">Bônus: modelos prontos</li></ul>${opcoes([`Até ${dia(DIAS)}`, "Depois"], e.i)}` },
+  // Capa: pedidos prontos para colar no Claude Code.
+  const PEDIDOS = [
+    ["curso", "Crie a oferta do meu curso de violão. R$ 97 até domingo, depois R$ 147. Bônus só no prazo: apostila em PDF. Na saída, roleta."],
+    ["e-book", "Crie a oferta do meu e-book de receitas. R$ 29 no lançamento, depois R$ 49. Inclua um kit com lista de compras e cupom na saída."],
+    ["mentoria", "Venda a minha mentoria de carreira por lote. São 12 vagas reais, R$ 497 no primeiro lote. Mostre as vagas que restam e a garantia."],
+    ["comunidade", "Crie a oferta da minha comunidade de design. R$ 39 por mês, preço de fundador até o dia 30. Capte emails e mande um cupom."],
   ];
-  const cenas = [["etiqueta", "#ffb59f"], ["raio", "#c3b1ff"], ["lote", "#ffd28a"], ["kit", "#ffc2d4"], ["presente", "#ffdc7a"], ["cupom", "#ffb59f"], ["escudo", "#b5e4ff"], ["presente", "#a8ecd0"]];
-  let aberta = 0;
-  $("lista").innerHTML = ofertas.map((o, i) => `<button style="--c:${cenas[i][1]}"><img src="img/${cenas[i][0]}.webp" alt=""><span>${o.nome}</span></button>`).join("");
-  function pintarOferta(entrar) {
-    const o = ofertas[aberta], e = (estado[aberta] ??= { i: aberta === 3 ? 1 : 0 }), tela = $("tela");
-    tela.innerHTML = o.ver(e, limpo(exemplo.nome), exemplo.valor);
-    $("condicao").textContent = `Condição: ${o.regra}`;
-    $("palco").style.setProperty("--c", cenas[aberta][1]);
-    escolher(todos("#lista button"), aberta);
-    const refazer = (muda, foco) => { muda(); pintarOferta(); tela.querySelector(foco)?.focus({ preventScroll: true }); };
-    todos(".opcoes button", tela).forEach((b, i) => (b.onclick = () => refazer(() => (e.i = i), `.opcoes button:nth-child(${i + 1})`)));
-    const caixa = tela.querySelector("input"); if (caixa) caixa.onchange = () => refazer(() => (e.m = caixa.checked), "input");
-    const vale = tela.querySelector("[data-vale]"); if (vale) vale.onclick = () => refazer(() => (e.m = !e.m), "[data-vale]");
-    const venda = tela.querySelector("[data-venda]"); if (venda) venda.onclick = () => refazer(() => (e.n = (e.n ?? 26) >= 30 ? 26 : (e.n ?? 26) + 1), "[data-venda]");
-    if (entrar) { $("boneco").src = `img/${cenas[aberta][0]}.webp`; for (const e of [tela, $("boneco")]) { e.classList.remove("entra"); void e.offsetWidth; e.classList.add("entra"); } }
-  }
-  todos("#lista button").forEach((b, i) => (b.onclick = () => { aberta = i; pintarOferta(true); if (innerWidth <= 860) $("lista").scrollTo({ left: b.offsetLeft - 16, behavior: "smooth" }); }));
-  setInterval(() => { if ($("ate22")) $("ate22").textContent = ate22(); }, 1000);
+  $("pedidos").innerHTML = PEDIDOS.map(([n]) => `<button>${n}</button>`).join("");
+  let pedido = 0;
+  const abrirGaveta = (sim) => { $("pedir").classList.toggle("aberta", sim); $("abrir").setAttribute("aria-expanded", sim); $("abrir").setAttribute("aria-label", sim ? "Esconder o pedido" : "Ver o pedido"); };
+  const pintarPedido = () => { $("pedido").innerHTML = `<b>/ofertas-agressivas</b> ${PEDIDOS[pedido][1]}`; escolher(todos("#pedidos button"), pedido); };
+  todos("#pedidos button").forEach((b, i) => (b.onclick = () => { pedido = i; pintarPedido(); abrirGaveta(true); }));
+  $("abrir").onclick = () => abrirGaveta(!$("pedir").classList.contains("aberta"));
+  const iconeCopiar = $("copiar").innerHTML;
+  $("copiar").onclick = async () => {
+    try {
+      await navigator.clipboard.writeText($("pedido").textContent);
+      $("copiar").innerHTML = iconeCopiar.replace(/ d="[^"]+"/, ' d="m5 12 5 5 9-10"'); $("copiado").textContent = "Pedido copiado";
+      setTimeout(() => { $("copiar").innerHTML = iconeCopiar; $("copiado").textContent = ""; }, 1800);
+    } catch { abrirGaveta(true); getSelection().selectAllChildren($("pedido")); $("copiado").textContent = "Texto selecionado. Copie com o teclado."; }
+  };
+  pintarPedido();
 
-  // Varal: três momentos de cada gancho, em laço, só enquanto está na tela.
-  let momento = 2;
-  function pintarVaral() {
-    $("varal").dataset.p = momento;
-    $("g-fase").textContent = ["Últimos 3 dias", "Últimas 5 horas", "Última hora"][momento];
-    todos("#varal .contas b").forEach((b, i) => (b.textContent = [["71", "20", "09"], ["04", "42", "31"], ["00", "42", "17"]][momento][i]));
-    $("g-passo").textContent = ["Faltam 2 passos", "Falta 1 passo", "Resgate uma oferta especial!"][momento];
-    $("g-aba").textContent = momento ? `Últimas 5 horas para levar por ${r(exemplo.valor)}` : exemplo.nome;
-    $("g-quando").textContent = ["Ganhou hoje", "Voltou amanhã", "Ainda vale"][momento];
+  // Comparação: só números desta oferta e a conta de quem visita.
+  let medida = 0;
+  const barra = (img, nome, valor, parte, meu) => `<div class="${meu ? "meu" : ""}"><p class="nome"><img src="img/${img}.webp" alt="">${nome}<b>${valor}</b></p><span class="nivel"><i style="--p:${parte}"></i></span></div>`;
+  function pintarMedida() {
+    const vale = ativa(), preco = emNumero(precoDaFicha()), cupom = vale && preco < PRECO.precoCheio;
+    const itens = document.querySelectorAll(".ficha [data-itens] li:not(.so-prazo)").length, semBonus = document.querySelectorAll(".ficha [data-itens] li:not([class])").length;
+    const nome = cupom ? "Com seu cupom" : `Até ${new Date(FIM).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}`;
+    const seu = Math.min(1997, Math.max(7, Math.round(+$("valor").value) || 97)), n = Math.ceil(preco / seu);
+    const medidas = [
+      vale && ["Preço", "A data é a mesma para todos e não reinicia.", barra("etiqueta", nome, r(preco), preco / DEPOIS, true) + barra("relogio", "Depois", r(DEPOIS), 1)],
+      vale && ["Itens", "Os bônus saem da oferta quando o prazo acaba.", barra("presente", nome, `${itens} itens`, 1, true) + barra("relogio", "Depois", `${semBonus} itens`, semBonus / itens)],
+      ["Sua conta", `${n === 1 ? "1 venda sua paga" : `${n} vendas suas pagam`} a skill, antes das taxas do checkout.`, barra("etiqueta", "A skill", r(preco), preco / Math.max(preco, n * seu), true) + barra("cupom", n === 1 ? "1 venda sua" : `${n} vendas suas`, r(n * seu), n * seu / Math.max(preco, n * seu))],
+    ].filter(Boolean);
+    medida = Math.min(medida, medidas.length - 1);
+    if ($("medidas").children.length !== medidas.length) {
+      $("medidas").innerHTML = medidas.map(([m]) => `<button>${m}</button>`).join("");
+      todos("#medidas button").forEach((b, i) => (b.onclick = () => { medida = i; $("medida").classList.add("zero"); pintarMedida(); $("medida").offsetWidth; $("medida").classList.remove("zero"); }));
+    }
+    $("medidas").hidden = medidas.length < 2;
+    escolher(todos("#medidas button"), medida);
+    $("medida-nota").textContent = medidas[medida][1]; $("medida").innerHTML = medidas[medida][2];
+    $("conta").hidden = medidas[medida][0] !== "Sua conta";
   }
-  if (!calmo) {
-    let laco;
-    new IntersectionObserver(([e]) => { clearInterval(laco); if (e.isIntersecting) laco = setInterval(() => { momento = (momento + 1) % 3; pintarVaral(); }, 2200); }).observe($("varal"));
-    // Conversa: as falas chegam uma a uma e o telefone sobe com a página pronta.
-    $("vivo").classList.add("espera");
-    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { $("vivo").classList.remove("espera"); o.disconnect(); } }, { threshold: .25 }).observe($("vivo"));
-  }
-  // Personagens entram na frase junto com a palavra.
-  for (const [palavra, foto] of [["caro.", "etiqueta"], ["hoje.", "raio"], ["sobe.", "relogio"]]) {
-    const s = todos("[data-frase] span").find((e) => e.textContent.trim() === palavra);
-    if (s) s.append(Object.assign(new Image(), { src: `img/${foto}.webp`, alt: "" }));
-  }
-  // Compra: o preço de hoje segue o cartão, com ou sem cupom.
-  const copiarPreco = () => { const p = document.querySelector(".ficha .grande"); if (p) $("t-hoje").textContent = `R$ ${p.textContent.replace(/[^\d.,]/g, "")}`; };
-  new MutationObserver(copiarPreco).observe(document.querySelector(".ficha [data-preco]"), { childList: true, subtree: true });
-  copiarPreco(); $("t-depois").textContent = r(DEPOIS);
-  $("raios").setAttribute("d", Array.from({ length: 12 }, (_, i) => { const p = (a) => `${(50 * Math.cos(a)).toFixed(2)} ${(50 * Math.sin(a)).toFixed(2)}`, a = i * Math.PI / 6; return `M0 0L${p(a)}A50 50 0 0 1 ${p(a + Math.PI / 12)}z`; }).join(""));
-  $("estrelas").innerHTML = Array.from({ length: 46 }, (_, i) => `<circle cx="${(i * 397 + 60) % 1440}" cy="${(i * 211 + 30) % 620}" r="${1.4 + (i % 4) * .7}"/>`).join("");
+  $("valor").oninput = pintarMedida;
+  $("valor").onchange = () => { $("valor").value = Math.min(1997, Math.max(7, Math.round(+$("valor").value) || 97)); pintarMedida(); };
+  todos("[data-soma]").forEach((b) => (b.onclick = () => { $("valor").value = Math.min(1997, Math.max(7, +$("valor").value + +b.dataset.soma)); pintarMedida(); }));
 
-  function atualizar() {
-    ler(); pintarCapa(); pintarOferta();
-    $("d1").textContent = `/ofertas-agressivas ${exemplo.nome}, ${r(exemplo.valor)}`;
-    $("d2").textContent = `Então é lançamento: ${r(exemplo.valor)} até ${dia(DIAS)}, depois ${r(exemplo.depois)}. A página está pronta. Falta o link de pagamento.`;
-    $("g-hoje").textContent = r(exemplo.valor); $("g-depois").textContent = r(exemplo.depois); $("g-mais").textContent = `+ ${r(exemplo.depois - exemplo.valor)}`;
-    $("g-guarda").textContent = r(Math.max(1, exemplo.valor - Math.floor(exemplo.valor * .3)));
-    $("f-prazo").textContent = `Só até ${dia(DIAS)}`; $("f-nome").textContent = exemplo.nome; $("f-preco").textContent = r(exemplo.valor); $("f-depois").textContent = `Depois, ${r(exemplo.depois)}`;
-    pintarVaral();
+  // O mascote e a comparação acompanham o cartão.
+  function acompanhar() {
+    const preco = precoDaFicha(), antes = window.mascote?.preco;
+    window.mascote = { preco, legenda: !ativa() ? "novo preço" : emNumero(preco) < PRECO.precoCheio ? "com cupom" : `até ${new Date(FIM).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}` };
+    if (!ativa()) document.querySelector("#mascote img").src = "img/dorme.webp";
+    $("faixa-preco").textContent = `R$ ${preco}`;
+    dispatchEvent(new Event("mascote-preco"));
+    if (antes && antes !== preco) dispatchEvent(new Event("mascote-pula"));
+    pintarMedida();
   }
-  $("produto").oninput = $("valor").oninput = atualizar;
-  $("valor").onchange = () => { $("valor").value = exemplo.valor; };
-  todos("[data-soma]").forEach((b) => (b.onclick = () => { $("valor").value = Math.min(1997, Math.max(7, exemplo.valor + +b.dataset.soma)); atualizar(); }));
-  addEventListener("resize", pintarCapa);
-  document.fonts.ready.then(pintarCapa);
+  new MutationObserver(acompanhar).observe(document.querySelector(".ficha [data-preco]"), { childList: true });
+  acompanhar();
+  // As barras crescem quando chegam à tela.
+  const encher = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.remove("zero"); encher.unobserve(e.target); } }), { threshold: .4 });
 
-  // Na abertura, os primeiros dias passam sozinhos. Qualquer toque assume o controle.
+  // Catálogo.
+  const TIPOS = [
+    ["Preço", "etiqueta", ["Lançamento com aumento marcado", "De/por", "Preço por lote", "Preço por uso", "Produto isca"]],
+    ["Ticket médio", "kit", ["Kit em 3 níveis", "Order bump", "Frete grátis por faixa", "Brinde por faixa", "Oferta pós-compra"]],
+    ["Recuperação", "cupom", ["Cupom revelado na saída", "Roleta com chances reais", "Carrinho abandonado", "Aviso de pedido real"]],
+    ["Urgência", "raio", ["Oferta relâmpago", "Estoque reservado", "Corte de envio"]],
+    ["Risco e recompra", "escudo", ["Garantia forte", "Garantia de menor preço", "Moedas ou cashback"]],
+    ["Conteúdo digital", "presente", ["Pacote separado em produto e bônus", "Cupom por email"]],
+  ];
+  $("tipos").classList.add("zero");
+  $("tipos").innerHTML = TIPOS.map(([n, img, l]) => `<li><button class="categoria" aria-expanded="false"><span class="nome"><img src="img/${img}.webp" alt="">${n}<b>${l.length}</b></span><span class="nivel"><i style="--p:${l.length / 5}"></i></span></button><ul class="nomes" hidden>${l.map((o) => `<li>${o}</li>`).join("")}</ul></li>`).join("");
+  const categorias = todos(".categoria"), mostrar = (b, sim) => { b.setAttribute("aria-expanded", sim); b.nextElementSibling.hidden = !sim; };
+  const conferir = () => { const sim = categorias.every((b) => b.getAttribute("aria-expanded") === "true"); $("todas").setAttribute("aria-expanded", sim); $("todas").firstChild.textContent = sim ? "Esconder os nomes" : "Ver as 22 ofertas"; };
+  categorias.forEach((b) => (b.onclick = () => { mostrar(b, b.getAttribute("aria-expanded") !== "true"); conferir(); }));
+  $("todas").onclick = () => { const sim = $("todas").getAttribute("aria-expanded") !== "true"; categorias.forEach((b) => mostrar(b, sim)); conferir(); };
+  encher.observe($("medida")); encher.observe($("tipos"));
+
+  // Modelos de página.
+  const MODELOS = [["Curso", "digital", "Montador de oferta com bônus, para curso, e-book e mentoria.", "Modelo verde com montador de oferta"], ["Evento", "mural", "Contador e bilhetes por lote, para evento e turma.", "Modelo azul com recortes de papel e contador do lote"], ["Serviço", "vitrine", "Catálogo que vira pedido, para assinatura e serviço.", "Modelo noturno com fachada de loja"], ["Produto", "jardim", "Personagens em 3D e kits, para produto físico.", "Modelo com colinas de tecido e máquina de costura"]];
+  $("modelos").innerHTML = MODELOS.map(([n]) => `<button>${n}</button>`).join("");
+  const abrirModelo = (i) => { const [, img, nota, alt] = MODELOS[i]; escolher(todos("#modelos button"), i); $("modelo-nota").textContent = nota; $("modelo").src = `img/${img}.jpg`; $("modelo").alt = alt; $("janela").classList.remove("troca-img"); $("janela").offsetWidth; $("janela").classList.add("troca-img"); };
+  todos("#modelos button").forEach((b, i) => (b.onclick = () => abrirModelo(i)));
+  abrirModelo(0);
+
+  // Quatro anzóis: a rolagem passa de um para o outro.
   {
-    const PARADA = 370, inicio = performance.now() + 500;
-    let solto = !calmo;
-    $("tempo").value = calmo ? PARADA : 0;
-    $("tempo").oninput = () => { solto = false; pintarCapa(); };
-    $("tempo").onpointerdown = () => { solto = false; };
-    if (solto) requestAnimationFrame(function passo(t) {
-      if (!solto) return;
-      const x = Math.min(1, Math.max(0, (t - inicio) / 1800));
-      $("tempo").value = PARADA * (1 - (1 - x) ** 4); pintarCapa();
-      if (x < 1) requestAnimationFrame(passo);
-    });
+    const cor = ["#db2f1b", "#fff6e0", "#db2f1b", "#fff6e0", "#db2f1b", "#fff6e0"], p = (g) => [Math.sin(g * Math.PI / 180) * 46, -Math.cos(g * Math.PI / 180) * 46].map((v) => v.toFixed(2)).join(" ");
+    $("fatias").innerHTML = cor.map((c, i) => `<path d="M0 0L${p(i * 60)}A46 46 0 0 1 ${p(i * 60 + 60)}Z" fill="${i === 0 ? "#ffcb3d" : c}" stroke="#fff6e0"/>`).join("") + `<circle r="48" fill="none" stroke="#a82413" stroke-width="5"/>`;
+    const casos = todos(".caso"), secao = $("monta"), preso = secao.firstElementChild;
+    $("pontos").innerHTML = casos.map((c) => `<button aria-label="${c.querySelector("h3").textContent}"></button>`).join("");
+    const pontos = todos("#pontos button");
+    const ativar = (i) => { casos.forEach((c, j) => c.classList.toggle("ativo", i === j)); escolher(pontos, i); };
+    const estaPreso = () => getComputedStyle(preso).position === "sticky", curso = () => secao.offsetHeight - preso.offsetHeight;
+    const ir = (i) => { if (estaPreso()) scrollTo({ top: secao.getBoundingClientRect().top + scrollY - 156 + curso() * (i + .5) / 4, behavior: calmo ? "auto" : "smooth" }); else ativar(i); };
+    casos.forEach((c, i) => (c.onclick = () => ir(i))); pontos.forEach((b, i) => (b.onclick = () => ir(i)));
+    let pedidoQuadro = 0;
+    const seguir = () => {
+      pedidoQuadro = 0;
+      if (estaPreso()) return ativar(Math.min(3, Math.max(0, Math.floor((156 - secao.getBoundingClientRect().top) / curso() * 4))));
+      if (innerWidth > 760) return;
+      const meio = innerHeight / 2, d = casos.map((c) => { const q = c.getBoundingClientRect(); return Math.abs(q.top + q.height / 2 - meio); });
+      ativar(d.indexOf(Math.min(...d)));
+    };
+    addEventListener("scroll", () => { pedidoQuadro ||= requestAnimationFrame(seguir); }, { passive: true });
+    ativar(0); seguir();
   }
-  atualizar();
 
-  // Vitrine: abre na segunda página, com vizinhas dos dois lados.
-  {
-    const e = $("esteira"), itens = [...e.children], centro = (li) => li.offsetLeft + li.offsetWidth / 2 - e.clientWidth / 2;
-    const ir = (li, modo = calmo ? "auto" : "smooth") => li && e.scrollTo({ left: centro(li), behavior: modo });
-    const atual = () => itens.reduce((m, li, i) => (Math.abs(centro(li) - e.scrollLeft) < Math.abs(centro(itens[m]) - e.scrollLeft) ? i : m), 0);
-    todos("[data-anda]").forEach((b) => (b.onclick = () => ir(itens[(atual() + +b.dataset.anda + itens.length) % itens.length])));
-    itens.forEach((li) => (li.onclick = () => ir(li)));
-    ir(itens[1], "auto");
-  }
+  // Pontos de luz nas pontas dos blocos pretos. No celular, ficam embaixo.
+  todos("[data-pontos]").forEach((tela) => {
+    const x = tela.getContext("2d"), P = 6, cores = ["#ff5643", "#ff7d6d", "#ffb1a5", "#ffcb3d"];
+    const ruido = (a, b) => { const n = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return n - Math.floor(n); };
+    let L = 0, A = 0, visivel = false, antes = 0;
+    const desenhar = (t) => {
+      x.clearRect(0, 0, L, A);
+      const baixo = innerWidth < 1000, alcance = baixo ? 96 : 118;
+      for (let j = 0; j * P < A; j++) for (let i = 0; i * P < L; i++) {
+        const px = i * P, py = j * P, lado = Math.min(px, L - px);
+        const longe = baixo ? (A - py) / (alcance * (.55 + .45 * Math.abs(px / L * 2 - 1))) : lado / (alcance * (.45 + .55 * Math.sin(py / A * Math.PI)));
+        if (longe > 1) continue;
+        const onda = Math.sin(px * .035 + t * .9) + Math.sin(py * .028 - t * .7 + px * .02), forca = 1 - longe + onda * .12 - ruido(i, j) * .62;
+        if (forca < .06) continue;
+        x.globalAlpha = Math.min(1, .28 + forca); x.fillStyle = cores[Math.min(3, Math.floor((onda + 2) + ruido(j, i) * .8))] || cores[0];
+        const l = 1.6 + Math.min(2.4, forca * 3.4); x.fillRect(px + (P - l) / 2, py + (P - l) / 2, l, l);
+      }
+    };
+    const medir = () => { const d = Math.min(2, devicePixelRatio); L = tela.clientWidth; A = tela.clientHeight; tela.width = L * d; tela.height = A * d; x.setTransform(d, 0, 0, d, 0, 0); desenhar(antes / 1000); };
+    new ResizeObserver(medir).observe(tela);
+    if (calmo) return;
+    const quadro = (t) => { if (!visivel) return; if (t - antes > 70) { antes = t; desenhar(t / 1000); } requestAnimationFrame(quadro); };
+    new IntersectionObserver(([e]) => { const ja = visivel; visivel = e.isIntersecting; if (visivel && !ja) requestAnimationFrame(quadro); }).observe(tela);
+  });
 </script>
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/" } }</script>
-<script type="module" src="cena.js"></script>
+<script type="module" src="mascote.js"></script>
 </body>
 </html>

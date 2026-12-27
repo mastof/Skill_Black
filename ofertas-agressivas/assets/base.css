@@ -64,14 +64,23 @@ svg { display: block; }
 .saida > p { margin-top: 8px; color: var(--suave); }
 .saida .botao { width: 100%; min-height: 56px; font-size: 18px; }
 .saida .resultado { min-height: 28px; margin-block: 8px; font-size: 18px; line-height: 28px; font-weight: 600; color: var(--tinta); }
-.roda { position: relative; width: min(320px, 74vw); margin: 32px auto 8px; }
-.roda::before { content: ""; position: absolute; z-index: 1; left: 50%; top: -10px; width: 28px; height: 28px; transform: translateX(-50%); background: var(--tinta); clip-path: polygon(0 0, 100% 0, 50% 100%); }
-.disco { width: 100%; transition: transform 5s cubic-bezier(.12, .72, .08, 1); }
-.f0 { fill: var(--f0); } .f1 { fill: var(--f1); } .f2 { fill: var(--f2); } .f3 { fill: var(--f3); }
-.fatia { stroke: var(--cartao); stroke-width: 1.4; }
-.rotulo { font-weight: 700; letter-spacing: -.02em; fill: #fff; }
-.aro { fill: none; stroke: var(--tinta); stroke-width: 2; } .eixo { fill: var(--cartao); stroke: var(--tinta); stroke-width: 2.5; }
-.fatia, .rotulo { transition: opacity .4s var(--curva); } .parou :is(.fatia, .rotulo):not(.ganha) { opacity: .28; } .parou .rotulo.ganha { animation: pisca .32s var(--curva) 3 alternate; } @keyframes pisca { to { opacity: .35; } }
+.roda { position: relative; width: min(340px, 78vw, 100%); margin: 16px auto 8px; user-select: none; -webkit-user-select: none; }
+.puxavel { cursor: grab; touch-action: none; } .puxavel:active { cursor: grabbing; } .girando, .girando:active { cursor: progress; }
+.maquina { width: 100%; overflow: visible; }
+.aro { fill: color-mix(in srgb, var(--f1) 82%, #000); stroke: color-mix(in srgb, var(--f1) 55%, #000); stroke-width: 2; } .fundo { fill: #1c1a17; } .friso { fill: none; stroke: #fff6e0; stroke-width: 3; }
+.fatia { stroke: #fff6e0; stroke-width: 1.5; } .c0 .fatia { fill: var(--f0); } .c1 .fatia { fill: var(--f1); } .c2 .fatia { fill: var(--f2); } .c3 .fatia { fill: #fff6e0; }
+.rotulo { font-weight: 700; letter-spacing: -.03em; fill: #fff; } :is(.c0, .c3) .rotulo { fill: #1c1a17; }
+.pino { fill: #fff; stroke: rgb(0 0 0 / .35); stroke-width: .8; }
+.ponteiro path { fill: #fff; stroke: #1c1a17; stroke-width: 3; stroke-linejoin: round; } .ponteiro circle { fill: #1c1a17; }
+.lampada { fill: #ffe9a8; } .l1 { opacity: .35; } .l0, .l1 { animation: luz 1.4s steps(1) infinite; } .l1 { animation-delay: -.7s; } .girando .l0, .girando .l1 { animation-duration: .24s; } .girando .l1 { animation-delay: -.12s; } .parou .l0, .parou .l1 { animation-duration: .4s; animation-delay: 0s; } @keyframes luz { 0% { opacity: 1; } 50% { opacity: .35; } }
+.miolo-roda { position: absolute; left: 50%; top: 52%; display: grid; place-content: center; width: 22%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: #fff; color: #1c1a17; box-shadow: 0 0 0 5px color-mix(in srgb, var(--f1) 82%, #000), 0 6px 14px rgb(0 0 0 / .3); font-size: 16px; line-height: 20px; font-weight: 700; letter-spacing: -.02em; } .miolo-roda:empty { width: 14%; } .puxavel:not(.girando, .parou) .miolo-roda { cursor: pointer; animation: pulso 1.6s var(--curva) infinite; } @keyframes pulso { 50% { transform: translate(-50%, -50%) scale(1.08); } }
+.casa { transition: opacity .4s var(--curva); } .parou .casa:not(.ganha) { opacity: .3; } .parou .ganha .rotulo { animation: pisca .32s var(--curva) 4 alternate; } @keyframes pisca { to { opacity: .35; } }
+/* Pop-up da roleta: disco no painel escuro, oferta ao lado */
+.saida.jogo { width: min(900px, 100vw - 32px); padding: 0; } .saida.jogo[open] { display: grid; grid-template-columns: 1.1fr 1fr; }
+.painel-roda { position: relative; display: grid; place-content: center; padding: 32px; background: var(--f3); } .painel-roda .roda { width: min(400px, 40vw); margin: 0; }
+.lado-jogo { display: grid; align-content: center; min-width: 0; padding: 56px 32px 32px; } .lado-jogo h2 { padding-inline: 0; } .lado-jogo > p:not([class]) { margin-top: 12px; color: var(--suave); } .lado-jogo > p b { color: var(--tinta); } .lado-jogo .tijolos { margin-top: 24px; }
+.som { position: absolute; left: 12px; bottom: 12px; display: grid; place-content: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: #fff; opacity: .75; transition: opacity .3s var(--curva), background-color .3s var(--curva); } .som:hover { opacity: 1; background: rgb(255 255 255 / .12); } .som:focus-visible { outline-color: #fff; } .som svg { width: 22px; height: 22px; }
+@media (max-width: 760px) { .saida.jogo[open] { display: block; } .painel-roda { padding: 20px 20px 16px; } .painel-roda .roda { width: min(300px, 74vw, 44dvh); margin-inline: auto; } .lado-jogo { padding: 20px 20px 24px; } .lado-jogo .tijolos { display: none; } .jogo:not(.ganhou) .fechar { color: #fff; } .jogo:not(.ganhou) .fechar:hover { background: rgb(255 255 255 / .14); } .som { left: 4px; bottom: 4px; } .ganhou .painel-roda { display: none; } .ganhou .lado-jogo { padding-block: 16px; } .ganhou .lado-jogo .tijolos { display: flex; } }
 .confete { position: fixed; inset: 0; width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; pointer-events: none; } .confete::backdrop { display: none; }
 .regras { font-size: 14px; line-height: 20px; color: var(--suave); padding-bottom: 8px; }
 .regras summary { cursor: pointer; padding: 8px; }
