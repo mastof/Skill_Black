@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pesponto: máquina de costura portátil</title>
+<meta name="description" content="Máquina de costura portátil para barra, rasgo e pequenos ajustes em casa.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23d8432b'/><g fill='%23fff'><circle cx='12' cy='12' r='2.5'/><circle cx='20' cy='12' r='2.5'/><circle cx='12' cy='20' r='2.5'/><circle cx='20' cy='20' r='2.5'/></g></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../base.css">
+<style>
+  :root { --fundo: #fdf8ec; --tinta: #17322b; --suave: #4c645c; --linha: #e0dcc9; --cor: #c93a22; --f0: #ffd257; --f1: #c93a22; --f2: #1f6f8b; --f3: #17322b; }
+  body { font-family: Manrope, system-ui, sans-serif; }
+  h1 { font-size: 72px; line-height: 1; font-weight: 700; letter-spacing: -.05em; }
+  h2 { font-size: 60px; line-height: 1; font-weight: 700; letter-spacing: -.05em; }
+  .promo { position: relative; z-index: 4; background: #17322b; color: #fff; text-align: center; padding: 8px 16px; font-size: 14px; line-height: 24px; font-weight: 500; }
+  .promo b { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 4px; background: #ffd257; color: #17322b; font-weight: 600; }
+  .barra { position: sticky; top: 12px; z-index: 10; margin: 12px auto -80px; display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 68px; padding: 8px 8px 8px 24px; border-radius: 24px; background: rgb(255 255 255 / .92); backdrop-filter: blur(16px); }
+  .marca { display: flex; align-items: center; gap: 8px; font-size: 20px; line-height: 28px; font-weight: 700; letter-spacing: -.03em; text-decoration: none; }
+  .barra nav { display: flex; gap: 24px; font-size: 14px; line-height: 20px; font-weight: 500; } .barra nav a { text-decoration: none; padding-block: 12px; } .barra nav a:hover { color: var(--cor); }
+  .barra .botao { border-radius: 16px; }
+
+  /* Borda de tesoura de picotar, com pesponto logo abaixo */
+  .picote { position: relative; }
+  .picote::before { content: ""; position: absolute; inset: auto 0 calc(100% - 1px); height: 16px; background: inherit; -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / 32px 100%; mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / 32px 100%; }
+  .picote::after { content: ""; position: absolute; inset: 12px 0 auto; height: 4px; background: repeating-linear-gradient(90deg, var(--ponto, #fff) 0 18px, transparent 18px 30px); }
+
+  .campo { position: relative; min-height: max(800px, calc(100svh - 40px)); overflow: hidden; background: #bfe3f2; text-align: center; }
+  .cena { position: absolute; inset: auto 0 0; width: 100%; height: 100%; }
+  .campo .texto { position: relative; z-index: 2; padding-top: 112px; }
+  .campo p { max-width: 520px; margin: 16px auto 24px; font-size: 18px; line-height: 28px; font-weight: 500; }
+  .campo .texto .botao { min-height: 56px; padding-inline: 32px; font-size: 18px; }
+  .campo small { display: block; width: fit-content; margin: 12px auto 0; padding: 4px 12px; border-radius: 8px; background: rgb(255 255 255 / .85); font-size: 14px; line-height: 20px; font-weight: 500; }
+  .nuvem { animation: vagar 16s var(--curva) infinite alternate; }
+  .agulha { animation: costurar .5s cubic-bezier(.4, 0, .6, 1) infinite alternate; }
+  .pulo { animation: pular 2.4s var(--curva) infinite alternate; } .pulo.b { animation-delay: -.8s; } .pulo.c { animation-delay: -1.6s; }
+  .volante { transform-origin: 912px 640px; animation: rodar 3s linear infinite; }
+  @keyframes vagar { to { transform: translateX(48px); } } @keyframes costurar { to { transform: translateY(16px); } }
+  @keyframes pular { to { transform: translateY(-12px); } } @keyframes rodar { to { transform: rotate(360deg); } }
+
+  /* Demo de costura */
+  .demo { background: #ffd257; padding-block: 112px 128px; --ponto: #c98d00; }
+  .demo .miolo { display: grid; grid-template-columns: 1fr 1.7fr; gap: 64px; align-items: center; }
+  .demo ol { margin-top: 40px; } .demo li { padding: 16px 0 16px 56px; position: relative; opacity: .75; transition: opacity .4s var(--curva); }
+  .demo li::before { content: attr(data-n); position: absolute; left: 0; top: 14px; width: 36px; height: 36px; display: grid; place-content: center; border-radius: 50%; border: 2px dashed #17322b; font-weight: 700; }
+  .demo li.vez, .demo li.feita { opacity: 1; } .demo li.feita::before { content: "✓"; background: #17322b; color: #ffd257; border-style: solid; }
+  .bancada { position: relative; border-radius: 40px; background: #17322b; color: #fff; padding: 16px 16px 24px; box-shadow: 0 32px 64px -24px #7a550080; --foco: #fff; }
+  .bancada > svg { width: 100%; border-radius: 24px; background: #bfe3f2; }
+  .comando { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 8px 0 16px; }
+  .comando b { display: block; font-size: 36px; line-height: 40px; letter-spacing: -.04em; font-variant-numeric: tabular-nums; } .comando small { font-size: 14px; line-height: 20px; color: #c6d8cf; }
+  .pedal { min-height: 72px; min-width: 264px; padding-inline: 32px; font-size: 20px; background: #f2654c; color: #17322b; box-shadow: 0 8px 0 #96301e; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .pedal:hover { transform: none; } .pedal:active, .pedal.preso { transform: translateY(6px); box-shadow: 0 2px 0 #96301e; }
+  .mascote { position: absolute; left: 32px; top: -142px; width: 168px; height: 168px; } .mascote.festa { animation: festejar .5s var(--curva) 4 alternate; } @keyframes festejar { to { transform: translateY(-32px) rotate(6deg); } }
+  .fio { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s var(--curva); } .passou .fio { stroke-dashoffset: 0; }
+  .calcador { transform: translateY(-34px); transition: transform .5s var(--curva); } .baixou .calcador { transform: none; }
+  .boca-aberta { opacity: 0; } .correndo .boca-aberta { opacity: 1; } .correndo .boca { opacity: 0; }
+
+  .meio { padding-block: 128px; text-align: center; } .meio .frase { margin-inline: auto; max-width: 940px; font-size: 60px; line-height: 1.05; font-weight: 700; letter-spacing: -.05em; }
+
+  /* Desfile em 3D */
+  .pilha { background: #17322b; color: #fff; padding-block: 96px 80px; --ponto: #4f7c6c; --foco: #ffd257; overflow: clip; overflow-clip-margin: 16px; }
+  .pilha .miolo { display: flex; justify-content: space-between; align-items: end; gap: 32px; } .pilha .miolo p { max-width: 320px; font-size: 18px; line-height: 28px; color: #c6d8cf; }
+  /* Caixa */
+  .caixa { display: grid; grid-template-columns: 1.15fr 1fr; gap: 64px; align-items: center; padding-block: 128px 96px; } .caixa > svg { width: 100%; overflow: visible; }
+  .caixa ul { margin-top: 32px; } .caixa li { display: grid; grid-template-columns: 1fr 1.3fr; gap: 16px; padding-block: 16px; border-bottom: 2px dashed #cfc9ae; } .caixa li:last-child { border: 0; } .caixa li p { color: var(--suave); }
+
+  .comparar { background: #bfe3f2; padding-block: 112px 128px; }
+  .rolo { overflow-x: auto; margin-top: 48px; padding-bottom: 16px; }
+  table { width: 100%; min-width: 680px; border-collapse: separate; border-spacing: 0; text-align: left; } th, td { padding: 20px 24px; border-bottom: 2px dashed #8dbccf; } tr:last-child > * { border-bottom: 0; }
+  th { font-weight: 600; } thead th { font-size: 20px; line-height: 28px; } td:last-child, th:last-child { background: #17322b; color: #fff; font-weight: 600; border-color: #3f6457; } th:last-child { border-radius: 24px 24px 0 0; color: #ffd257; } tr:last-child td:last-child { border-radius: 0 0 24px 24px; }
+  .etiquetas { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 64px; }
+  .etiqueta { position: relative; padding: 48px 40px 40px; background: #fffdf6; box-shadow: 0 16px 32px -16px #17322b66; transform: rotate(-1deg); } .etiqueta + .etiqueta { transform: rotate(1.2deg); }
+  .etiqueta::before { content: ""; position: absolute; inset: 16px 16px auto; height: 4px; background: repeating-linear-gradient(90deg, #c93a22 0 14px, transparent 14px 22px); }
+  .etiqueta h3 { font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -.03em; margin-bottom: 12px; } .etiqueta li { display: flex; gap: 12px; padding-block: 8px; font-size: 18px; line-height: 28px; } .etiqueta li::before { content: "✓"; color: #1c7a4d; font-weight: 700; } .nao li::before { content: "×"; color: var(--cor); }
+
+  .compra { background: #17322b; color: #fff; --foco: #ffd257; --ponto: #4f7c6c; text-align: center; padding-block: 128px 96px; }
+  .compra .lead { margin-top: 16px; color: #c6d8cf; } .compra .lead b { color: #ffd257; }
+  .kits { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 24px; align-items: center; margin-top: 56px; text-align: left; }
+  .kit { padding: 12px 12px 24px; border-radius: 32px; background: #23463c; } .kit > svg { width: 100%; border-radius: 20px; } .kit > div { padding: 24px 12px 0; }
+  .kit.principal { background: #fffdf6; color: var(--tinta); box-shadow: 0 32px 64px -16px #0008; }
+  .kit .preco { font-size: 48px; line-height: 1; font-weight: 700; letter-spacing: -.05em; margin: 12px 0 8px; } .kit.principal .preco { font-size: 60px; } .kit li { padding-block: 4px; }
+  .kit .depois { font-size: 14px; line-height: 20px; opacity: .85; min-height: 40px; } .kit .botao { width: 100%; min-height: 56px; margin-top: 24px; } .kit:not(.principal) .botao { background: #fff; color: #17322b; }
+  .kit [data-estoque] { margin-top: 16px; } .compra [data-cupom] { max-width: 480px; margin: 24px auto 0; }
+  .garantia { display: flex; gap: 24px; align-items: center; justify-content: center; margin-top: 56px; text-align: left; } .garantia p { max-width: 480px; }
+
+  .duvidas { display: grid; grid-template-columns: 1fr 1.6fr; gap: 64px; padding-block: 128px; } .duvidas img { width: 260px; height: 260px; margin-top: 32px; } .faq summary { padding-block: 20px; font-size: 20px; }
+  .fim { min-height: 820px; overflow: visible; } .fim .texto { padding-top: 112px; } .fim .botao { margin-top: 32px; }
+  footer { background: #17322b; color: #c6d8cf; padding-block: 40px 112px; font-size: 14px; line-height: 20px; }
+  .fixa { position: fixed; z-index: 20; left: 50%; bottom: 16px; display: flex; align-items: center; gap: 16px; padding: 8px 8px 8px 24px; border-radius: 999px; background: #fff; box-shadow: 0 8px 32px rgb(10 40 30 / .24); font-size: 14px; font-weight: 600; white-space: nowrap; transform: translate(-50%, 120px); transition: transform .5s var(--curva), visibility .5s; visibility: hidden; }
+  .fixa.visivel { transform: translate(-50%, 0); visibility: visible; }
+  @media (max-width: 1080px) { h1, h2, .meio .frase { font-size: 48px; } .demo .miolo { grid-template-columns: 1fr; } .demo h2 { max-width: 560px; } .demo ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; } .demo .miolo { gap: 48px; } .mascote { top: -148px; } .caixa { gap: 40px; } .caixa li { grid-template-columns: 1fr; gap: 0; } }
+  @media (max-width: 960px) { .kits { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; } .kit.principal { order: -1; } .pedido { bottom: 96px; } .selo-demo { bottom: 88px; } }
+  @media (max-width: 760px) {
+    h1, h2, .meio .frase { font-size: 36px; line-height: 40px; } .barra nav { display: none; } .promo b { margin-left: 4px; } .campo { min-height: 760px; } .campo .texto { padding-top: 112px; } .campo p { font-size: 16px; line-height: 24px; }
+    .demo, .comparar { padding-block: 72px 80px; } .demo ol { grid-template-columns: 1fr; gap: 0; margin-top: 24px; } .demo .miolo { gap: 120px; } .bancada { border-radius: 28px; padding: 8px 8px 20px; } .bancada > svg { border-radius: 20px; height: 260px; } .comando { flex-direction: column; align-items: stretch; gap: 16px; padding-inline: 8px; } .mascote { width: 136px; height: 136px; top: -114px; left: 16px; }
+    .meio { padding-block: 72px 88px; } .pilha { padding-block: 72px 64px; } .pilha .miolo { display: block; } .pilha .miolo p { margin-top: 12px; } 
+    .caixa, .etiquetas, .duvidas { grid-template-columns: 1fr; } .caixa { padding-block: 72px; } .etiquetas { margin-top: 32px; } .etiqueta { padding-inline: 24px; } .compra { padding-block: 80px 64px; } .duvidas { padding-block: 72px; gap: 24px; } .duvidas img { width: 180px; height: 180px; margin: 8px auto 0; } .garantia { flex-direction: column; text-align: center; }
+    table { min-width: 0; table-layout: fixed; font-size: 14px; line-height: 20px; letter-spacing: -.02em; } th, td { padding: 16px 4px; } td:last-child, th:last-child { padding-inline: 8px; } thead th { font-size: 14px; line-height: 20px; }
+    .fim { min-height: 720px; } .fim .texto { padding-top: 80px; }
+  }
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<div class="promo">
+  <span data-ativa>Lançamento: <span data-valor="149.9"></span> até <span data-prazo></span>. Depois, R$ 189,90. <b data-timer></b></span>
+  <span data-encerrada hidden>O preço de lançamento terminou. Agora a Pesponto custa R$ 189,90.</span>
+</div>
+<header class="barra miolo">
+  <a class="marca" href="#topo"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#c93a22"/><g fill="#fff"><circle cx="12" cy="12" r="2.5"/><circle cx="20" cy="12" r="2.5"/><circle cx="12" cy="20" r="2.5"/><circle cx="20" cy="20" r="2.5"/></g></svg>Pesponto</a>
+  <nav aria-label="Principal"><a href="#passos">Como usar</a><a href="#comparar">Comparar</a><a href="#comprar">Preço</a><a href="#duvidas">Dúvidas</a></nav>
+  <a class="botao" href="#comprar">Quero a minha</a>
+</header>
+
+<main id="conteudo">
+<section class="campo" id="topo">
+  <svg class="cena" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <pattern id="xadrez" width="48" height="48" patternUnits="userSpaceOnUse"><rect width="48" height="48" fill="#6fb36a"/><path d="M0 0h24v48H0z" fill="#3f8f55" opacity=".5"/><path d="M0 0h48v24H0z" fill="#3f8f55" opacity=".5"/></pattern>
+      <pattern id="bolinha" width="36" height="36" patternUnits="userSpaceOnUse"><rect width="36" height="36" fill="#f2a5ae"/><circle cx="9" cy="9" r="5" fill="#fff"/><circle cx="27" cy="27" r="5" fill="#fff"/></pattern>
+      <pattern id="listra" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="28" height="28" fill="#ffd257"/><path d="M0 0h10v28H0z" fill="#f4b52a"/></pattern>
+      <pattern id="jeans" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#3d7f9d"/><path d="M0 0h3v10H0z" fill="#33708c"/></pattern>
+      <pattern id="linho" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#a8d08d"/><path d="M0 7h14M7 0v14" stroke="#8fbf74" stroke-width="2"/></pattern>
+      <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2654c"/><stop offset="1" stop-color="#c2331c"/></linearGradient>
+      <symbol id="carretel" viewBox="0 0 120 160"><rect x="18" y="26" width="84" height="104" rx="10" fill="currentColor"/><path d="M18 44h84M18 58h84M18 100h84M18 114h84" stroke="#000" stroke-opacity=".14" stroke-width="4"/><rect x="6" y="8" width="108" height="24" rx="12" fill="#e2b27a"/><rect x="6" y="126" width="108" height="26" rx="12" fill="#d09a5f"/><ellipse cx="44" cy="76" rx="6" ry="9" fill="#17322b"/><ellipse cx="76" cy="76" rx="6" ry="9" fill="#17322b"/><circle cx="46" cy="73" r="2.4" fill="#fff"/><circle cx="78" cy="73" r="2.4" fill="#fff"/><path d="M52 88q8 9 16 0" fill="none" stroke="#17322b" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="88" r="6" fill="#fff" opacity=".45"/><circle cx="88" cy="88" r="6" fill="#fff" opacity=".45"/></symbol>
+      <symbol id="flor" viewBox="0 0 60 130"><path d="M30 40v90" stroke="#2f7a47" stroke-width="5"/><path d="M30 96q-24-2-24-20 22 0 24 20z" fill="#2f7a47"/><circle cx="30" cy="30" r="27" fill="currentColor"/><circle cx="30" cy="30" r="19" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3"/><g fill="#17322b" opacity=".75"><circle cx="24" cy="24" r="3.4"/><circle cx="36" cy="24" r="3.4"/><circle cx="24" cy="36" r="3.4"/><circle cx="36" cy="36" r="3.4"/></g></symbol>
+      <symbol id="pedal-arte" viewBox="0 0 120 160"><path d="M14 104q46-60 92 0v28H14z" fill="#c93a22"/><rect x="8" y="126" width="104" height="24" rx="12" fill="#17322b"/><ellipse cx="46" cy="106" rx="5" ry="8" fill="#fff"/><ellipse cx="74" cy="106" rx="5" ry="8" fill="#fff"/><path d="M60 74q0-40 40-50" fill="none" stroke="#17322b" stroke-width="6"/></symbol>
+      <symbol id="fonte" viewBox="0 0 120 160"><rect x="30" y="80" width="60" height="68" rx="12" fill="#17322b"/><rect x="42" y="50" width="10" height="34" rx="4" fill="#8fa39b"/><rect x="68" y="50" width="10" height="34" rx="4" fill="#8fa39b"/><ellipse cx="50" cy="110" rx="5" ry="8" fill="#ffd257"/><ellipse cx="70" cy="110" rx="5" ry="8" fill="#ffd257"/></symbol>
+      <symbol id="almofada" viewBox="0 0 120 160"><circle cx="60" cy="98" r="50" fill="#f6c3c9"/><path d="M60 48v100M10 98h100" stroke="#e2929c" stroke-width="4"/><g stroke="#8fa39b" stroke-width="4"><path d="M44 66L30 24M66 60l4-42M82 70l22-34"/></g><g fill="#1f6f8b"><circle cx="30" cy="24" r="7"/><circle cx="70" cy="18" r="7"/><circle cx="104" cy="36" r="7"/></g><ellipse cx="46" cy="104" rx="5" ry="8" fill="#17322b"/><ellipse cx="74" cy="104" rx="5" ry="8" fill="#17322b"/></symbol>
+      <symbol id="guia-livro" viewBox="0 0 120 160"><path d="M22 34h76v114H22z" fill="#ffd257"/><path d="M22 34h16v114H22z" fill="#f4b52a"/><path d="M52 62h34M52 78h34" stroke="#17322b" stroke-width="5"/><ellipse cx="60" cy="108" rx="5" ry="8" fill="#17322b"/><ellipse cx="80" cy="108" rx="5" ry="8" fill="#17322b"/></symbol>
+      <linearGradient id="dobra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".22" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0d2a20" stop-opacity=".34"/></linearGradient>
+    </defs>
+    <g id="paisagem"><circle cx="1130" cy="330" r="74" fill="#ffd257"/><circle cx="1130" cy="330" r="58" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="14 10"/>
+    <g fill="#fff" class="nuvem"><path d="M120 300a44 44 0 0 1 60-56 60 60 0 0 1 108 10 40 40 0 0 1 20 78H150a34 34 0 0 1-30-32z"/><path d="M1210 200a34 34 0 0 1 46-42 46 46 0 0 1 84 8 30 30 0 0 1 14 60h-120a26 26 0 0 1-24-26z"/></g>
+    <g stroke="#fff" stroke-width="5" stroke-dasharray="18 12" stroke-linecap="round">
+      <path d="M-20 600Q180 440 420 560T760 520v400H-20z" fill="#0d2a20" opacity=".14" stroke="none" transform="translate(0 -12)"/><path d="M-20 600Q180 440 420 560T760 520v400H-20z" fill="url(#jeans)"/><path d="M-20 600Q180 440 420 560T760 520v400H-20z" fill="url(#dobra)" stroke="none"/>
+      <path d="M520 720Q840 430 1140 540T1470 480v440H520z" fill="#0d2a20" opacity=".14" stroke="none" transform="translate(0 -12)"/><path d="M520 720Q840 430 1140 540T1470 480v440H520z" fill="url(#bolinha)"/><path d="M520 720Q840 430 1140 540T1470 480v440H520z" fill="url(#dobra)" stroke="none"/>
+      <path d="M-20 690Q160 590 380 660T860 800v120H-20z" fill="#0d2a20" opacity=".14" stroke="none" transform="translate(0 -12)"/><path d="M-20 690Q160 590 380 660T860 800v120H-20z" fill="url(#listra)"/><path d="M-20 690Q160 590 380 660T860 800v120H-20z" fill="url(#dobra)" stroke="none"/>
+      <path d="M620 800Q960 560 1200 640T1470 600v320H620z" fill="#0d2a20" opacity=".14" stroke="none" transform="translate(0 -12)"/><path d="M620 800Q960 560 1200 640T1470 600v320H620z" fill="url(#linho)"/><path d="M620 800Q960 560 1200 640T1470 600v320H620z" fill="url(#dobra)" stroke="none"/>
+      <path d="M-20 790Q360 690 720 720T1470 760v160H-20z" fill="#0d2a20" opacity=".14" stroke="none" transform="translate(0 -12)"/><path d="M-20 790Q360 690 720 720T1470 760v160H-20z" fill="url(#xadrez)"/><path d="M-20 790Q360 690 720 720T1470 760v160H-20z" fill="url(#dobra)" stroke="none"/>
+    </g>
+    <g transform="translate(86 107) scale(.88)"><g id="maquina">
+      <ellipse cx="720" cy="796" rx="260" ry="20" fill="#17322b" opacity=".25"/>
+      <rect x="500" y="738" width="440" height="54" rx="20" fill="#fff4e2"/><rect x="500" y="738" width="440" height="16" rx="8" fill="#17322b" opacity=".08"/>
+      <path d="M816 744V600H640v36h-88V566q0-46 46-46h238q52 0 52 52v172z" fill="url(#metal)"/>
+      <path d="M598 532h238q36 0 40 34" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="8" stroke-linecap="round"/>
+      <rect x="560" y="630" width="76" height="30" rx="8" fill="#f4b52a"/>
+      <g class="agulha"><rect x="592" y="656" width="12" height="38" fill="#8fa39b"/><path d="M596 694h4l-2 36z" fill="#17322b"/></g>
+      <path d="M572 732h54" stroke="#8fa39b" stroke-width="10" stroke-linecap="round"/>
+      <g class="volante"><circle cx="912" cy="640" r="38" fill="#fff4e2"/><circle cx="912" cy="640" r="26" fill="none" stroke="#c93a22" stroke-width="6" stroke-dasharray="14 10"/><circle cx="912" cy="640" r="7" fill="#17322b"/></g>
+      <ellipse cx="690" cy="562" rx="9" ry="13" fill="#17322b"/><ellipse cx="752" cy="562" rx="9" ry="13" fill="#17322b"/><circle cx="693" cy="557" r="3.6" fill="#fff"/><circle cx="755" cy="557" r="3.6" fill="#fff"/><path d="M708 576q13 14 26 0" fill="none" stroke="#17322b" stroke-width="6" stroke-linecap="round"/>
+      <rect x="772" y="486" width="12" height="40" fill="#8fa39b"/><use href="#carretel" x="744" y="436" width="66" height="88" color="#ffd257"/>
+      <path d="M440 792q80-56 158-58t130 24 120 28" fill="none" stroke="#1f6f8b" stroke-width="26" stroke-linecap="round"/><path d="M450 788q74-48 146-52" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="12 8"/>
+    </g></g>
+    <g class="pulo"><use href="#carretel" x="352" y="690" width="100" height="134" color="#7ccfb8"/></g>
+    <g class="pulo b"><use href="#carretel" x="190" y="724" width="84" height="112" color="#f6c3c9"/></g>
+    <g class="pulo c"><use href="#carretel" x="986" y="694" width="96" height="128" color="#8ab8f0"/></g>
+    <g class="pulo b"><use href="#carretel" x="1160" y="732" width="82" height="110" color="#ffb05c"/></g>
+    <use href="#flor" x="60" y="740" width="60" height="130" color="#f6c3c9"/><use href="#flor" x="124" y="776" width="48" height="104" color="#ffd257"/><use href="#flor" x="296" y="786" width="52" height="112" color="#fff"/><use href="#flor" x="470" y="806" width="42" height="92" color="#f2654c"/><use href="#flor" x="640" y="816" width="38" height="84" color="#ffd257"/><use href="#flor" x="800" y="812" width="42" height="90" color="#f6c3c9"/><use href="#flor" x="930" y="800" width="46" height="100" color="#fff"/><use href="#flor" x="1100" y="784" width="50" height="108" color="#f2654c"/><use href="#flor" x="1276" y="764" width="56" height="122" color="#ffd257"/><use href="#flor" x="1350" y="790" width="50" height="108" color="#8ab8f0"/></g>
+  </svg>
+  <div class="miolo texto">
+    <h1>Conserte a roupa.<br>Pule a loja.</h1>
+    <p>A Pesponto faz barra, fecha rasgo e ajusta a cintura em cima da mesa da cozinha.</p>
+    <a class="botao" href="#comprar">Quero a minha Pesponto</a>
+    <small><span data-valor="149.9" data-depois="189.9"></span>, com 30 dias para testar</small>
+  </div>
+</section>
+
+<section class="demo picote" id="passos"><div class="miolo">
+  <div><h2 data-surge>Costure antes de comprar.</h2>
+    <ol id="etapas">
+      <li data-n="1" class="vez"><h3>Encaixe a linha</h3><p>As setas impressas mostram o caminho até a agulha.</p></li>
+      <li data-n="2"><h3>Prenda o tecido</h3><p>Alinhe a dobra e baixe o calcador.</p></li>
+      <li data-n="3"><h3>Aperte o pedal</h3><p>Quanto mais tempo você segura, mais rápido ela anda.</p></li>
+    </ol></div>
+  <div class="bancada" id="bancada">
+    <img class="mascote" data-boneco="0" alt="" hidden>
+    <svg viewBox="0 0 960 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><clipPath id="costurado"><path d="M0 0h480v520H0z"/></clipPath><linearGradient id="tampo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2b27a"/><stop offset="1" stop-color="#b97c42"/></linearGradient></defs>
+      <path d="M0 420h960v100H0z" fill="url(#tampo)"/><path d="M0 420h960v12H0z" fill="#f3cf9d"/><path d="M40 470h240M420 488h320M800 462h140" stroke="#a66d37" stroke-width="4" stroke-linecap="round"/>
+      <rect x="250" y="392" width="640" height="40" rx="16" fill="#fff4e2"/><path d="M266 424h608" stroke="#d8c9ac" stroke-width="6" stroke-linecap="round"/>
+      <path d="M700 400V200h170v200z" fill="#b22d18"/>
+      <path d="M380 62q0-42 46-42h420q66 0 66 66v314H748V212H590q-12 34-44 34H424q-44 0-44-44z" fill="url(#metal)"/><path d="M420 44h420q42 0 46 40" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="840" cy="160" r="38" fill="#fff4e2"/><circle cx="840" cy="160" r="26" fill="none" stroke="#c93a22" stroke-width="6" stroke-dasharray="14 10"/>
+      <g fill="#17322b"><ellipse cx="560" cy="106" rx="15" ry="22"/><ellipse cx="664" cy="106" rx="15" ry="22"/></g><circle cx="565" cy="97" r="6" fill="#fff"/><circle cx="669" cy="97" r="6" fill="#fff"/><path class="boca" d="M590 136q22 22 44 0" fill="none" stroke="#17322b" stroke-width="9" stroke-linecap="round"/><path class="boca-aberta" d="M584 134h56q-4 36-28 36t-28-36z" fill="#17322b"/>
+      <rect x="432" y="240" width="96" height="26" rx="8" fill="#f4b52a"/>
+      <g id="barra-agulha"><path d="M472 262h16v66h-16z" fill="#9fb3ab"/><path d="M475 326h10l-4 46h-2z" fill="#5f736b"/></g>
+      <g id="pano"><path d="M0 366h1400v52H0z" fill="url(#jeans)"/><path d="M0 366h1400v26H0z" fill="#fff" opacity=".16"/><path d="M0 392h1400" stroke="#1f5268" stroke-width="3"/><path d="M0 418h1400l-8 10-12-6-14 8-16-8z" fill="#33708c"/></g>
+      <g clip-path="url(#costurado)"><path id="pontos" d="M6 380h1390" stroke="#ffd257" stroke-width="6" stroke-dasharray="16 9"/></g>
+      <g class="calcador"><path d="M504 262h12v84h-12z" fill="#7d928a"/><path d="M446 352h22v10h24v-10h32v14h-78z" fill="#c4d1cb"/></g>
+      <path class="fio" pathLength="1" d="M744 24C690-24 560 70 500 28S404 60 404 120s76 60 76 140v104" fill="none" stroke="#ffd257" stroke-width="5" stroke-linecap="round"/>
+      <use href="#carretel" x="700" y="-46" width="90" height="120" color="#ffd257"/>
+    </svg>
+    <div class="comando"><p role="status"><b id="medida">0 cm</b><small id="recado">Uma barra tem 40 cm.</small></p><button class="botao pedal" id="pedal">Passar a linha</button></div>
+  </div>
+</div></section>
+
+<section class="meio picote" style="background:var(--fundo);--ponto:#d8cfae"><div class="miolo"><p class="frase" data-frase>A calça ainda serve. Só faltam dois centímetros de barra e dez minutos seus.</p></div></section>
+
+<section class="pilha picote" id="pilha">
+  <div class="miolo"><h2 data-surge>Quem está na sua pilha?</h2><p data-surge>Escolha um conserto e veja como ele se resolve.</p></div>
+  <div class="palco3d" id="palco3d"><canvas aria-hidden="true"></canvas><div id="rotulos"></div></div>
+  <div class="guia">
+    <button data-anda="-1" aria-label="Conserto anterior"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div aria-live="polite"><b id="guia-nome">A turma do conserto</b><span id="guia-texto">Arraste, toque ou use as setas.</span></div>
+    <button data-anda="1" aria-label="Próximo conserto"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</section>
+
+<section class="picote" style="background:var(--fundo);--ponto:#d8cfae"><div class="miolo caixa">
+  <svg viewBox="0 0 640 580" aria-hidden="true">
+    <defs><linearGradient id="papelao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0ad74"/><stop offset="1" stop-color="#c58a4e"/></linearGradient></defs>
+    <ellipse cx="320" cy="556" rx="300" ry="20" fill="#17322b" opacity=".14"/>
+    <path d="M70 270L10 200l60-30 50 90zM570 270l60-70-60-30-50 90z" fill="#d49c60"/><path d="M70 270h500v80H70z" fill="#8f5c2c"/>
+    <g transform="rotate(-10 120 210)"><use href="#guia-livro" x="66" y="110" width="150" height="200"/></g>
+    <g transform="rotate(8 520 200)"><use href="#fonte" x="462" y="130" width="126" height="168"/></g>
+    <svg x="138" y="10" width="380" height="330" viewBox="480 430 470 380"><use href="#maquina"/></svg>
+    <use href="#pedal-arte" x="60" y="236" width="128" height="170"/><use href="#almofada" x="452" y="224" width="136" height="181"/>
+    <g class="pulo"><use href="#carretel" x="196" y="262" width="84" height="112" color="#7ccfb8"/></g><g class="pulo b"><use href="#carretel" x="276" y="272" width="84" height="112" color="#f2654c"/></g><g class="pulo c"><use href="#carretel" x="356" y="262" width="84" height="112" color="#8ab8f0"/></g>
+    <path d="M44 340h552l-20 206q-2 14-16 14H80q-14 0-16-14z" fill="url(#papelao)"/><path d="M44 340h552l-3 26H47z" fill="#17322b" opacity=".12"/>
+    <rect x="170" y="404" width="300" height="104" rx="12" fill="#fffdf6"/><rect x="180" y="414" width="280" height="84" rx="6" fill="none" stroke="#c93a22" stroke-width="3" stroke-dasharray="10 7"/><text x="320" y="473" text-anchor="middle" font-family="Manrope, sans-serif" font-size="48" font-weight="700" letter-spacing="-2" fill="#17322b">Pesponto</text>
+  </svg>
+  <div><h2 data-surge>Vem tudo na caixa.</h2>
+    <ul>
+      <li><h3>Máquina</h3><p>Cabe em uma gaveta.</p></li>
+      <li><h3>Pedal</h3><p>Deixa as duas mãos livres.</p></li>
+      <li><h3>Fonte bivolt</h3><p>Funciona em 110 e 220 volts.</p></li>
+      <li><h3>4 carretéis</h3><p>Verde, coral, azul e amarelo.</p></li>
+      <li><h3>3 agulhas</h3><p>Para tecido fino, médio e jeans leve.</p></li>
+      <li><h3>Guia de bolso</h3><p>Oito consertos com desenho.</p></li>
+    </ul></div>
+</div></section>
+
+<section class="comparar picote" id="comparar"><div class="miolo">
+  <h2 data-surge>Compare antes de gastar.</h2>
+  <div class="rolo" tabindex="0" role="region" aria-label="Tabela de comparação"><table>
+    <thead><tr><td></td><th>Costureira</th><th>Máquina doméstica</th><th>Pesponto</th></tr></thead>
+    <tbody>
+      <tr><th>Espera</th><td>Depende da agenda</td><td>Na hora</td><td>Na hora</td></tr>
+      <tr><th>Espaço em casa</th><td>Nenhum</td><td>Mesa ou gabinete</td><td>Uma gaveta</td></tr>
+      <tr><th>Pequenos consertos</th><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+      <tr><th>Tecido grosso</th><td>Sim</td><td>Depende do modelo</td><td>Não</td></tr>
+      <tr><th>Custo</th><td>Por peça</td><td>Maior no início</td><td><span data-valor="149.9" data-depois="189.9"></span>, uma vez</td></tr>
+    </tbody>
+  </table></div>
+  <div class="etiquetas">
+    <div class="etiqueta"><h3>Serve para você se</h3><ul><li>Quer resolver barra e rasgo em casa</li><li>Tem pouco espaço</li><li>Está começando a costurar</li></ul></div>
+    <div class="etiqueta nao"><h3>Não serve se</h3><ul><li>Costura couro, lona ou várias camadas de jeans</li><li>Trabalha com produção diária</li><li>Precisa de pontos decorativos</li></ul></div>
+  </div>
+</div></section>
+
+<section class="compra picote" id="comprar"><div class="miolo">
+  <h2 data-surge>Escolha a sua caixa.</h2>
+  <p class="lead" data-ativa>Preço de lançamento até <span data-prazo></span>. Faltam <b data-timer></b>.</p>
+  <p class="lead" data-encerrada hidden>Preço normal. O lançamento terminou.</p>
+  <p data-cupom hidden></p>
+  <div class="kits">
+    <article class="kit"><svg viewBox="0 0 360 220" aria-hidden="true"><rect width="360" height="220" fill="url(#jeans)"/><rect width="360" height="220" fill="url(#dobra)"/><svg x="70" y="16" width="220" height="190" viewBox="480 430 470 380"><use href="#maquina"/></svg></svg><div><h3>Só a máquina</h3><p class="preco" data-valor="149.9" data-depois="189.9"></p><p class="depois"><span data-ativa>Sobe para R$ 189,90 em seguida.</span></p><ul><li>Máquina, fonte e pedal</li><li>4 carretéis e 3 agulhas</li></ul><button class="botao" data-comprar="maquina">Comprar a máquina</button></div></article>
+    <article class="kit principal"><svg viewBox="0 0 360 220" aria-hidden="true"><rect width="360" height="220" fill="url(#listra)"/><rect width="360" height="220" fill="url(#dobra)"/><svg x="60" y="10" width="240" height="200" viewBox="480 430 470 380"><use href="#maquina"/></svg><g class="pulo"><use href="#carretel" x="22" y="118" width="66" height="88" color="#7ccfb8"/></g><g class="pulo b"><use href="#carretel" x="278" y="124" width="60" height="80" color="#f2a5ae"/></g><g class="pulo c"><use href="#carretel" x="296" y="48" width="48" height="64" color="#8ab8f0"/></g></svg><div><h3>Máquina e ateliê</h3><p class="preco" data-valor="189.9" data-depois="239.9"></p><p class="depois"><span data-ativa>Sobe para R$ 239,90 em seguida.</span></p><ul><li>Tudo da caixa básica</li><li>Tesoura de tecido e fita métrica</li><li>20 carretéis em vez de 4</li><li>Estojo rígido</li></ul><div data-estoque='{"vendidos":74,"total":120}'></div><button class="botao" data-comprar="atelie">Comprar com ateliê</button></div></article>
+    <article class="kit"><svg viewBox="0 0 360 220" aria-hidden="true"><rect width="360" height="220" fill="url(#bolinha)"/><rect width="360" height="220" fill="url(#dobra)"/><svg x="16" y="8" width="196" height="170" viewBox="480 430 470 380"><use href="#maquina"/></svg><svg x="150" y="44" width="196" height="170" viewBox="480 430 470 380"><use href="#maquina"/></svg></svg><div><h3>Duas máquinas</h3><p class="preco" data-valor="269.9" data-depois="339.9"></p><p class="depois"><span data-ativa>R$ 134,95 cada. Sobe para R$ 339,90 em seguida.</span></p><ul><li>Duas caixas básicas</li><li>Um único frete</li></ul><button class="botao" data-comprar="dupla">Comprar as duas</button></div></article>
+  </div>
+  <div class="garantia"><svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#ffd257"/><circle cx="36" cy="36" r="26" fill="none" stroke="#17322b" stroke-width="3" stroke-dasharray="7 5"/><path d="M24 37l8 8 16-18" fill="none" stroke="#17322b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>30 dias para testar.</b> Se não gostar, devolvemos o valor e pagamos o frete de volta.</p></div>
+</div></section>
+
+<section class="picote" style="background:var(--fundo);--ponto:#d8cfae"><div class="miolo duvidas" id="duvidas">
+  <div><h2 data-surge>Antes de comprar.</h2><img data-boneco="4" alt="" hidden></div>
+  <div class="faq">
+    <details open><summary>Nunca costurei. Consigo usar?</summary><p>O guia de bolso começa com um retalho e termina na primeira barra. Reserve um tempo para treinar antes da peça principal.</p></details>
+    <details><summary>Costura jeans?</summary><p>Jeans leve, em até duas camadas. Para jeans grosso, prefira uma máquina doméstica.</p></details>
+    <details><summary>O preço sobe mesmo?</summary><p>Sim. Na data marcada, todos os valores desta página mudam para o preço normal.</p></details>
+    <details><summary>Quanto custa o frete?</summary><p>O valor aparece pelo CEP, antes do pagamento.</p></details>
+    <details><summary>Como funciona a garantia?</summary><p>Você tem 30 dias a partir da entrega para pedir a devolução. A garantia legal contra defeito continua valendo.</p></details>
+    <details><summary>Onde encontro linha e agulha?</summary><p>Em qualquer armarinho. A Pesponto usa linha comum e agulha de máquina doméstica.</p></details>
+  </div>
+</div></section>
+
+<section class="campo fim picote">
+  <svg class="cena" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#paisagem"/></svg>
+  <div class="miolo texto"><h2>Aquela pilha tem solução.</h2><a class="botao" href="#comprar">Quero a minha Pesponto</a></div>
+</section>
+</main>
+<footer><div class="miolo">{{razao_social}} · CNPJ {{cnpj}} · {{endereco}} · {{contato}} · Privacidade: {{url}} · Trocas: {{url}}</div></footer>
+<div class="fixa" id="fixa"><span>Pesponto por <span data-valor="149.9" data-depois="189.9"></span></span><a class="botao" href="#comprar">Comprar</a></div>
+
+<script src="../../scripts/oferta.js"></script>
+<script src="../oferta-ui.js"></script>
+<script src="../vendor/mongarde/desfile.js"></script>
+<script src="../turma.js"></script>
+<script>
+  OfertaUI.iniciar({
+    demo: true,                          // troque para false ao publicar
+    fim: OfertaUI.fimDeExemplo(3),       // use uma data fixa: "2027-01-10T23:59:59-03:00"
+    checkoutUrl: "",
+    pedidosUrl: "",                      // endpoint com os pedidos pagos da loja
+    pedidosExemplo: [
+      { nome: "Marina Souza", cidade: "Recife", pagoEm: Date.now() - 12 * 60000, descontoPct: 10, autorizaNome: true },
+      { nome: "Caio Prado", cidade: "Natal", pagoEm: Date.now() - 95 * 60000, descontoPct: 0, autorizaNome: false },
+    ],
+    saida: {
+      mecanica: "roleta",                // "cupom" evita sorteio. Veja references/legal.md
+      premios: [                         // escolha os pesos em assets/roleta-painel.html
+        { nome: "5% OFF", codigo: "PONTO5", peso: 1 },
+        { nome: "10% OFF", codigo: "PONTO10", peso: 1 },
+        { nome: "5% OFF", codigo: "PONTO5", peso: 1 },
+        { nome: "Frete grátis", codigo: "PONTOFRETE", peso: 1 },
+        { nome: "5% OFF", codigo: "PONTO5", peso: 1 },
+        { nome: "15% OFF", codigo: "PONTO15", peso: 1 },
+        { nome: "5% OFF", codigo: "PONTO5", peso: 1 },
+        { nome: "10% OFF", codigo: "PONTO10", peso: 1 },
+      ],
+    },
+  });
+  // A barra fixa aparece depois do topo e some na área de compra.
+  const visiveis = new Set(), fixa = document.getElementById("fixa");
+  const o = new IntersectionObserver((es) => {
+    es.forEach((e) => visiveis[e.isIntersecting ? "add" : "delete"](e.target));
+    fixa.classList.toggle("visivel", !visiveis.size);
+  });
+  ["topo", "comprar"].forEach((id) => o.observe(document.getElementById(id)));
+  const $ = (id) => document.getElementById(id);
+
+  // Demo: linha, calcador e pedal. Segurar o botão costura.
+  {
+    const bancada = $("bancada"), pedal = $("pedal"), etapas = [...$("etapas").children];
+    const FUNDO = 40, PANO = 1400, AGULHA = 480;
+    let etapa = 0, preso = false, vel = 0, p = 0, fase = 0, antes = 0, rodando = false, ignorar = false;
+    const desenhar = () => {
+      const x = AGULHA - PANO * p;
+      $("pano").setAttribute("transform", `translate(${x})`); $("pontos").setAttribute("transform", `translate(${x})`);
+      $("barra-agulha").setAttribute("transform", `translate(0 ${etapa < 2 ? -14 : (Math.sin(fase) * 14).toFixed(1)})`);
+      $("medida").textContent = `${Math.round(p * FUNDO)} cm`;
+    };
+    const marcar = () => {
+      etapas.forEach((e, i) => { e.classList.toggle("feita", i < etapa); e.classList.toggle("vez", i === etapa); });
+      bancada.classList.toggle("passou", etapa > 0); bancada.classList.toggle("baixou", etapa > 1);
+      pedal.textContent = ["Passar a linha", "Baixar o calcador", "Segure para costurar", "Costurar de novo"][etapa];
+      $("recado").textContent = ["Uma barra tem 40 cm.", "Linha no lugar.", "Solte quando quiser parar.", "Barra pronta. Corte a linha."][etapa];
+    };
+    function quadro(agora) {
+      const dt = Math.min(.05, (agora - antes) / 1000); antes = agora;
+      vel += ((preso ? 1 : 0) - vel) * Math.min(1, dt * (preso ? 1.2 : 8));
+      p = Math.min(1, p + vel * dt * .3); fase += vel * dt * 50; desenhar();
+      if (p === 1) { etapa = 3; preso = rodando = false; vel = 0; ignorar = true; marcar(); pedal.classList.remove("preso"); bancada.classList.remove("correndo"); festejar(); return; }
+      if (preso || vel > .02) requestAnimationFrame(quadro); else { rodando = false; vel = 0; bancada.classList.remove("correndo"); }
+    }
+    const segurar = () => { if (etapa !== 2 || preso) return; preso = true; pedal.classList.add("preso"); bancada.classList.add("correndo"); if (!rodando) { rodando = true; antes = performance.now(); requestAnimationFrame(quadro); } };
+    const soltar = () => { preso = false; pedal.classList.remove("preso"); setTimeout(() => (ignorar = false), 50); };
+    const festejar = () => { const m = bancada.querySelector(".mascote"); m.classList.remove("festa"); void m.offsetWidth; m.classList.add("festa"); };
+    pedal.onpointerdown = (e) => { if (!e.button) segurar(); };
+    addEventListener("pointerup", soltar); addEventListener("pointercancel", soltar); pedal.onblur = soltar;
+    pedal.onkeydown = (e) => { if (e.key === " " || e.key === "Enter") segurar(); }; pedal.onkeyup = soltar;
+    pedal.oncontextmenu = (e) => e.preventDefault();
+    pedal.onclick = () => { if (ignorar) return; if (etapa < 2) etapa++; else if (etapa === 3) { etapa = 2; p = 0; } marcar(); desenhar(); };
+    marcar(); desenhar();
+  }
+
+  // Bonecos em 3D: motor de assets/vendor/mongarde (MIT). O Three.js só baixa perto da tela.
+  const turma = [
+    { id: "barra", nome: "Barra", texto: "Calça comprida: dobre, prenda e costure reto.", cor: "#3f83f0", forma: "torre", acessorio: "antena" },
+    { id: "rasgo", nome: "Rasgo", texto: "Lençol aberto: junte as bordas e passe duas vezes.", cor: "#e2455c", forma: "gota", rosto: "pisca" },
+    { id: "cintura", nome: "Cintura", texto: "Saia folgada: marque a sobra e feche na lateral.", cor: "#f09a3e", forma: "bola", acessorio: "bone" },
+    { id: "cortina", nome: "Cortina", texto: "Arrasta no chão: alfinete a altura antes de cortar.", cor: "#45b89a", forma: "torre", rosto: "feliz" },
+    { id: "fantasia", nome: "Fantasia", texto: "Festa da escola: feltro costura rápido e não desfia.", cor: "#a678f0", forma: "cubo", acessorio: "folha" },
+    { id: "almofada", nome: "Almofada", texto: "Capa nova com sobra de tecido: são três lados retos.", cor: "#f2a02c", forma: "bola", rosto: "feliz", acessorio: "fone" },
+  ];
+  Turma.iniciar({ itens: turma, chao: ["#122a24", "#3f7563"], vazio: { nome: "A turma do conserto", texto: "Arraste, toque ou use as setas." } });
+</script>
+</body>
+</html>

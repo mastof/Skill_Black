@@ -1,0 +1,9 @@
+Ofertas Agressivas
+
+1. Copie a pasta "ofertas-agressivas" para a pasta de skills do Claude Code:
+   Windows: %USERPROFILE%\.claude\skills
+   Mac e Linux: ~/.claude/skills
+2. Abra o Claude Code e escreva: /ofertas-agressivas e o que você vende.
+3. Para ver os modelos, abra assets/paginas/digital.html no navegador.
+
+Bonecos: estilo-mongarde, de Matheus Mongarde, licença MIT (assets/vendor/mongarde/LICENSE).

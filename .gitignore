@@ -1,0 +1,6 @@
+.claude/
+.env
+contatos.jsonl
+enviados/
+node_modules/
+produto/pagina/_*.html

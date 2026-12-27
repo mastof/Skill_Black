@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ofertas Agressivas: skill para vender conteúdo digital</title>
+<meta name="description" content="Skill para Claude Code que monta a oferta, a página e o prazo do seu curso, e-book ou mentoria.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='10' fill='%231a2204'/><path d='M9 23L23 9' stroke='%23c9ee55' stroke-width='4' stroke-linecap='round'/><circle cx='11' cy='11' r='3.5' fill='%23c9ee55'/><circle cx='21' cy='21' r='3.5' fill='%23c9ee55'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Passion+One:wght@700&display=swap">
+<link rel="stylesheet" href="../base.css">
+<style>
+  :root { --limao: #c9ee55; --tinta: #1a2204; --suave: #4b5532; --fundo: #0b0c08; --cor: #d8401f; --linha: #d9d6c8; --f1: #c5311a; --f2: #5a6b1a; --f3: #16170f; --destaque: #c9ee55; --etiqueta: #24271b; --foco: #1a2204; }
+  body { font-family: Geist, system-ui, sans-serif; color: var(--tinta); }
+  h1, h2, .titulo { font-family: "Passion One", Geist, sans-serif; font-weight: 700; letter-spacing: -.015em; line-height: .88; text-wrap: balance; }
+  h1 { font-size: 128px; } h2 { font-size: 96px; } h3 { font-size: 20px; line-height: 28px; }
+  .noite { color: #f4f3ea; --suave: #b9bca8; --foco: #c9ee55; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 24px; }
+  .marca { font-family: "Passion One", Geist, sans-serif; font-size: 30px; line-height: 32px; text-decoration: none; }
+  nav { display: flex; gap: 32px; font-size: 14px; line-height: 20px; font-weight: 600; } nav a { padding-block: 12px; text-decoration: none; } nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  .capa { background: var(--limao); min-height: 100svh; padding-bottom: 96px; }
+  .capa .grade { display: grid; grid-template-columns: 1.25fr 1fr; gap: 64px; align-items: center; padding-top: 96px; }
+  .capa .sub { margin-top: 24px; max-width: 460px; font-size: 20px; line-height: 28px; font-weight: 500; }
+  .capa .grade > div:first-child .botao { margin-top: 32px; min-height: 64px; padding-inline: 32px; font-size: 20px; background: var(--tinta); color: var(--limao); }
+
+  .demo { position: relative; padding: 24px; border-radius: 32px; background: #14160e; --foco: #c9ee55; }
+  .mascote { position: absolute; right: 24px; top: -134px; width: 160px; height: 160px; } .mascote.pula { animation: pula .35s var(--curva) 2 alternate; } @keyframes pula { to { transform: translateY(-24px) rotate(5deg); } }
+  .demo label { display: block; font-size: 14px; line-height: 20px; color: var(--suave); } .demo label + label { margin-top: 16px; } .demo label span { display: flex; justify-content: space-between; } .demo output { color: #f4f3ea; font-weight: 600; }
+  .demo input[type="text"] { width: 100%; min-height: 48px; margin-top: 8px; padding: 8px 16px; border: 0; border-radius: 16px; background: #24271b; color: #fff; font-size: 18px; } .demo input::placeholder { color: #a5a992; }
+  .demo input[type="range"] { width: 100%; height: 32px; margin-top: 4px; accent-color: #c9ee55; }
+  .tipos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 12px; padding: 4px; border-radius: 16px; background: #24271b; } .tipos button { min-height: 44px; padding: 4px; border: 0; border-radius: 12px; background: none; font-size: 14px; line-height: 20px; font-weight: 500; transition: background-color .3s, color .3s; } .tipos button:hover { background: #343827; } .tipos button[aria-pressed="true"] { background: #c9ee55; color: #1a2204; }
+  .pronta { margin-top: 16px; padding: 24px; min-height: 236px; border-radius: 20px; background: #fffdf4; color: var(--tinta); display: flex; flex-direction: column; } .pronta b { font-family: "Passion One", Geist, sans-serif; font-size: 36px; line-height: 1; overflow-wrap: anywhere; } .pronta p { margin-top: 12px; } .pronta small { margin-top: auto; padding-top: 16px; font-size: 14px; line-height: 20px; color: #4b5532; }
+
+  /* Borda de toldo entre as cores */
+  .toldo { position: relative; } .toldo::before { content: ""; position: absolute; inset: auto 0 calc(100% - 2px); height: 24px; background: inherit; -webkit-mask: radial-gradient(24px at 24px 100%, #000 97%, #0000) 0 0 / 48px 24px repeat-x; mask: radial-gradient(24px at 24px 100%, #000 97%, #0000) 0 0 / 48px 24px repeat-x; }
+
+  .desfile { background: #0b0c08; padding-block: 96px 112px; } .desfile .abre { display: flex; justify-content: space-between; align-items: end; gap: 32px; } .desfile .abre p { max-width: 320px; font-size: 18px; line-height: 28px; color: var(--suave); }
+
+  .dentro { background: #a9c6ff; --suave: #2c3b63; padding-block: 112px 128px; }
+  .telas { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; margin-top: 64px; }
+  .tela { display: block; overflow: hidden; border-radius: 24px; background: #0b1638; color: #fff; text-decoration: none; transition: transform .5s var(--curva); } .tela:hover { transform: translateY(-8px); } .tela:first-child { grid-row: span 2; display: flex; flex-direction: column; }
+  .tela span { display: block; overflow: hidden; aspect-ratio: 980 / 590; } .tela:first-child span { flex: 1; aspect-ratio: auto; min-height: 320px; } .tela img { display: block; width: 101.5%; height: 100%; object-fit: cover; object-position: left top; } .tela:first-child img { object-position: 78% 40%; } .tela p { padding: 16px 24px 20px; font-weight: 500; }
+  .pecas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 64px; } .pecas b { display: block; font-family: "Passion One", Geist, sans-serif; font-size: 96px; line-height: .9; } .pecas h3 { margin-top: 8px; } .pecas p { margin-top: 4px; color: var(--suave); }
+
+  .falado { background: #ffa3bd; padding-block: 128px 144px; } .falado .frase { font-family: "Passion One", Geist, sans-serif; font-size: 96px; line-height: .92; max-width: 1040px; letter-spacing: -.015em; font-weight: 700; }
+
+  .usar { background: #0b0c08; padding-block: 112px 128px; } .usar .grade { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: center; margin-top: 48px; }
+  .usar li { padding-block: 24px; border-bottom: 1px solid #34372a; } .usar li:last-child { border: 0; } .usar li p { color: var(--suave); margin-top: 4px; }
+  .chat { padding: 24px; border-radius: 32px; background: #1a1c13; } .chat p { padding: 16px 20px; border-radius: 20px; } .chat p + p { margin-top: 12px; } .chat .eu { margin-left: 40px; background: #c9ee55; color: #1a2204; border-bottom-right-radius: 4px; font-weight: 500; } .chat .ela { margin-right: 40px; background: #2a2d20; border-bottom-left-radius: 4px; }
+  .cabe { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 96px; } .cabe div { padding: 32px; border-radius: 24px; background: #1a1c13; } .cabe div + div { background: #2b1510; } .cabe li { padding-block: 8px; border: 0; }
+
+  .venda { background: #ff7a5c; padding-block: 112px 144px; --suave: #4d1a0c; } .venda .miolo { display: grid; grid-template-columns: 1fr 460px; gap: 80px; align-items: center; }
+  .venda h2 b { display: block; font-size: 128px; line-height: .8; } .venda .explica { margin-top: 24px; max-width: 440px; font-size: 18px; line-height: 28px; font-weight: 500; }
+  .etiqueta-preco { overflow: hidden; padding: 32px 32px 24px; border-radius: 32px; background: #fffdf4; text-align: center; --suave: #4b5532; } .etiqueta-preco .relampago { margin: -32px -32px 24px; } .etiqueta-preco .prazo { margin-top: 8px; color: var(--suave); } .etiqueta-preco ul { margin-block: 24px; }
+  .etiqueta-preco .botao { width: 100%; min-height: 64px; font-size: 20px; } .etiqueta-preco [data-cupom] { margin-bottom: 16px; } .grande { font-family: "Passion One", Geist, sans-serif; letter-spacing: -.02em; }
+
+  .perguntas { background: #f4f1e4; } .duvidas { display: grid; grid-template-columns: 1fr 1.5fr; gap: 64px; padding-block: 112px 144px; } .duvidas h2 { font-size: 72px; } .duvidas img { width: 240px; height: 240px; margin-top: 32px; } .faq summary { padding-block: 20px; font-size: 20px; } .faq summary::after { color: var(--cor); }
+  .fim { background: var(--limao); padding-block: 112px 0; text-align: center; overflow: hidden; } .fim h2 { font-size: 128px; } .fim .botao { margin-top: 40px; min-height: 64px; padding-inline: 32px; font-size: 20px; background: var(--tinta); color: var(--limao); } .trio { display: flex; justify-content: center; height: 300px; margin-top: 48px; } .trio img { width: 300px; height: 300px; margin-inline: -16px; }
+  footer { background: #0b0c08; color: #b9bca8; padding-block: 40px 64px; font-size: 14px; line-height: 20px; }
+
+  @media (max-width: 1200px) { h1, .fim h2 { font-size: 96px; } h2, .falado .frase { font-size: 72px; } .capa .grade { gap: 40px; } .venda .miolo { gap: 40px; grid-template-columns: 1fr 420px; } }
+  @media (max-width: 900px) {
+    .capa .grade, .usar .grade, .venda .miolo, .duvidas { grid-template-columns: 1fr; } .capa .grade { padding-top: 32px; gap: 144px; } .usar .grade { gap: 40px; } .pecas { grid-template-columns: 1fr 1fr; } .demo { width: 100%; max-width: 560px; }
+    .duvidas { gap: 24px; padding-block: 72px 96px; } .duvidas img { width: 160px; height: 160px; margin-top: 8px; }
+  }
+  @media (max-width: 760px) {
+    nav { display: none; } h1, .fim h2 { font-size: 72px; } h2, .falado .frase, .duvidas h2 { font-size: 48px; line-height: .92; } .capa .sub { font-size: 18px; } .mascote { width: 136px; height: 136px; top: -114px; } .demo { padding: 16px; border-radius: 28px; } .pronta b { font-size: 30px; }
+    .desfile, .dentro, .usar, .venda { padding-block: 72px 96px; } .falado { padding-block: 80px 104px; } .desfile .abre { display: block; } .desfile .abre p { margin-top: 12px; } .telas { grid-template-columns: 1fr; margin-top: 32px; } .tela:first-child { grid-row: auto; } .tela:first-child span { min-height: 260px; } .pecas { gap: 32px 16px; margin-top: 48px; } .pecas b { font-size: 72px; }
+    .cabe { grid-template-columns: 1fr; margin-top: 56px; } .chat { padding: 16px; } .chat .eu { margin-left: 16px; } .chat .ela { margin-right: 16px; } .venda h2 b { font-size: 96px; } .etiqueta-preco { padding: 32px 20px 16px; } .etiqueta-preco .relampago { margin-inline: -20px; } .fim { padding-top: 80px; } .trio { height: 180px; } .trio img { width: 160px; height: 160px; }
+  }
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<main id="conteudo">
+<section class="capa" id="topo"><div class="miolo">
+  <header><a class="marca" href="#topo">ofertas agressivas</a><nav aria-label="Principal"><a href="#dentro">O que vem</a><a href="#usar">Como usar</a><a href="#preco">Preço</a><a href="#duvidas">Dúvidas</a></nav></header>
+  <div class="grade">
+    <div>
+      <h1>Seu curso é bom. Falta a oferta.</h1>
+      <p class="sub">Uma skill para Claude Code que monta a oferta, a página e o prazo do seu conteúdo digital.</p>
+      <a class="botao" href="#preco">Quero a skill</a>
+    </div>
+    <div class="demo noite">
+      <img class="mascote" id="mascote" data-boneco="0" alt="" hidden>
+      <label>O que você vende?<input type="text" id="produto" maxlength="32" placeholder="Curso de violão" autocomplete="off"></label>
+      <label><span>Preço <output id="v-preco"></output></span><input type="range" id="valor" min="17" max="497" step="10" value="97"></label>
+      <div class="tipos" role="group" aria-label="Tipo de oferta"><button aria-pressed="true">Lançar</button><button aria-pressed="false">Turma</button><button aria-pressed="false">Garantia</button><button aria-pressed="false">Kit</button></div>
+      <div class="pronta" aria-live="polite"><b id="o-titulo"></b><p id="o-texto"></p><small id="o-regra"></small></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="desfile noite toldo">
+  <div class="miolo abre"><h2 data-surge>Escolha quem vai vender.</h2><p data-surge>Cada boneco é uma oferta do catálogo. Toque em um deles.</p></div>
+  <div class="palco3d" id="palco3d"><canvas aria-hidden="true"></canvas><div id="rotulos"></div></div>
+  <div class="guia">
+    <button data-anda="-1" aria-label="Oferta anterior"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div aria-live="polite"><b id="guia-nome"></b><span id="guia-texto"></span></div>
+    <button data-anda="1" aria-label="Próxima oferta"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</section>
+
+<section class="dentro toldo" id="dentro"><div class="miolo">
+  <h2 data-surge>Páginas prontas para trocar o texto.</h2>
+  <div class="telas">
+    <a class="tela" href="vitrine.html"><span><img src="img/vitrine.jpg" alt="Modelo com fachada de loja e mascote de sacola" loading="lazy"></span><p>Assinatura e serviço</p></a>
+    <a class="tela" href="jardim.html"><span><img src="img/jardim.jpg" alt="Modelo com máquina de costura em colinas de tecido" loading="lazy"></span><p>Produto com kits</p></a>
+    <a class="tela" href="mural.html"><span><img src="img/mural.jpg" alt="Modelo de evento com recortes de papel" loading="lazy"></span><p>Evento, turma e lote</p></a>
+  </div>
+  <div class="pecas">
+    <div><b>22</b><h3>ofertas no catálogo</h3><p>Com texto, conta e condição de uso.</p></div>
+    <div><b>4</b><h3>páginas de venda</h3><p>Esta aqui é uma delas.</p></div>
+    <div><b>4</b><h3>formas de dar cupom</h3><p>Roleta por valor ou por peso, cartão e email.</p></div>
+    <div data-bonus><b>1</b><h3>guia da lei</h3><p>O que o Código do Consumidor pede.</p></div>
+  </div>
+</div></section>
+
+<section class="falado toldo"><div class="miolo"><p class="frase" data-frase>O conteúdo já está gravado. Falta dizer por que comprar hoje.</p></div></section>
+
+<section class="usar noite toldo" id="usar"><div class="miolo">
+  <h2 data-surge>Você conversa. Ela monta.</h2>
+  <div class="grade">
+    <ol>
+      <li><h3>Copie a pasta</h3><p>A skill vai para a pasta de skills do Claude Code.</p></li>
+      <li><h3>Conte o que vende</h3><p>Produto, preço, prazo e a maior dúvida de quem compra.</p></li>
+      <li><h3>Confira e publique</h3><p>Você recebe a página e uma lista do que revisar antes de anunciar.</p></li>
+    </ol>
+    <div class="chat">
+      <p class="eu">/ofertas-agressivas curso de violão. Custa R$ 97 e quero abrir a turma de março.</p>
+      <p class="ela">Oferta principal: preço por turma, com 30 vagas a R$ 97. Reforço: garantia de 15 dias. Você consegue atender 30 alunos?</p>
+      <p class="eu">Consigo.</p>
+      <p class="ela">Página criada a partir do modelo de turma. Falta a data de encerramento e o link do pagamento.</p>
+    </div>
+  </div>
+  <div class="cabe">
+    <div><h3>Serve para você se</h3><ul><li>Vende curso, e-book, mentoria, modelo ou comunidade</li><li>Já usa o Claude Code ou quer começar</li><li>Consegue cumprir o prazo e o preço que anuncia</li></ul></div>
+    <div><h3>Não serve se</h3><ul><li>Ainda não tem o que entregar</li><li>Quer inventar vaga, depoimento ou comprador</li><li>Espera que a página traga tráfego sozinha</li></ul></div>
+  </div>
+</div></section>
+
+<section class="venda toldo" id="preco"><div class="miolo">
+  <div>
+    <h2>Leve a skill inteira.</h2>
+    <p class="explica">Catálogo, páginas e código prontos para editar. Você paga uma vez.</p>
+  </div>
+  <div class="etiqueta-preco">
+    <div class="relampago" data-relampago hidden></div>
+    <div data-preco></div>
+    <p data-perda hidden></p>
+    <p class="prazo">Pagamento único</p>
+    <ul data-itens></ul>
+    <div data-ativa><p data-cupom hidden></p></div>
+    <button class="botao" data-comprar="skill">Comprar a skill agora</button>
+  </div>
+</div></section>
+
+<section class="perguntas toldo"><div class="miolo duvidas" id="duvidas">
+  <div><h2 data-surge>Antes de comprar.</h2><img data-boneco="4" alt="" hidden></div>
+  <div class="faq">
+    <details open><summary>O que eu recebo?</summary><p>Um arquivo com a pasta da skill: instruções, catálogo, <span data-bonus>guia da lei, </span>código das ofertas e as quatro páginas.</p></details>
+    <details><summary>Preciso saber programar?</summary><p>Não para usar pela conversa. Para publicar, você precisa de uma hospedagem e do link de pagamento. O envio de cupom por email pede também um servidor com Node e uma conta na Resend.</p></details>
+    <details><summary>Preciso do Claude Code?</summary><p>Sim. A assinatura do Claude é separada e não está incluída.</p></details>
+    <details><summary>Quanto custa?</summary><p>R$ 57,90 até 03/01, em pagamento único. Depois, R$ 100.</p></details>
+    <details><summary>Ela garante vendas?</summary><p>Não. Ela organiza a oferta e a página. O resultado depende do produto, do público e do tráfego.</p></details>
+    <details><summary>Posso desistir?</summary><p>Sim. Você tem 7 dias após a compra para pedir o dinheiro de volta.</p></details>
+  </div>
+</div></section>
+
+<section class="fim toldo"><div class="miolo"><h2>Bota essa oferta na rua.</h2><a class="botao" href="#preco">Quero a skill</a>
+  <div class="trio"><img data-boneco="3" alt="" hidden><img data-boneco="0" alt="" hidden><img data-boneco="5" alt="" hidden></div></div></section>
+</main>
+<aside class="barra" data-barra=".capa, .venda, .fim" aria-label="Comprar" inert><p data-barra-preco></p><button class="botao" data-comprar="skill">Comprar agora</button></aside>
+<footer><div class="miolo">{{razao_social}} · CNPJ {{cnpj}} · {{endereco}} · {{contato}} · Privacidade: {{url}} · Termos: {{url}}<br>Bonecos: <a href="https://github.com/xCONEx/estilo-mongarde">estilo-mongarde</a>, licença MIT.</div></footer>
+
+<script src="../../scripts/oferta.js"></script>
+<script src="../oferta-ui.js"></script>
+<script src="../vendor/mongarde/desfile.js"></script>
+<script src="../turma.js"></script>
+<script>
+  // Pop-up quando o mouse sai da tela: "roleta", "cupom" ou "email".
+  const SAIDA = "roleta";
+  // Bônus: "junto" (sempre incluídos), "separado" (também à venda sozinhos)
+  // ou "prazo" (só para quem compra até "fim"; depois saem da página).
+  const BONUS = "junto";
+  // Preço 2 é o da página: o checkout cobra precoCheio de quem não tem cupom.
+  // Preço 3 é o do pop-up de saída: o cupom leva a precoVenda.
+  // margem: 2 faria o preço 3 variar em até R$ 2 para cima e para baixo.
+  const PRECO = { precoCheio: 57.90, precoVenda: 19.90, margem: 0 };
+  OfertaUI.iniciar({
+    demo: false,
+    fim: "2027-01-03T23:59:59-03:00",    // fim da oferta relâmpago e do cupom
+    checkoutUrl: "",                     // link do pagamento, com o preço 2
+    checkoutUrlCupom: "",                // opcional: venda com o brinde da saída, para quem resgata
+    checkoutUrlDepois: "",               // link do pagamento de R$ 100, usado depois do prazo. No modo "prazo", entregue sem os bônus
+    parametroCupom: "",                  // parâmetro de cupom no link do seu checkout, se houver
+    pedidosUrl: "",                      // endpoint com os pedidos pagos. Vazio: nenhum aviso aparece
+    saida: { mecanica: SAIDA, ...PRECO, codigos: { 38: "LANCAMENTO" }, brinde: "20 textos de oferta prontos para copiar" },
+    // Ganchos: cupom que espera até o fim, lembrete no canto e título da aba.
+    // missoes: passos que liberam a oferta especial. Veja references/ganchos.md
+    ganchos: { missoes: [] },
+    // url: endereço de servidor/cupom-email.js, terminado em /cupom
+    captacao: { url: "", ...PRECO, cupomAte: "2027-01-03T23:59:59-03:00", privacidadeUrl: "" },
+    // relampago: no fim do prazo, a página passa a cobrar precoDepois. null tira a faixa.
+    //   Com o número real de vendas, some a barra: { precoDepois: 100, vendidos: 12, total: 50 }
+    // Preço 1 é o riscado. Ele aparece em um destes casos:
+    //   a) BONUS = "separado", com os três avulsoUrl preenchidos: a soma dá R$ 100
+    //   b) historico com o que você já cobrou: [{ desde: "2026-11-01T00:00:00-03:00", preco: 100 }]
+    oferta: { precoPagina: PRECO.precoCheio, precoOriginal: 100, inicio: "2026-12-27T00:00:00-03:00", historico: [],
+      relampago: { precoDepois: 100 },
+      modoBonus: BONUS, principal: { precoAvulso: 57.90, avulsoUrl: "" }, itens: [
+      { nome: "Skill com catálogo de 22 ofertas" },
+      { nome: "4 páginas de venda editáveis" },
+      { nome: "Roleta, contador e cupom por email" },
+      { nome: "Painel da oferta", detalhe: "calcula desconto e margem", bonus: true, precoAvulso: 23.10, avulsoUrl: "" },
+      { nome: "Guia da lei", detalhe: "com lista de revisão", bonus: true, precoAvulso: 19, avulsoUrl: "" },
+    ] },
+  });
+
+  Turma.iniciar({
+    chao: ["#12140c", "#3a4122"],
+    vazio: { nome: "A turma das ofertas", texto: "Arraste, toque ou use as setas." },
+    itens: [
+      { id: "lancamento", nome: "Lançamento", texto: "Preço baixo até uma data. Depois sobe de verdade.", cor: "#ff6a3d", forma: "bola", acessorio: "antena" },
+      { id: "turma", nome: "Turma", texto: "Vagas contadas. Fecha quando a última for vendida.", cor: "#3f83f0", forma: "cubo", rosto: "tela", acessorio: "fone" },
+      { id: "kit", nome: "Kit", texto: "Curso, material e aula ao vivo em três níveis.", cor: "#a678f0", forma: "torre", rosto: "pisca" },
+      { id: "garantia", nome: "Garantia", texto: "Prazo para testar maior que os 7 dias da lei.", cor: "#45b89a", forma: "gota", acessorio: "folha" },
+      { id: "extra", nome: "Extra", texto: "Um complemento barato no pagamento, sem vir marcado.", cor: "#f09a3e", forma: "torre", rosto: "feliz", acessorio: "bone" },
+      { id: "cupom", nome: "Cupom", texto: "O mesmo desconto para todos, revelado na saída.", cor: "#f0679a", forma: "bola", rosto: "feliz" },
+      { id: "carrinho", nome: "Carrinho", texto: "Lembrete em 1 hora, resposta em 24, cupom em 48.", cor: "#e2c02c", forma: "cubo" },
+    ],
+  });
+
+  // Demo: monta uma oferta com o que a pessoa digita.
+  {
+    const $ = (id) => document.getElementById(id), tipos = [...document.querySelectorAll(".tipos button")];
+    const data = new Date(Date.now() + 7 * 864e5).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+    const modelos = [
+      (p, v, r) => [`${p} por ${r(v)} até ${data}.`, `Depois dessa data, o preço passa para ${r(v * 1.5)}.`, "Condição: o preço precisa subir no dia marcado."],
+      (p, v, r) => [`Turma de 30 vagas por ${r(v)}.`, `${p}, com correção individual. A venda fecha na vaga 30.`, "Condição: a turma tem mesmo 30 vagas."],
+      (p, v, r) => [`Teste por 15 dias. Não gostou, devolvemos ${r(v)}.`, `Entre no ${p.toLowerCase()} e assista às primeiras aulas antes de decidir.`, "Condição: devolver sem pedir justificativa."],
+      (p, v, r) => [`${p} e material de apoio por ${r(v * 1.4)}.`, `Quem quer só as aulas paga ${r(v)}.`, "Condição: vender também a versão simples."],
+    ];
+    let tipo = 0;
+    function montar() {
+      const v = +$("valor").value, p = $("produto").value.trim() || "Curso de violão";
+      $("v-preco").textContent = OfertaUI.curto(v);
+      [$("o-titulo").textContent, $("o-texto").textContent, $("o-regra").textContent] = modelos[tipo](p, v, OfertaUI.curto);
+      tipos.forEach((b, i) => b.setAttribute("aria-pressed", i === tipo));
+    }
+    tipos.forEach((b, i) => (b.onclick = () => { tipo = i; montar(); const m = $("mascote"); m.classList.remove("pula"); void m.offsetWidth; m.classList.add("pula"); }));
+    $("valor").oninput = $("produto").oninput = montar;
+    montar();
+  }
+</script>
+</body>
+</html>

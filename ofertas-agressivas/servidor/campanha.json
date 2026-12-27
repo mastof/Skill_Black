@@ -1,0 +1,17 @@
+{
+  "loja": "Ofertas Agressivas",
+  "produto": "a skill Ofertas Agressivas",
+  "compraUrl": "https://exemplo.com.br/#preco",
+  "privacidadeUrl": "https://exemplo.com.br/privacidade",
+  "captacaoAte": "2027-01-03T23:59:59-03:00",
+  "cupomAte": "2027-01-03T23:59:59-03:00",
+  "brinde": "20 textos de oferta prontos para copiar",
+  "cupons": [
+    {
+      "codigo": "LANCAMENTO",
+      "desconto": 38,
+      "precoFinal": 19.9,
+      "peso": 1
+    }
+  ]
+}

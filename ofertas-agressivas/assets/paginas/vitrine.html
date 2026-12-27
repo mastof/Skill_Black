@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sacola: catálogo com pedido direto para lojas de bairro</title>
+<meta name="description" content="Monte seu catálogo, receba o pedido direto do cliente e pague um valor fixo por mês.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M11 11V8a5 5 0 0 1 10 0v3' fill='none' stroke='%232a1638' stroke-width='3'/><rect x='4' y='10' width='24' height='19' rx='6' fill='%23ffc53d'/><circle cx='12' cy='19' r='2'/><circle cx='20' cy='19' r='2'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../base.css">
+<style>
+  :root {
+    --noite: #2a1638; --fundo: #fff3dc; --cor: #0f6f62; --linha: #ead6b0; --tinta: #2a1638; --suave: #65546f;
+    --sol: #ffc53d; --f0: #ffc53d; --f1: #0f6f62; --f2: #d9466a; --f3: #2a1638; --tema: #d9466a;
+  }
+  body { font-family: Poppins, system-ui, sans-serif; }
+  h1 { font-size: 72px; line-height: .98; font-weight: 700; letter-spacing: -.045em; }
+  h2 { font-size: 60px; line-height: 1; font-weight: 700; letter-spacing: -.045em; }
+  .tema, .toldo-cor { transition: fill .5s var(--curva), background-color .5s var(--curva); } .toldo-cor { fill: var(--tema); }
+  .escuro { --foco: #ffc53d; color: #fff; }
+
+  header { position: absolute; inset: 0 0 auto; z-index: 5; color: #fff; }
+  header .miolo { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 16px; }
+  .marca { display: flex; align-items: center; gap: 8px; font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -.04em; text-decoration: none; }
+  nav { display: flex; gap: 32px; font-size: 14px; line-height: 20px; font-weight: 500; }
+  nav a { text-decoration: none; padding-block: 12px; } nav a:hover { color: var(--sol); }
+
+  /* Rua */
+  .palco { position: relative; min-height: max(760px, 100svh); background: linear-gradient(#1d0d2b, #45245a 78%); overflow: hidden; }
+  .ceu, .cidade { position: absolute; left: 0; width: 100%; }
+  .ceu { top: 0; height: 460px; } .cidade { bottom: 64px; height: 420px; }
+  .estrela { animation: brilho 4s ease-in-out infinite alternate; } .estrela:nth-child(2n) { animation-delay: -2s; } .estrela:nth-child(3n) { animation-delay: -3s; }
+  .cordao circle { animation: brilho 2.6s ease-in-out infinite alternate; } .cordao circle:nth-child(even) { animation-delay: -1.3s; }
+  @keyframes brilho { from { opacity: .45; } }
+  .calcada { position: absolute; inset: auto 0 0; height: 108px; background: radial-gradient(560px 90px at calc(50% + 280px) 0, #f3a85599, transparent), linear-gradient(#6b4376, #3b2049); }
+  .calcada::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(100deg, transparent 0 118px, #2a163855 118px 121px); }
+  .loja { position: absolute; bottom: 72px; right: max(-24px, calc(50vw - 660px)); height: min(860px, calc(100% - 120px)); aspect-ratio: 800 / 860; }
+  .loja svg, .noite svg { width: 100%; height: 100%; overflow: visible; }
+  .fala { position: relative; z-index: 2; padding-top: clamp(136px, 21vh, 220px); }
+  .fala > div { max-width: 520px; }
+  .fala h1 span { display: block; color: var(--sol); }
+  .fala p { margin-top: 24px; font-size: 20px; line-height: 28px; max-width: 420px; }
+  .campo { display: flex; margin-top: 32px; padding: 8px; background: #fff; border-radius: 999px; max-width: 440px; box-shadow: 0 16px 48px #12051e80; }
+  .campo input { flex: 1; min-width: 0; border: 0; background: none; padding: 0 16px; color: #2a1638; outline: 0; }
+  .campo:focus-within { outline: 3px solid var(--sol); outline-offset: 3px; }
+  .campo input::placeholder { color: #76677f; }
+  .fala .nota { margin-top: 12px; font-size: 14px; line-height: 20px; color: #e5d9ec; }
+  .ramos { position: absolute; z-index: 3; inset: auto 0 16px; }
+  .ramos .miolo { display: flex; gap: 8px; }
+  .ramos button { flex: 1; max-width: 160px; padding: 12px 0; border: 0; background: none; color: #e5d9ec; text-align: left; font-size: 14px; line-height: 20px; font-weight: 500; position: relative; }
+  .ramos button::after { content: ""; position: absolute; inset: auto 0 0; height: 4px; border-radius: 2px; background: rgb(255 255 255 / .25); }
+  .ramos button[aria-pressed="true"] { color: #fff; } .ramos button[aria-pressed="true"]::after { background: var(--sol); }
+  .ramos button:hover { color: #fff; }
+  .palco .pedido, .pedido { bottom: 96px; }
+
+  /* Personagem */
+  .item { opacity: 0; transform: translateY(24px) scale(.8); transform-box: fill-box; transform-origin: center; transition: opacity .4s var(--curva), transform .5s var(--curva); }
+  .item.ativo { opacity: 1; transform: none; }
+  .bicho { animation: respirar 4s var(--curva) infinite alternate; }
+  .olhar { transform: translate(var(--ox, 0), var(--oy, 0)); transition: transform .2s var(--curva); }
+  .olhos { transform-box: fill-box; transform-origin: center; animation: piscar 5s infinite; }
+  .braco { transform-origin: 566px 400px; animation: acenar 3s var(--curva) infinite alternate; }
+  .luzes circle:nth-child(odd) { animation: luz 1.2s steps(1) infinite; } .luzes circle:nth-child(even) { animation: luz 1.2s steps(1) -.6s infinite; }
+  .sono { display: none; } .dormindo .sono { display: inline; } .dormindo .olhar, .dormindo .braco { display: none; }
+  .dormindo .vidro { fill: #4d2f61; } .dormindo .bicho { animation-duration: 6s; }
+  @keyframes respirar { to { transform: translateY(-8px); } }
+  @keyframes piscar { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
+  @keyframes acenar { from { transform: rotate(-3deg); } to { transform: rotate(5deg); } }
+  @keyframes luz { 50% { fill: #ffe9ac; } }
+
+  /* Toldo que separa as seções */
+  .toldo { height: 72px; background: repeating-linear-gradient(90deg, var(--tema) 0 48px, #fff8ec 48px 96px); transition: background-color .5s; -webkit-mask: linear-gradient(#000 0 0) 0 0 / 100% 49px no-repeat, radial-gradient(24px at 24px 0, #000 97%, #0000) 0 48px / 48px 24px repeat-x; mask: linear-gradient(#000 0 0) 0 0 / 100% 49px no-repeat, radial-gradient(24px at 24px 0, #000 97%, #0000) 0 48px / 48px 24px repeat-x; }
+
+  /* Experimente */
+  .prova { padding-block: 64px 128px; }
+  .prova .abre { display: flex; justify-content: space-between; align-items: end; gap: 32px; }
+  .prova h2 { max-width: 640px; } .prova .abre p { max-width: 320px; font-size: 18px; line-height: 28px; color: var(--suave); }
+  .bancada { display: grid; grid-template-columns: 1fr 340px 1fr; gap: 48px; align-items: center; margin-top: 64px; }
+  .etapas li { padding: 24px 0 24px 72px; position: relative; opacity: .72; transition: opacity .4s var(--curva); }
+  .etapas li::before { content: attr(data-n); position: absolute; left: 0; top: 20px; width: 48px; height: 48px; border-radius: 50%; display: grid; place-content: center; background: #ead6b0; font-size: 20px; font-weight: 700; transition: background-color .4s, color .4s; }
+  .etapas li.feita { opacity: 1; } .etapas li.feita::before { background: var(--tema); color: #fff; }
+  .etapas p { color: var(--suave); }
+  .celular { border-radius: 48px; padding: 12px; background: #1b0c27; box-shadow: 0 40px 80px -24px #2a163880, inset 0 0 0 2px #5b3f6d; }
+  .tela { border-radius: 36px; overflow: hidden; background: #fffaf0; }
+  .tela .topo { padding: 40px 20px 20px; background: var(--tema); color: #fff; transition: background-color .5s var(--curva); }
+  .tela .topo b { display: block; font-size: 24px; line-height: 28px; font-weight: 700; letter-spacing: -.03em; overflow-wrap: anywhere; } .tela .topo small { font-size: 14px; line-height: 20px; }
+  .produtos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; }
+  .produtos button { position: relative; padding: 8px 8px 12px; text-align: left; border: 0; border-radius: 16px; background: #fff; box-shadow: 0 1px 0 #ead6b0, 0 0 0 1px #f3e4c5; font-size: 12px; line-height: 16px; font-weight: 500; transition: transform .3s var(--curva); }
+  .produtos button:hover { transform: translateY(-3px); } .produtos button:active { transform: scale(.97); }
+  .produtos svg { width: 100%; height: 84px; margin-bottom: 8px; border-radius: 12px; background: #fff0d0; }
+  .produtos span { display: block; min-height: 32px; } .produtos b { font-size: 14px; line-height: 20px; }
+  .produtos i { position: absolute; right: 8px; bottom: 8px; min-width: 28px; height: 28px; padding: 0 8px; border-radius: 14px; background: var(--tinta); color: #fff; font-style: normal; font-size: 14px; line-height: 28px; text-align: center; }
+  .produtos button.tem i { background: var(--tema); }
+  .enviar { margin: 4px 12px 16px; width: calc(100% - 24px); }
+  .conversa { align-self: center; }
+  .balao { position: relative; padding: 24px; border-radius: 24px 24px 24px 4px; background: #d5f3dc; box-shadow: 0 16px 40px -16px #2a163855; }
+  .balao h3 { margin-bottom: 8px; } .balao li { display: flex; justify-content: space-between; gap: 16px; padding-block: 4px; font-size: 14px; line-height: 20px; }
+  .balao .soma { margin-top: 8px; padding-top: 12px; border-top: 1px solid #9ccba7; font-weight: 600; font-size: 16px; }
+  .balao .vazio { color: #3d5f46; }
+  .resposta { margin-top: 12px; margin-left: auto; width: fit-content; padding: 12px 20px; border-radius: 24px 24px 4px 24px; background: #fff; font-weight: 500; animation: subir .5s var(--curva); }
+
+  /* Porta de aço */
+  .porta { position: relative; padding-block: 128px 152px; background: linear-gradient(#140720aa, transparent 30%), repeating-linear-gradient(#5c4470 0 3px, #483359 3px 22px, #37254a 22px 28px); }
+  .porta::after { content: ""; position: absolute; inset: auto 0 0; height: 24px; background: #1b0c27; border-top: 6px solid #7a6189; }
+  .porta .miolo { display: grid; grid-template-columns: 1.5fr 1fr; gap: 64px; align-items: center; }
+  .porta .frase { font-size: 72px; line-height: 1; font-weight: 700; letter-spacing: -.045em; }
+  .madrugada { display: grid; gap: 12px; } .madrugada li { display: flex; justify-content: space-between; gap: 16px; padding: 16px 20px; border-radius: 20px; background: #fffaf0; color: var(--tinta); font-weight: 500; box-shadow: 0 0 56px #ffc53d59; }
+  .madrugada li:nth-child(2) { margin-left: 32px; transition-delay: .12s; } .madrugada li:nth-child(3) { margin-left: 64px; transition-delay: .24s; } .madrugada time { color: var(--suave); }
+  .madrugada + p, .porta small { font-size: 14px; line-height: 20px; color: #e5d9ec; }
+
+  /* Conta */
+  .conta { background: var(--cor); padding-block: 96px 128px; position: relative; }
+  .conta .miolo { display: grid; grid-template-columns: 1fr 420px; gap: 96px; align-items: start; }
+  .conta h2 b { display: block; color: var(--sol); font-size: 96px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .controle { display: block; margin-top: 32px; font-size: 18px; line-height: 28px; font-weight: 500; } .controle span { display: flex; justify-content: space-between; } .controle output { font-weight: 700; }
+  .controle input { -webkit-appearance: none; appearance: none; width: 100%; height: 40px; margin: 0; background: none; cursor: grab; }
+  .controle input::-webkit-slider-runnable-track { height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--sol) var(--p, 50%), #0a5247 var(--p, 50%)); }
+  .controle input::-webkit-slider-thumb { -webkit-appearance: none; width: 36px; height: 36px; margin-top: -12px; border-radius: 50%; background: #fff; border: 8px solid var(--sol); box-shadow: 0 4px 12px #0006; }
+  .controle input::-moz-range-track { height: 12px; border-radius: 6px; background: #0a5247; } .controle input::-moz-range-progress { height: 12px; border-radius: 6px; background: var(--sol); }
+  .controle input::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 8px solid var(--sol); }
+  .conta .nota { margin-top: 24px; font-size: 14px; line-height: 20px; color: #d8efea; }
+  .impressora { position: relative; padding-top: 28px; }
+  .impressora::before { content: ""; position: absolute; z-index: 2; inset: 0 -24px auto; height: 56px; border-radius: 16px; background: linear-gradient(#4a3158, #23102f); box-shadow: 0 12px 24px #0005; }
+  .impressora::after { content: ""; position: absolute; z-index: 2; inset: 32px 0 auto; height: 8px; border-radius: 4px; background: #0d0415; }
+  .recibo { position: relative; z-index: 3; background: linear-gradient(#cfc3aa, #fffdf7 32px); margin-top: 8px; color: var(--tinta); padding: 48px 32px 56px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), 95% 100%, 90% calc(100% - 12px), 85% 100%, 80% calc(100% - 12px), 75% 100%, 70% calc(100% - 12px), 65% 100%, 60% calc(100% - 12px), 55% 100%, 50% calc(100% - 12px), 45% 100%, 40% calc(100% - 12px), 35% 100%, 30% calc(100% - 12px), 25% 100%, 20% calc(100% - 12px), 15% 100%, 10% calc(100% - 12px), 5% 100%, 0 calc(100% - 12px)); }
+  .recibo h3 { text-align: center; font-size: 24px; line-height: 32px; font-weight: 700; overflow-wrap: anywhere; } .recibo > small { display: block; text-align: center; color: var(--suave); padding-bottom: 16px; margin-bottom: 16px; border-bottom: 2px dashed #cdbfa5; }
+  .recibo dl > div { display: flex; justify-content: space-between; gap: 16px; padding-block: 8px; } .recibo dd { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 500; }
+  .recibo .total { display: block; border-top: 2px dashed #cdbfa5; margin-top: 16px; padding-top: 20px; font-weight: 600; } .recibo .total dd { font-size: 48px; line-height: 1.1; letter-spacing: -.05em; font-weight: 700; }
+  .recibo .botao { width: 100%; min-height: 56px; margin-top: 16px; font-size: 18px; } .recibo .prazo { margin-top: 16px; text-align: center; font-size: 14px; line-height: 20px; color: var(--suave); }
+  .recibo [data-cupom] { margin-top: 16px; }
+
+  .duvidas { display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; padding-bottom: 0; position: relative; }
+  .duvidas .faq { padding-bottom: 96px; } .duvidas .lado { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; }
+  .espia { --alca: #2a1638; width: 340px; margin-left: 16px; } .faq summary { padding-block: 24px; font-size: 20px; }
+  .faq summary::after { content: "+"; display: grid; place-content: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--sol); color: var(--tinta); font-size: 20px; line-height: 1; }
+
+  .fim { position: relative; overflow: hidden; background: linear-gradient(#1d0d2b, #45245a); min-height: 760px; }
+  .fim .miolo { position: relative; z-index: 2; padding-top: 160px; } .fim h2 { font-size: 72px; line-height: 1; } .fim h2 span { color: var(--sol); }
+  .fim .botao, .palco .botao { background: var(--sol); color: #2a1638; } .fim .botao { margin-top: 40px; min-height: 64px; padding-inline: 32px; font-size: 20px; }
+  .noite { position: absolute; right: max(-60px, calc(50vw - 640px)); bottom: -110px; height: 740px; aspect-ratio: 800 / 860; }
+  .chega { position: absolute; z-index: 3; right: max(24px, calc(50vw - 610px)); top: 96px; padding: 16px 24px; border-radius: 24px 24px 24px 4px; background: #fffaf0; color: var(--tinta); font-weight: 600; box-shadow: 0 0 80px #ffc53d73; } .chega small { display: block; font-weight: 400; color: var(--suave); }
+  footer { background: #1b0c27; color: #cbbbd5; font-size: 14px; line-height: 20px; padding-block: 32px 64px; }
+
+  @media (max-width: 1200px) { .loja { height: min(640px, calc(100% - 128px)); } h1 { font-size: 60px; } .bancada { grid-template-columns: 1fr 340px; } .conversa { grid-column: 1 / -1; width: min(420px, 100%); margin: 0 auto; } .conta .miolo { gap: 56px; grid-template-columns: 1fr 360px; } .conta h2 b { font-size: 72px; } .porta .frase { font-size: 48px; } }
+  @media (max-width: 860px) {
+    h1 { font-size: 48px; } h2 { font-size: 36px; line-height: 40px; } nav { display: none; }
+    .palco { min-height: 900px; } .fala { padding-top: 96px; } .fala p { margin-top: 16px; font-size: 16px; line-height: 24px; } .campo { margin-top: 24px; }
+    .loja { height: 410px; right: 50%; transform: translateX(50%); bottom: 80px; }
+    .ramos .miolo { overflow-x: auto; } .ramos button { flex: 1 0 84px; }
+    .prova { padding-block: 48px 64px; } .prova .abre { display: block; } .prova .abre p { margin-top: 16px; } .bancada { grid-template-columns: 1fr; margin-top: 32px; gap: 32px; } .celular { width: min(340px, 100%); margin: 0 auto; } .bancada > .etapas { order: 3; } .conversa { order: 2; }
+    .porta { padding-block: 72px 96px; } .porta .miolo { grid-template-columns: 1fr; gap: 40px; } .porta .frase { font-size: 36px; line-height: 40px; } .madrugada li:nth-child(n) { margin-left: 0; }
+    .conta { padding-block: 64px 80px; } .conta .miolo { grid-template-columns: 1fr; gap: 56px; } .conta h2 b { font-size: 60px; } .impressora { margin-inline: 16px; } .impressora::before { inset-inline: -16px; } .recibo { padding-inline: 20px; }
+    .duvidas { grid-template-columns: 1fr; gap: 24px; } .duvidas .faq { padding-bottom: 0; } .duvidas .lado { display: contents; } .espia { order: 3; width: 240px; margin: 0 auto; }
+    .fim { min-height: 800px; } .fim .miolo { padding-top: 72px; } .fim h2 { font-size: 60px; } .noite { height: 440px; right: 50%; transform: translateX(50%); bottom: -64px; } .chega { top: auto; bottom: 372px; right: 16px; }
+  }
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="escuro">
+  <div class="miolo">
+    <a class="marca" href="#topo"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#fff" stroke-width="3"/><rect x="4" y="10" width="24" height="19" rx="6" fill="#ffc53d"/><circle cx="12" cy="19" r="2" fill="#2a1638"/><circle cx="20" cy="19" r="2" fill="#2a1638"/></svg>sacola</a>
+    <nav aria-label="Principal"><a href="#experimente">Experimente</a><a href="#preco">Preço</a><a href="#duvidas">Dúvidas</a></nav>
+  </div>
+</header>
+
+<main id="conteudo">
+<section class="palco escuro" id="topo">
+  <svg class="ceu" viewBox="0 0 1440 460" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <defs><radialGradient id="halo"><stop offset="0" stop-color="#ffdf8f" stop-opacity=".7"/><stop offset="1" stop-color="#ffdf8f" stop-opacity="0"/></radialGradient></defs>
+    <g id="estrelas" fill="#ffeec6"></g>
+    <path d="M-20 60Q220 190 480 92T960 84T1460 40" fill="none" stroke="#150720" stroke-width="4"/>
+    <g class="cordao" id="cordao"></g>
+  </svg>
+  <svg class="cidade" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path fill="#4a2a60" d="M0 420V170h70v-60h90v90h110V60h130v110h110V90h150v120h90V70h120v100h110V110h130v90h90V50h120v110h120v260z"/>
+    <path fill="#371d4a" d="M0 420V240h130v-46h120v66h90v-90h150v110h110v-60h120v80h140V190h120v90h110v-70h130v60h110v-90h110v240z"/>
+    <g fill="#e3a14f"><path opacity=".9" d="M40 262h16v22H40zM74 262h16v22H74zM170 220h16v22h-16zM204 264h16v22h-16zM374 196h16v22h-16zM420 196h16v22h-16zM420 240h16v22h-16zM1010 214h16v22h-16zM1190 236h16v22h-16zM1360 206h16v22h-16zM1396 250h16v22h-16z"/><path opacity=".35" d="M190 140h12v16h-12zM300 90h12v16h-12zM340 120h12v16h-12zM560 120h12v16h-12zM780 100h12v16h-12zM1200 80h12v16h-12zM1250 120h12v16h-12z"/></g>
+  </svg>
+  <div class="calcada"></div>
+  <div class="loja" aria-hidden="true"><svg viewBox="0 0 800 860">
+      <defs>
+        <linearGradient id="saco" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffdc7a"/><stop offset=".55" stop-color="#ffc53d"/><stop offset="1" stop-color="#e79a1c"/></linearGradient>
+        <linearGradient id="parede" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe3c0"/><stop offset="1" stop-color="#e9b98a"/></linearGradient>
+        <radialGradient id="vidro" cx=".5" cy=".2" r="1"><stop offset="0" stop-color="#ffeeb8"/><stop offset="1" stop-color="#f0a94e"/></radialGradient>
+      </defs>
+      <g class="bicho">
+        <g id="corpo">
+        <path d="M320 170V120a80 80 0 0 1 160 0v50" fill="none" style="stroke:var(--alca,#fff2cf)" stroke-width="20" stroke-linecap="round"/>
+        <path d="M250 150h300q34 0 37 34l26 330H187l26-330q3-34 37-34z" fill="url(#saco)"/>
+        <path d="M250 150h300q34 0 37 34l2 22H211l2-22q3-34 37-34z" fill="#fff" opacity=".28"/>
+        <path d="M534 150h16q34 0 37 34l26 330h-74q30-190-5-364z" fill="#b8660a" opacity=".2"/><path d="M262 206l-20 300" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".3"/>
+        <g class="olhar"><g class="olhos" fill="#2a1638"><ellipse cx="335" cy="300" rx="22" ry="30"/><ellipse cx="465" cy="300" rx="22" ry="30"/><circle cx="343" cy="288" r="8" fill="#fff"/><circle cx="473" cy="288" r="8" fill="#fff"/></g></g><path class="sono" d="M312 304q23 20 46 0M442 304q23 20 46 0" fill="none" stroke="#2a1638" stroke-width="9" stroke-linecap="round"/>
+        <path d="M352 352q48 56 96 0z" fill="#2a1638" stroke="#2a1638" stroke-width="8" stroke-linejoin="round"/><path d="M376 374q24 16 48 0-24-16-48 0z" fill="#f0627f"/>
+        <ellipse cx="284" cy="350" rx="26" ry="15" fill="#f0834a" opacity=".55"/><ellipse cx="516" cy="350" rx="26" ry="15" fill="#f0834a" opacity=".55"/>
+        </g>
+        <g class="braco">
+          <path d="M572 400q70-10 84-120" fill="none" stroke="#f2b02c" stroke-width="44" stroke-linecap="round"/>
+          <circle cx="658" cy="262" r="38" fill="url(#saco)"/>
+          <g class="item" data-item="0"><path d="M592 176h132l-14 62H606z" fill="#d9466a"/><path d="M584 178q0-42 34-44 8-34 42-30 34-6 42 28 34 2 32 46z" fill="#fff4ea"/><circle cx="658" cy="96" r="14" fill="#d9466a"/><path d="M628 178l5 60M658 178v60M688 178l-5 60" stroke="#a92c4d" stroke-width="5"/></g>
+          <g class="item" data-item="1"><path d="M658 236V150" stroke="#2e8b57" stroke-width="12"/><path d="M658 210q-46 4-52-34 44 0 52 34z" fill="#2e8b57"/><g fill="#f07ba0"><circle cx="658" cy="72" r="26"/><circle cx="694" cy="98" r="26"/><circle cx="680" cy="140" r="26"/><circle cx="636" cy="140" r="26"/><circle cx="622" cy="98" r="26"/></g><circle cx="658" cy="112" r="22" fill="#ffc53d"/></g>
+          <g class="item" data-item="2" fill="#fff4ea"><rect x="606" y="150" width="104" height="40"/><circle cx="602" cy="148" r="26"/><circle cx="602" cy="192" r="26"/><circle cx="714" cy="148" r="26"/><circle cx="714" cy="192" r="26"/></g>
+          <g class="item" data-item="3"><path d="M636 80h44v124l-22 38-22-38z" fill="#2f7fd6"/><path d="M636 204h44l-22 38z" fill="#fbe3c0"/><path d="M651 230h14l-7 12z" fill="#2a1638"/><path d="M636 62h44v26h-44z" fill="#f0627f"/></g>
+        </g>
+      </g>
+      <rect x="96" y="478" width="608" height="330" fill="url(#parede)"/>
+      <rect x="76" y="462" width="648" height="28" rx="6" fill="#fff0d6"/>
+      <ellipse cx="226" cy="466" rx="46" ry="30" fill="url(#saco)"/><path d="M206 462v18M226 460v22M246 462v18" stroke="#d98f17" stroke-width="5" stroke-linecap="round"/>
+      <rect x="150" y="500" width="500" height="104" rx="14" fill="var(--tema)" class="toldo-cor"/><rect x="166" y="516" width="468" height="72" rx="6" fill="#241130"/>
+      <g class="luzes" id="luzes" fill="#f0a733"></g>
+      <text id="placa" x="400" y="567" text-anchor="middle" fill="#fff3cf" font-weight="700" font-size="42" style="filter: drop-shadow(0 0 8px #ffb84d)">Sua confeitaria</text>
+      <g fill="#7a4a35"><rect x="126" y="690" width="178" height="118" rx="4"/><rect x="496" y="690" width="178" height="118" rx="4"/><rect x="332" y="676" width="136" height="132" rx="4"/></g>
+      <g class="vidro" fill="url(#vidro)"><rect x="136" y="664" width="158" height="112"/><rect x="506" y="664" width="158" height="112"/><rect x="344" y="668" width="52" height="128"/><rect x="404" y="668" width="52" height="128"/></g>
+      <g fill="#7a4a35"><path d="M136 730h158v6H136zM506 730h158v6H506z"/></g>
+      <g class="toldo-cor"><rect x="156" y="706" width="26" height="24" rx="4"/><circle cx="216" cy="718" r="12"/><rect x="246" y="700" width="20" height="30" rx="6"/><circle cx="532" cy="718" r="12"/><rect x="566" y="702" width="28" height="28" rx="4"/><circle cx="626" cy="716" r="14"/></g>
+      <g fill="#0f6f62"><circle cx="166" cy="764" r="11"/><rect x="196" y="750" width="28" height="26" rx="4"/><circle cx="256" cy="762" r="13"/><rect x="524" y="748" width="22" height="28" rx="5"/><circle cx="586" cy="763" r="13"/><rect x="616" y="752" width="28" height="24" rx="4"/></g>
+      <path d="M96 604h608v84H96z" fill="#4a1d2c" opacity=".2"/><path d="M96 490h608v14H96z" fill="#4a1d2c" opacity=".18"/>
+      <g id="toldo"></g><path d="M96 610h608v10H96z" fill="#2a1638" opacity=".16"/>
+      <rect x="362" y="722" width="76" height="28" rx="6" fill="#fff8ec"/><text class="aberto-texto" x="400" y="742" text-anchor="middle" font-size="14" font-weight="700" fill="#0f6f62">ABERTO</text>
+      <rect x="70" y="804" width="660" height="18" rx="4" fill="#b08aa8"/>
+      <g><path d="M44 822l8-52h52l8 52z" fill="#d9466a"/><circle cx="78" cy="742" r="34" fill="#1c8a6b"/><circle cx="62" cy="718" r="22" fill="#28a27f"/><path d="M688 822l8-52h52l8 52z" fill="#d9466a"/><circle cx="722" cy="742" r="34" fill="#1c8a6b"/><circle cx="738" cy="716" r="22" fill="#28a27f"/></g>
+    </svg></div>
+
+  <div class="miolo fala"><div>
+    <h1>Venda direto na sua <span id="ramo">confeitaria.</span></h1>
+    <p>Um catálogo com a sua cara. O pedido chega para você, e o valor é fixo por mês.</p>
+    <form class="campo" id="form-loja">
+      <input id="nome-loja" maxlength="22" autocomplete="organization" placeholder="Nome da sua loja" aria-label="Nome da sua loja">
+      <button class="botao">Ver catálogo</button>
+    </form>
+    <p class="nota">14 dias grátis, sem cartão.</p>
+  </div></div>
+
+  <div class="ramos"><div class="miolo" role="group" aria-label="Tipo de loja">
+    <button aria-pressed="true">Confeitaria</button><button aria-pressed="false">Floricultura</button><button aria-pressed="false">Pet shop</button><button aria-pressed="false">Papelaria</button>
+  </div></div>
+</section>
+
+<div class="toldo" aria-hidden="true"></div>
+<section class="prova miolo" id="experimente">
+  <div class="abre"><h2 data-surge>Peça como se fosse o seu cliente.</h2><p data-surge>Toque nos produtos. O pedido chega pronto do outro lado.</p></div>
+  <div class="bancada">
+    <ol class="etapas" id="etapas">
+      <li data-n="1" class="feita"><h3>Fotografe os produtos</h3><p>Suba foto, preço e tamanho pelo celular.</p></li>
+      <li data-n="2"><h3>Mande o link</h3><p>O cliente escolhe sozinho, na hora que quiser.</p></li>
+      <li data-n="3"><h3>Receba o pedido</h3><p>Você confirma, combina a entrega e recebe do seu jeito.</p></li>
+    </ol>
+    <div class="celular"><div class="tela">
+      <div class="topo"><b id="nome-tela"></b><small>Catálogo de exemplo</small></div>
+      <div class="produtos" id="produtos"></div>
+      <button class="botao enviar" id="enviar" disabled></button>
+    </div></div>
+    <div class="conversa" role="status">
+      <div class="balao"><h3>Novo pedido</h3><ul id="lista"></ul></div>
+      <p class="resposta" id="resposta" hidden>Recebido! Já vou separar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="porta escuro"><div class="miolo">
+  <p class="frase" data-frase>A vitrine apaga às dezoito horas. O seu catálogo continua recebendo pedido.</p>
+  <div><ul class="madrugada"><li data-surge>Pedido novo <time>19h42</time></li><li data-surge>Pedido novo <time>21h07</time></li><li data-surge>Pedido novo <time>23h48</time></li></ul><p style="margin-top:16px">Ilustração de uma noite no catálogo.</p></div>
+</div></section>
+
+<section class="conta escuro" id="preco"><div class="miolo">
+  <div>
+    <h2>Por mês, a comissão leva <b id="comissao"></b></h2>
+    <label class="controle"><span>Pedidos por mês <output id="v-pedidos"></output></span><input type="range" id="pedidos" min="10" max="600" step="10" value="120"></label>
+    <label class="controle"><span>Valor médio do pedido <output id="v-ticket"></output></span><input type="range" id="ticket" min="10" max="300" step="5" value="65"></label>
+    <label class="controle"><span>Comissão que você paga <output id="v-taxa"></output></span><input type="range" id="taxa" min="0" max="30" value="12"></label>
+    <p class="nota">Conta: pedidos × valor médio × comissão. Ajuste com os seus números.</p>
+  </div>
+  <div class="impressora"><div class="recibo">
+    <h3 id="nome-recibo"></h3><small>Conta do mês</small>
+    <dl>
+      <div><dt>Comissão atual</dt><dd id="linha-comissao"></dd></div>
+      <div><dt>Plano Sacola</dt><dd data-valor="59.9" data-depois="79.9"></dd></div>
+      <div class="total"><dt id="rotulo-saldo">Sobra por mês</dt><dd id="saldo"></dd></div>
+    </dl>
+    <p data-cupom hidden></p>
+    <button class="botao" data-comprar="sacola">Começar 14 dias grátis</button>
+    <p class="prazo" data-ativa>R$ 59,90 por mês para quem assinar até <span data-prazo></span>. Depois, R$ 79,90.</p>
+    <p class="prazo" data-encerrada hidden>R$ 79,90 por mês. Cancele quando quiser.</p>
+  </div></div>
+</div></section>
+<div class="toldo" aria-hidden="true"></div>
+
+<section class="secao miolo duvidas" id="duvidas">
+  <div class="lado"><h2 data-surge>Dúvida de balcão.</h2><svg class="espia" viewBox="180 30 440 390" aria-hidden="true"><use href="#corpo"/></svg></div>
+  <div class="faq">
+    <details open><summary>O preço de lançamento aumenta depois?</summary><p>Quem assina dentro do prazo mantém R$ 59,90 enquanto a assinatura estiver ativa. Novas assinaturas passam a R$ 79,90.</p></details>
+    <details><summary>Preciso de cartão para testar?</summary><p>Não. O cartão só é pedido se você decidir continuar depois dos 14 dias.</p></details>
+    <details><summary>Vocês cobram por venda?</summary><p>Não há comissão sobre pedido. A taxa do meio de pagamento que você escolher continua valendo.</p></details>
+    <details><summary>Quem faz a entrega?</summary><p>A sua loja. Você define bairros, valores e horários.</p></details>
+    <details><summary>Posso continuar em outras plataformas?</summary><p>Pode usar as duas ao mesmo tempo e decidir com base nos seus resultados.</p></details>
+    <details><summary>Como cancelo?</summary><p>Pelo painel, sem multa. O acesso fica ativo até o fim do período pago.</p></details>
+  </div>
+</section>
+
+<section class="fim escuro">
+  <div class="noite dormindo" id="noite" aria-hidden="true"></div>
+  <p class="chega" aria-hidden="true">Pedido novo<small>23h48</small></p>
+  <div class="miolo"><h2>A loja fecha.<br><span>O pedido entra.</span></h2><a class="botao" href="#preco">Começar 14 dias grátis</a></div>
+</section>
+</main>
+<footer><div class="miolo">{{razao_social}} · CNPJ {{cnpj}} · {{endereco}} · {{contato}} · Privacidade: {{url}} · Termos: {{url}}</div></footer>
+
+<script src="../../scripts/oferta.js"></script>
+<script src="../oferta-ui.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const novo = (tag, a) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); return e; };
+
+  /* Cena */
+  for (let i = 0; i <= 24; i++) for (const y of [508, 596]) $("luzes").append(novo("circle", { cx: 160 + i * 20, cy: y, r: 4 }));
+  for (let i = 0; i < 16; i++) {
+    const x = 96 + i * 38, a = { d: `M${x} 610h38v52a19 19 0 0 1-38 0z` };
+    $("toldo").append(novo("path", i % 2 ? { ...a, fill: "#fff4e2" } : { ...a, class: "toldo-cor" }));
+  }
+  for (let i = 0; i < 70; i++) $("estrelas").append(novo("circle", { class: "estrela", cx: (i * 397) % 1440, cy: (i * 173) % 150, r: i % 7 ? 1.2 : 2.2 }));
+  const fio = document.querySelector(".ceu path"), tamanho = fio.getTotalLength();
+  for (let i = 1; i < 22; i++) {
+    const p = fio.getPointAtLength(tamanho * i / 22);
+    $("cordao").append(novo("circle", { cx: p.x, cy: p.y + 12, r: 30, fill: "url(#halo)" }), novo("circle", { cx: p.x, cy: p.y + 12, r: 7, fill: "#ffe3a0" }));
+  }
+  const copia = document.querySelector(".loja svg").cloneNode(true);
+  copia.querySelectorAll("[id]").forEach((e) => { if (e.id !== "placa") e.removeAttribute("id"); else { e.id = "placa-noite"; } });
+  copia.querySelector("defs").remove();
+  copia.querySelector(".aberto-texto").textContent = "FECHADO";
+  $("noite").append(copia);
+  if (!calmo) addEventListener("pointermove", (e) => {
+    const r = document.querySelector(".loja").getBoundingClientRect();
+    if (r.bottom < 0) return;
+    const x = e.clientX - (r.left + r.width / 2), y = e.clientY - (r.top + r.height * .35), d = Math.hypot(x, y) || 1, f = Math.min(12, d / 24);
+    document.documentElement.style.setProperty("--ox", `${(x / d * f).toFixed(1)}px`);
+    document.documentElement.style.setProperty("--oy", `${(y / d * f).toFixed(1)}px`);
+  }, { passive: true });
+
+  /* Lojas e produtos. Desenhos em uma grade de 80 por 80. */
+  const ramos = [
+    { palavra: "confeitaria.", padrao: "Sua confeitaria", cor: "#d9466a", produtos: [
+      ["Bolo de cenoura", 48, '<path d="M12 42h56v22a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z" fill="#f0923b"/><path d="M12 30a8 8 0 0 1 8-8h40a8 8 0 0 1 8 8v16q-6 8-10 0-6 10-12 0-6 8-12 0-6 9-12 0-5 8-10 0z" fill="#5b2a1f"/>'],
+      ["Caixa de brigadeiros", 36, '<path d="M10 34h60v30H10z" fill="#d9466a"/><g fill="#5b2a1f"><circle cx="24" cy="34" r="11"/><circle cx="40" cy="30" r="11"/><circle cx="56" cy="34" r="11"/></g><path d="M10 40h60v24H10z" fill="#ef7d97"/>'],
+      ["Torta de limão", 62, '<path d="M10 46h60l-8 20H18z" fill="#c98b4e"/><path d="M10 46q4-14 14-12 4-12 16-10 12-2 16 10 10-2 14 12z" fill="#fffdf4"/><circle cx="40" cy="22" r="7" fill="#8cc152"/>'],
+      ["Cookie gigante", 14, '<circle cx="40" cy="42" r="27" fill="#d99a55"/><g fill="#5b2a1f"><circle cx="30" cy="34" r="5"/><circle cx="50" cy="38" r="5"/><circle cx="36" cy="54" r="5"/><circle cx="54" cy="54" r="4"/></g>']] },
+    { palavra: "floricultura.", padrao: "Sua floricultura", cor: "#7a4fc0", produtos: [
+      ["Buquê do dia", 75, '<path d="M24 40h32L46 74H34z" fill="#e8c79a"/><g fill="#f07ba0"><circle cx="26" cy="32" r="11"/><circle cx="54" cy="32" r="11"/></g><circle cx="40" cy="22" r="12" fill="#ffc53d"/><circle cx="40" cy="38" r="10" fill="#7a4fc0"/>'],
+      ["Orquídea no vaso", 89, '<path d="M28 54h24l-4 18H32z" fill="#7a4fc0"/><path d="M40 54Q36 30 54 18" fill="none" stroke="#2e8b57" stroke-width="4"/><g fill="#f4a9c4"><circle cx="54" cy="18" r="9"/><circle cx="46" cy="30" r="8"/><circle cx="40" cy="42" r="7"/></g>'],
+      ["Girassol", 18, '<path d="M40 40v34" stroke="#2e8b57" stroke-width="5"/><circle cx="40" cy="30" r="22" fill="#ffc53d"/><circle cx="40" cy="30" r="11" fill="#5b2a1f"/>'],
+      ["Suculenta", 24, '<path d="M24 52h32l-4 20H28z" fill="#e08a4f"/><g fill="#3aa374"><path d="M40 52Q18 46 16 28q20 2 24 24zM40 52q22-6 24-24-20 2-24 24z"/></g><path d="M40 52q-14-20 0-36 14 16 0 36z" fill="#5fc495"/>']] },
+    { palavra: "pet shop.", padrao: "Seu pet shop", cor: "#c4551a", produtos: [
+      ["Ração de 1 kg", 32, '<path d="M18 14h44l4 56H14z" fill="#c4551a"/><path d="M18 14h44l1 12H17z" fill="#8f3a0e"/><circle cx="40" cy="48" r="14" fill="#fff4e2"/><path d="M34 46h12v5H34z" fill="#c4551a"/>'],
+      ["Osso de couro", 14, '<g fill="#e8c79a"><path d="M22 34h36v12H22z"/><circle cx="20" cy="32" r="9"/><circle cx="20" cy="48" r="9"/><circle cx="60" cy="32" r="9"/><circle cx="60" cy="48" r="9"/></g>'],
+      ["Coleira ajustável", 39, '<circle cx="40" cy="36" r="22" fill="none" stroke="#2f7fd6" stroke-width="9"/><circle cx="40" cy="64" r="9" fill="#ffc53d"/>'],
+      ["Bolinha de corda", 22, '<circle cx="40" cy="42" r="24" fill="#3aa374"/><path d="M18 36q22 14 44 0M18 50q22 14 44 0M34 19q-8 22 0 46M48 19q8 22 0 46" fill="none" stroke="#c9efdc" stroke-width="4"/>']] },
+    { palavra: "papelaria.", padrao: "Sua papelaria", cor: "#2f6fc0", produtos: [
+      ["Caderno costurado", 28, '<path d="M20 12h42v56H20z" fill="#2f6fc0"/><path d="M20 12h9v56h-9z" fill="#1f4d8a"/><path d="M36 24h18v10H36z" fill="#fff4e2"/>'],
+      ["Kit de canetas", 34, '<g stroke-linecap="round" stroke-width="9"><path d="M24 20v40" stroke="#d9466a"/><path d="M40 16v44" stroke="#ffc53d"/><path d="M56 20v40" stroke="#3aa374"/></g><path d="M14 46h52v24H14z" fill="#2a1638"/>'],
+      ["Agenda 2027", 49, '<rect x="16" y="16" width="48" height="54" rx="5" fill="#fff"/><path d="M16 21a5 5 0 0 1 5-5h38a5 5 0 0 1 5 5v12H16z" fill="#d9466a"/><g fill="#2f6fc0"><path d="M24 40h8v8h-8zM36 40h8v8h-8zM48 40h8v8h-8zM24 53h8v8h-8zM36 53h8v8h-8z"/></g>'],
+      ["Fita decorada", 12, '<circle cx="40" cy="40" r="25" fill="#f07ba0"/><circle cx="40" cy="40" r="17" fill="#e8c79a"/><circle cx="40" cy="40" r="10" fill="#fff0d0"/>']] },
+  ];
+  const botoes = [...document.querySelectorAll(".ramos button")];
+  let ramo = 0, qtd = [0, 0, 0, 0];
+
+  function pedido() {
+    const itens = ramos[ramo].produtos.map((p, i) => [p[0], p[1], qtd[i]]).filter((p) => p[2]);
+    const total = itens.reduce((s, p) => s + p[1] * p[2], 0);
+    const linha = (a, b, c) => { const li = document.createElement("li"); if (c) li.className = c; li.append(Object.assign(document.createElement("span"), { textContent: a }), Object.assign(document.createElement("span"), { textContent: b })); return li; };
+    $("lista").replaceChildren(...(itens.length ? [...itens.map((p) => linha(`${p[2]} × ${p[0]}`, OfertaUI.reais(p[1] * p[2]))), linha("Total", OfertaUI.reais(total), "soma")] : [linha("Esperando a primeira escolha.", "", "vazio")]));
+    [...$("produtos").children].forEach((b, i) => { b.classList.toggle("tem", qtd[i] > 0); b.querySelector("i").textContent = qtd[i] || "+"; });
+    $("enviar").disabled = !total; $("enviar").textContent = total ? `Enviar ${OfertaUI.reais(total)}` : "Escolha um produto";
+    $("resposta").hidden = true;
+    $("etapas").children[1].classList.toggle("feita", total > 0); $("etapas").children[2].classList.remove("feita");
+  }
+  function pintar() {
+    const r = ramos[ramo], nome = $("nome-loja").value.trim() || r.padrao;
+    $("ramo").textContent = r.palavra;
+    for (const id of ["placa", "placa-noite"]) { $(id).textContent = nome; $(id).setAttribute("font-size", Math.min(42, Math.floor(720 / nome.length))); }
+    $("nome-tela").textContent = $("nome-recibo").textContent = nome;
+    document.documentElement.style.setProperty("--tema", r.cor);
+    botoes.forEach((b, i) => b.setAttribute("aria-pressed", i === ramo));
+    document.querySelectorAll(".item").forEach((g) => g.classList.toggle("ativo", Number(g.dataset.item) === ramo));
+  }
+  function trocar(i) {
+    ramo = i; qtd = [0, 0, 0, 0];
+    $("produtos").replaceChildren(...ramos[i].produtos.map(([nome, preco, arte], n) => {
+      const b = document.createElement("button");
+      b.innerHTML = `<svg viewBox="0 0 80 80" aria-hidden="true">${arte}</svg><span></span><b></b><i>+</i>`;
+      b.querySelector("span").textContent = nome; b.querySelector("b").textContent = OfertaUI.reais(preco);
+      b.setAttribute("aria-label", `Adicionar ${nome}`);
+      b.onclick = () => { clearInterval(troca); qtd[n]++; pedido(); };
+      return b;
+    }));
+    pintar(); pedido();
+  }
+  // Troca sozinho enquanto o topo está na tela e até a primeira interação.
+  const troca = calmo ? 0 : setInterval(() => { if (scrollY < innerHeight / 2) trocar((ramo + 1) % 4); }, 4500);
+  botoes.forEach((b, i) => (b.onclick = () => { clearInterval(troca); trocar(i); }));
+  $("nome-loja").oninput = () => { clearInterval(troca); pintar(); };
+  $("form-loja").onsubmit = (e) => { e.preventDefault(); clearInterval(troca); $("experimente").scrollIntoView(); };
+  $("enviar").onclick = () => { $("resposta").hidden = false; $("etapas").children[2].classList.add("feita"); };
+  trocar(0);
+
+  OfertaUI.iniciar({
+    demo: true,                          // troque para false ao publicar
+    fim: OfertaUI.fimDeExemplo(6),       // use uma data fixa: "2027-01-10T23:59:59-03:00"
+    checkoutUrl: "",
+    pedidosUrl: "",                      // endpoint com os pedidos pagos da loja
+    pedidosExemplo: [
+      { nome: "Marina Souza", cidade: "Recife", pagoEm: Date.now() - 12 * 60000, descontoPct: 10, autorizaNome: true },
+      { nome: "Caio Prado", cidade: "Natal", pagoEm: Date.now() - 95 * 60000, descontoPct: 0, autorizaNome: false },
+    ],
+    saida: { mecanica: "cupom", titulo: "Resgate uma oferta especial!", cupom: { nome: "10% OFF", codigo: "SACOLA10" } },
+  });
+
+  function contar() {
+    for (const id of ["pedidos", "ticket", "taxa"]) { const e = $(id); e.style.setProperty("--p", `${(e.value - e.min) / (e.max - e.min) * 100}%`); }
+    const pedidos = +$("pedidos").value, ticket = +$("ticket").value, taxa = +$("taxa").value;
+    const comissao = pedidos * ticket * taxa / 100;
+    const plano = document.querySelector("[data-ativa]").hidden ? 79.9 : 59.9, saldo = comissao - plano;
+    $("v-pedidos").textContent = pedidos; $("v-ticket").textContent = OfertaUI.reais(ticket); $("v-taxa").textContent = taxa + "%";
+    $("comissao").textContent = $("linha-comissao").textContent = OfertaUI.reais(comissao);
+    $("rotulo-saldo").textContent = saldo >= 0 ? "Sobra por mês" : "Custo a mais por mês";
+    $("saldo").textContent = OfertaUI.reais(Math.abs(saldo));
+  }
+  ["pedidos", "ticket", "taxa"].forEach((id) => ($(id).oninput = contar));
+  contar();
+</script>
+</body>
+</html>

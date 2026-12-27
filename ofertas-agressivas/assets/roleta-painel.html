@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Painel da oferta</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Passion+One:wght@700&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+  :root { --fundo: #f5f3ef; --f1: #c5311a; --f3: #16170f; --cor: #d8401f; --destaque: #c9ee55; }
+  .saida h2, .saida .grande { font-family: "Passion One", Geist, sans-serif; font-weight: 700; letter-spacing: -.015em; } .saida h2 { font-size: 36px; line-height: 1; margin-bottom: 0; }
+  body { font-family: Geist, system-ui, sans-serif; }
+  main { display: grid; grid-template-columns: 1fr 320px; gap: 48px; padding-block: 48px; align-items: start; }
+  main > * { min-width: 0; }
+  h1 { font-size: 30px; line-height: 36px; margin-bottom: 8px; }
+  h2 { font-size: 20px; line-height: 28px; letter-spacing: 0; margin-top: 32px; }
+  table { width: 100%; margin-top: 24px; border-collapse: collapse; }
+  th { text-align: left; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--suave); padding: 0 8px 8px 0; }
+  td { padding: 0 8px 8px 0; }
+  input { width: 100%; min-height: 40px; padding: 8px 12px; border: 1px solid #bdb4a6; border-radius: 8px; background: #fff; }
+  .abas { display: inline-flex; gap: 4px; margin-top: 24px; padding: 4px; border-radius: 12px; background: #e4dfd5; } .abas button { min-height: 40px; padding: 8px 16px; border: 0; border-radius: 8px; background: none; } .abas button:hover { background: #d6cfc2; } .abas [aria-pressed="true"] { background: #fff; font-weight: 600; }
+  .campos { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-top: 24px; } .campos label { font-size: 14px; line-height: 20px; font-weight: 500; } .campos input { margin-top: 4px; font-size: 16px; } .campos small { display: block; margin-top: 4px; font-weight: 400; color: var(--suave); }
+  .chance { min-width: 64px; font-variant-numeric: tabular-nums; }
+  .leve { min-height: 40px; padding: 8px 12px; border: 1px solid #bdb4a6; border-radius: 8px; background: #fff; }
+  .leve:hover { background: #ece7de; } .leve:disabled { opacity: .4; cursor: default; }
+  .linha { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+  #estado { margin-top: 16px; min-height: 24px; font-weight: 500; }
+  pre { margin: 12px 0 0; padding: 16px; border-radius: 12px; background: #1c1a17; color: #f5f3ef; overflow: auto; font-size: 14px; line-height: 20px; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="miolo">
+  <section>
+    <h1>Painel da oferta</h1>
+    <p class="lead">Diga quanto quer receber. O painel calcula o desconto e monta o pop-up.</p>
+    <h2>Como vender os bônus</h2>
+    <div class="abas" style="margin-top:12px" role="group" aria-label="Bônus"><button data-bonus-modo="junto">Junto</button><button data-bonus-modo="separado">Separado</button><button data-bonus-modo="prazo">Só no prazo</button></div>
+    <p class="lead" id="bonus-texto" style="margin-top:12px;font-size:16px;line-height:24px" aria-live="polite"></p>
+    <pre id="bonus-config"></pre><div class="linha"><button class="leve" data-copiar="bonus-config">Copiar</button></div>
+    <h2>Pop-up quando o mouse sai da tela</h2>
+    <div class="abas" style="margin-top:12px" role="group" aria-label="Pop-up de saída"><button data-saida="roleta">Roleta</button><button data-saida="cupom">Cupom</button><button data-saida="email">Email</button></div>
+    <div class="linha" style="margin-top:16px"><button class="leve" id="previa">Ver pop-up</button></div>
+    <h2 id="titulo-modo">Prêmios</h2>
+    <div class="abas" id="modos" style="margin-top:12px" role="group" aria-label="Modo"><button data-modo="valor">Por valor</button><button data-modo="pesos">Por pesos</button></div>
+
+    <div id="por-valor">
+      <div class="campos" id="campos">
+        <label>Preço na página<input type="number" min="0" step="0.01" name="precoCheio" value="57.90"><small>O que o checkout cobra sem cupom.</small></label>
+        <label>Quero receber<input type="number" min="0" step="0.01" name="precoVenda" value="19.90"><small>Preço final, com o cupom.</small></label>
+        <label>Margem<input type="number" min="0" step="0.01" name="margem" value="0"><small>Quanto o final pode variar, para cima e para baixo.</small></label>
+        <label>Desconto fixo<input type="number" min="0" step="0.01" name="descontoFixo" placeholder="Automático"><small>Opcional. Substitui o cálculo.</small></label>
+        <label>Brinde<input type="text" name="brinde" placeholder="Nenhum"><small>Opcional. Só para quem resgata.</small></label>
+      </div>
+      <table><thead><tr><th>Desconto</th><th>Preço final</th><th>Código</th><th>Chance</th></tr></thead><tbody id="faixas"></tbody></table>
+    </div>
+
+    <div id="por-pesos">
+      <table>
+        <thead><tr><th>Prêmio</th><th>Código</th><th>Peso</th><th>Chance</th><th></th></tr></thead>
+        <tbody id="linhas"></tbody>
+      </table>
+      <button class="leve" id="novo">Adicionar prêmio</button>
+    </div>
+
+    <p id="estado" role="status"></p>
+    <h2>Na página</h2><pre id="saida"></pre><div class="linha"><button class="leve" data-copiar="saida">Copiar</button></div>
+    <div id="bloco-email"><h2>Em servidor/campanha.json</h2><pre id="cupons"></pre><div class="linha"><button class="leve" data-copiar="cupons">Copiar</button></div>
+      </div>
+    <p class="lead" style="margin-top:16px">Crie estes cupons no seu checkout, com o mesmo valor e prazo.</p>
+  </section>
+  <aside id="lateral">
+    <div class="roda" id="roda"></div>
+    <button class="botao" id="girar" style="width:100%;margin-top:16px">Testar giro</button>
+  </aside>
+</main>
+<script src="../scripts/oferta.js"></script>
+<script src="oferta-ui.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const pct = (v) => v.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%";
+  let modo = "valor", mecanica = "roleta", config = {}, valores = {}, palco, casas = [];
+  const codigos = {}; // desconto para código. Final aleatório, para ninguém adivinhar o maior cupom
+  const premios = [
+    { nome: "5% OFF", codigo: "GIRO5", peso: 12 },
+    { nome: "10% OFF", codigo: "GIRO10", peso: 6 },
+    { nome: "Bônus extra", codigo: "GIROBONUS", peso: 4 },
+    { nome: "20% OFF", codigo: "GIRO20", peso: 2 },
+  ];
+  const sorteado = () => Array.from(crypto.getRandomValues(new Uint8Array(5)), (b) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b % 32]).join("");
+  const celula = (tr, conteudo, classe = "") => { const td = tr.insertCell(); td.className = classe; td.append(conteudo); };
+  function entrada(valor, rotulo, aoMudar) {
+    const e = Object.assign(document.createElement("input"), { value: valor });
+    e.setAttribute("aria-label", rotulo);
+    e.oninput = () => aoMudar(e);
+    return e;
+  }
+
+  function calcularValor() {
+    const c = {};
+    for (const e of document.querySelectorAll("#campos input")) if (e.value !== "") c[e.name] = e.type === "number" ? e.valueAsNumber : e.value;
+    const lista = Oferta.casasDeDesconto(c);
+    const grupos = new Map();
+    lista.forEach((p) => grupos.set(p.desconto, { ...p, peso: (grupos.get(p.desconto)?.peso || 0) + 1 }));
+    const faixas = [...grupos.values()].sort((a, b) => b.desconto - a.desconto);
+    faixas.forEach((f) => (f.codigo = codigos[f.desconto] ??= "CUPOM" + sorteado()));
+    $("faixas").replaceChildren(...faixas.map((f) => {
+      const tr = document.createElement("tr");
+      celula(tr, OfertaUI.curto(f.desconto)); celula(tr, OfertaUI.curto(f.precoFinal));
+      celula(tr, entrada(f.codigo, `Código do cupom de ${OfertaUI.curto(f.desconto)}`, (e) => { codigos[f.desconto] = f.codigo = e.value; textos(); }));
+      celula(tr, pct(f.peso * 12.5), "chance");
+      return tr;
+    }));
+    casas = OfertaUI.nomear(Oferta.casasDaRoleta(c));
+    function textos() {
+      const usados = Object.fromEntries(faixas.map((f) => [f.desconto, f.codigo]));
+      valores = c;
+      config = { mecanica, ...(mecanica !== "email" && { ...c, codigos: usados }) };
+      $("saida").textContent = "saida: " + JSON.stringify(config, null, 2) + (mecanica === "email"
+        ? ",\ncaptacao: " + JSON.stringify({ url: "https://seu-servidor/cupom", ...c, brinde: undefined, cupomAte: "2027-01-03T23:59:59-03:00", privacidadeUrl: "" }, null, 2) : "");
+      $("cupons").textContent = '"cupons": ' + JSON.stringify(faixas.map(({ codigo, desconto, precoFinal, peso }) => ({ codigo, desconto, precoFinal, peso })), null, 2);
+    }
+    textos();
+  }
+  function calcularPesos() {
+    const lista = Oferta.calcularChances(premios);
+    document.querySelectorAll("#linhas .chance").forEach((c, i) => (c.textContent = pct(lista[i].chance)));
+    casas = premios;
+    config = { mecanica: "roleta", premios };
+    $("saida").textContent = "saida: " + JSON.stringify(config, null, 2);
+  }
+  function calcular() {
+    let erro = "";
+    try {
+      modo === "valor" ? calcularValor() : calcularPesos();
+      palco = OfertaUI.desenharRoleta($("roda"), casas);
+    } catch (e) { erro = e.message + "."; }
+    $("estado").textContent = erro;
+    document.querySelectorAll("#girar, #previa, [data-copiar]:not([data-copiar='bonus-config'])").forEach((b) => (b.disabled = Boolean(erro)));
+  }
+  function montarPesos() {
+    $("linhas").replaceChildren(...premios.map((p, i) => {
+      const tr = document.createElement("tr");
+      for (const campo of ["nome", "codigo", "peso"]) {
+        const e = entrada(p[campo], `${campo} do prêmio ${i + 1}`, (x) => { p[campo] = campo === "peso" ? x.valueAsNumber : x.value; calcular(); });
+        if (campo === "peso") Object.assign(e, { type: "number", min: "0.1", step: "any" });
+        celula(tr, e);
+      }
+      celula(tr, "", "chance");
+      const tirar = Object.assign(document.createElement("button"), { className: "leve", textContent: "Remover", disabled: premios.length < 2 });
+      tirar.onclick = () => { premios.splice(i, 1); montarPesos(); calcular(); };
+      celula(tr, tirar);
+      return tr;
+    }));
+  }
+  function trocar(novo) {
+    modo = novo;
+    document.querySelectorAll("[data-modo]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.modo === modo));
+    document.querySelectorAll("[data-saida]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.saida === mecanica));
+    $("modos").hidden = $("titulo-modo").hidden = $("lateral").hidden = mecanica !== "roleta";
+    $("bloco-email").hidden = mecanica !== "email";
+    $("por-valor").hidden = modo !== "valor";
+    $("por-pesos").hidden = modo === "valor";
+    calcular();
+  }
+  const BONUS = {
+    junto: "Os bônus vêm sempre no pacote. A página não mostra valor para eles.",
+    separado: "Os bônus vêm no pacote e também são vendidos sozinhos. A página mostra o valor de cada um e risca a soma. Preencha precoAvulso e avulsoUrl no principal e em cada bônus.",
+    prazo: "Só quem compra até o fim da oferta recebe os bônus. Depois eles saem da página. Crie em checkoutUrlDepois a venda sem os bônus e não os ofereça de novo.",
+  };
+  function escolherBonus(m) {
+    document.querySelectorAll("[data-bonus-modo]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.bonusModo === m));
+    $("bonus-texto").textContent = BONUS[m];
+    $("bonus-config").textContent = `modoBonus: "${m}"`;
+  }
+  document.querySelectorAll("[data-bonus-modo]").forEach((b) => (b.onclick = () => escolherBonus(b.dataset.bonusModo)));
+  escolherBonus("junto");
+  document.querySelectorAll("[data-modo]").forEach((b) => (b.onclick = () => trocar(b.dataset.modo)));
+  document.querySelectorAll("[data-saida]").forEach((b) => (b.onclick = () => { mecanica = b.dataset.saida; trocar(mecanica === "roleta" ? modo : "valor"); }));
+  $("previa").onclick = () => {
+    const fim = new Date(Date.now() + 7 * 864e5).toISOString();
+    OfertaUI.previa({ fim, saida: config, captacao: { url: "", ...valores, cupomAte: fim } });
+  };
+  document.querySelectorAll("#campos input").forEach((e) => (e.oninput = calcular));
+  $("novo").onclick = () => { premios.push({ nome: "Novo", codigo: "NOVO", peso: 1 }); montarPesos(); calcular(); };
+  document.querySelectorAll("[data-copiar]").forEach((b) => (b.onclick = async () => {
+    try { await navigator.clipboard.writeText($(b.dataset.copiar).textContent); $("estado").textContent = "Configuração copiada."; }
+    catch { $("estado").textContent = "Não foi possível copiar. Selecione o texto."; }
+  }));
+  $("girar").onclick = async () => {
+    $("girar").disabled = true;
+    const certa = casas.findIndex((c) => c.vence), i = certa >= 0 ? certa : Oferta.girarRoleta(casas), p = casas[i];
+    await palco.girarAte(i);
+    $("estado").textContent = `Caiu em ${p.nome}.` + (p.precoFinal ? ` Você recebe ${OfertaUI.curto(p.precoFinal)}.` : "");
+    $("girar").disabled = false;
+  };
+  montarPesos();
+  trocar("valor");
+</script>
+</body>
+</html>
